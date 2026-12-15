@@ -177,7 +177,7 @@ execution:
       },
       {
         id: 'lun-2',
-      images: ["exercises/ex_lun_2.jpg","exercises/ex_lun_2_b.jpg"],
+      images: ["exercises/ex_lun_2.jpg","exercises/ex_lun_2_b.jpg?v=2"],
       youtubeStart: 8,
       avoid: [
         "Redondear o encorvar la espalda baja al rotar.",
@@ -516,7 +516,7 @@ execution:
       ],
       youtubeId: '-QFX2gDASQk',
       image: 'exercises/ex_mie_2.jpg',
-      images: ['exercises/ex_mie_2.jpg', 'exercises/ex_mie_2_b.jpg'],
+      images: ['exercises/ex_mie_2.jpg', 'exercises/ex_mie_2_b.jpg?v=2'],
         order: 2,
         name: 'Dominadas Asistidas en Barras Bajas (piernas flexionadas / L-sit)',
         setsReps: '3 × 5–8',
@@ -1125,7 +1125,7 @@ execution:
         "Descansa 60 s y repite 3 rondas."
       ],
       youtubeId: 'ud3qjfjHaCE',
-      image: 'exercises/ex_lunb_4.jpg',
+      image: 'exercises/ex_lunb_4.jpg?v=2',
       order: 4,
       name: 'Bloque Postural Extra (Y/W + Jalones con palo boca abajo)',
       setsReps: '3 × 12 Y/W + 3 × 12 jalones',
