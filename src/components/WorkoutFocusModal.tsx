@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -24,8 +25,23 @@ export function WorkoutFocusModal({
   onOpenVideo,
   onClose,
 }: WorkoutFocusModalProps) {
+  const [slideIndex, setSlideIndex] = useState(0);
   const ex = exercises[currentIndex];
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [currentIndex]);
+
   if (!ex) return null;
+
+  const mediaList =
+    ex.images && ex.images.length > 0
+      ? ex.images
+      : ex.image
+      ? [ex.image]
+      : [];
+  const activeImage = mediaList[slideIndex] ?? mediaList[0];
+  const hasSlider = mediaList.length > 1;
 
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === exercises.length - 1;
@@ -67,9 +83,9 @@ export function WorkoutFocusModal({
               style={{
                 padding: '2px 7px',
                 borderRadius: '4px',
-                background: 'hsl(var(--primary-950))',
-                color: 'hsl(var(--primary-300))',
-                border: '0.5px solid hsl(var(--primary-800))',
+                background: 'hsl(var(--muted))',
+                color: 'hsl(var(--foreground))',
+                border: '0.5px solid hsl(var(--border))',
                 fontSize: '11px',
               }}
             >
@@ -89,7 +105,7 @@ export function WorkoutFocusModal({
               title="Ver video tutorial"
               aria-label="Ver video tutorial"
             >
-              <Play size={15} style={{ color: 'hsl(var(--primary-400))' }} />
+              <Play size={15} style={{ color: 'hsl(var(--neutral-300))' }} />
             </button>
             <button
               type="button"
@@ -105,12 +121,72 @@ export function WorkoutFocusModal({
 
         {/* Responsive Body (2-col desktop, 1-col mobile) */}
         <div className="focus-modal-body">
-          {ex.image && (
-            <div className="focus-modal-media">
+          {activeImage && (
+            <div className="focus-modal-media" style={{ position: 'relative', flexDirection: 'column', gap: '10px' }}>
               <img
-                src={`${import.meta.env.BASE_URL}${ex.image}`}
-                alt={ex.name}
+                src={`${import.meta.env.BASE_URL}${activeImage}`}
+                alt={`${ex.name} (${slideIndex + 1})`}
               />
+
+              {hasSlider && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    width: '100%',
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSlideIndex((prev) => (prev - 1 + mediaList.length) % mediaList.length)
+                    }
+                    className="ds-btn ds-btn-outline"
+                    style={{ width: '28px', height: '28px', padding: 0 }}
+                    aria-label="Movimiento anterior"
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {mediaList.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setSlideIndex(idx)}
+                        className="ds-btn"
+                        style={{
+                          height: '24px',
+                          padding: '0 8px',
+                          fontSize: '10.5px',
+                          fontFamily: 'var(--font-mono)',
+                          background:
+                            idx === slideIndex ? 'hsl(var(--accent))' : 'transparent',
+                          color:
+                            idx === slideIndex
+                              ? 'hsl(var(--foreground))'
+                              : 'hsl(var(--neutral-400))',
+                          border: '0.5px solid hsl(var(--border))',
+                        }}
+                      >
+                        Mov {idx + 1}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSlideIndex((prev) => (prev + 1) % mediaList.length)}
+                    className="ds-btn ds-btn-outline"
+                    style={{ width: '28px', height: '28px', padding: 0 }}
+                    aria-label="Siguiente movimiento"
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -124,8 +200,8 @@ export function WorkoutFocusModal({
               style={{
                 margin: 0,
                 fontSize: '22px',
-                fontWeight: 500,
-                letterSpacing: '-0.02em',
+                fontWeight: 400,
+                letterSpacing: '-0.03em',
                 lineHeight: 1.25,
                 color: 'hsl(var(--foreground))',
               }}
@@ -142,7 +218,7 @@ export function WorkoutFocusModal({
                 lineHeight: 1.5,
               }}
             >
-              <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))', marginBottom: '8px' }}>
+              <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginBottom: '8px' }}>
                 Paso a paso
               </div>
               {ex.steps && ex.steps.length > 0 ? (
@@ -168,7 +244,7 @@ export function WorkoutFocusModal({
                       <span
                         className="font-mono-code"
                         style={{
-                          color: 'hsl(var(--primary-400))',
+                          color: 'hsl(var(--neutral-400))',
                           fontSize: '11px',
                           marginTop: '2px',
                           flexShrink: 0,
@@ -195,7 +271,7 @@ export function WorkoutFocusModal({
                   lineHeight: 1.5,
                 }}
               >
-                <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '8px' }}>
+                <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginBottom: '8px' }}>
                   Evitar
                 </div>
                 <ul
@@ -220,7 +296,7 @@ export function WorkoutFocusModal({
                       <span
                         className="font-mono-code"
                         style={{
-                          color: 'hsl(var(--primary-400))',
+                          color: 'hsl(var(--neutral-400))',
                           fontSize: '11px',
                           marginTop: '1px',
                           flexShrink: 0,
@@ -242,7 +318,7 @@ export function WorkoutFocusModal({
                 className="ds-btn ds-btn-outline"
                 style={{ height: '34px', padding: '0 12px', fontSize: '12.5px' }}
               >
-                <Timer size={14} style={{ color: 'hsl(var(--primary-400))' }} />
+                <Timer size={14} style={{ color: 'hsl(var(--neutral-300))' }} />
                 <span className="tabular-nums">Descanso {ex.restLabel}</span>
               </button>
 
@@ -252,7 +328,7 @@ export function WorkoutFocusModal({
                 className="ds-btn ds-btn-outline"
                 style={{ height: '34px', padding: '0 12px', fontSize: '12.5px' }}
               >
-                <Play size={13} style={{ color: 'hsl(var(--primary-400))' }} />
+                <Play size={13} style={{ color: 'hsl(var(--neutral-300))' }} />
                 <span>Ver video</span>
               </button>
             </div>

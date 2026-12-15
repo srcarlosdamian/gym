@@ -368,6 +368,7 @@ export function SessionView({
                       })
                     }
                     style={{
+                      position: 'relative',
                       width: '76px',
                       height: '57px',
                       borderRadius: '6px',
@@ -391,6 +392,24 @@ export function SessionView({
                         display: 'block',
                       }}
                     />
+                    {ex.images && ex.images.length > 1 && (
+                      <span
+                        className="font-mono-code"
+                        style={{
+                          position: 'absolute',
+                          bottom: '3px',
+                          right: '3px',
+                          padding: '0 4px',
+                          borderRadius: '3px',
+                          background: 'rgba(23, 23, 23, 0.85)',
+                          color: 'hsl(var(--foreground))',
+                          fontSize: '9px',
+                          lineHeight: '14px',
+                        }}
+                      >
+                        1/{ex.images.length}
+                      </span>
+                    )}
                   </button>
                 )}
 

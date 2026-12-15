@@ -22,6 +22,7 @@ export interface Exercise {
   avoid?: string[];
   tempoTag?: string;
   image?: string;
+  images?: string[];
   youtubeId?: string;
   youtubeStart?: number;
 }
@@ -165,6 +166,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-2',
+      images: ["exercises/ex_lun_2.jpg","exercises/ex_lun_2_b.jpg"],
       youtubeStart: 8,
       avoid: [
         "Redondear o encorvar la espalda baja al rotar.",
@@ -213,6 +215,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-4',
+      images: ["exercises/ex_lun_4_a.jpg","exercises/ex_lun_4.jpg"],
       youtubeStart: 5,
       avoid: [
         "Hundir el cuello entre los hombros.",
@@ -484,6 +487,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-3',
+      images: ["exercises/ex_mie_3_a.jpg","exercises/ex_mie_3.jpg"],
       youtubeStart: 170,
       avoid: [
         "Abrir los codos a 90° (en T) y colapsar la cadera al bajar.",
@@ -534,6 +538,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-5',
+      images: ["exercises/ex_mie_5.jpg","exercises/ex_mie_5_b.jpg"],
       youtubeStart: 6,
       avoid: [
         "Arquear la espalda baja cuando la mancuerna pasa por detrás.",
@@ -715,6 +720,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-5',
+      images: ["exercises/ex_vie_5_a.jpg","exercises/ex_vie_5.jpg"],
       youtubeStart: 10,
       avoid: [
         "Dejar caer la cadera hacia el suelo en la plancha lateral.",
@@ -775,7 +781,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         "Exhala 1 s arriba buscando fluidez sin forzar rango y alterna."
       ],
       youtubeId: 'N-q2uGfOflc',
-      image: 'exercises/ex_lun_1.jpg',
+      image: 'exercises/ex_sab_1.jpg',
       order: 1,
       name: "World's Greatest Stretch",
       setsReps: '2 × 4 por lado',
@@ -844,7 +850,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         "Respira lento 30 s por lado sin generar fatiga muscular."
       ],
       youtubeId: 'F55tzqJggAY',
-      image: 'exercises/ex_desk_2.jpg',
+      image: 'exercises/ex_sab_4.jpg',
       order: 4,
       name: 'Estiramiento de Psoas en Zancada',
       setsReps: '2 × 30 s por lado',
@@ -1020,6 +1026,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-4',
+      images: ["exercises/ex_desk_1.jpg","exercises/ex_lun_3.jpg"],
       youtubeStart: 10,
       avoid: [
         "Encoger hombros hacia las orejas en las Y/W.",
