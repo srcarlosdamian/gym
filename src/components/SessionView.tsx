@@ -264,18 +264,20 @@ export function SessionView({
       {/* Tuesday Auto-Adjustment Notice when Monday was Scenario B */}
       {dayId === 'martes' && isRainMode && (
         <div
-          className="ds-surface-nested"
+          className="ds-surface-tonal"
           style={{
             padding: '10px 12px',
-            background: 'hsl(var(--accent))',
+            borderRadius: 'var(--radius)',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
+            gap: '10px',
             fontSize: '12.5px',
-            color: 'hsl(var(--foreground))',
+            color: 'hsl(var(--primary-200))',
           }}
         >
-          <RainDrop size={14} style={{ color: 'hsl(var(--primary-400))', flexShrink: 0 }} />
+          <span className="ds-icon-tile">
+            <RainDrop size={14} />
+          </span>
           <span>
             Lunes en Escenario B: los 2 primeros ejercicios se ajustaron a <strong>3 series</strong> para evitar fatiga acumulada.
           </span>
@@ -295,7 +297,9 @@ export function SessionView({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-            <Laptop size={14} style={{ color: 'hsl(var(--primary-400))', flexShrink: 0 }} />
+            <span className="ds-icon-tile">
+              <Laptop size={14} />
+            </span>
             <span style={{ fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               Pausa escritorio · 5–7 min (L–V)
             </span>

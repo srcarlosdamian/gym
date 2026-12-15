@@ -42,7 +42,7 @@
   --border: 0 0% 12%; /* #1F1F1F */
   --input: 0 0% 12%; /* #1F1F1F */
   --ring: var(--primary-400);
-  --color-usage: balanced;
+  --color-usage: expressive;
 
   --radius: 6px;
   --radius-button: 6px;
@@ -120,6 +120,25 @@ body {
   background: hsl(var(--background));
   border: var(--border-width) solid hsl(var(--border));
   border-radius: var(--radius);
+}
+
+.ds-surface-tonal {
+  background: hsl(var(--primary-950) / 0.55);
+  border: var(--border-width) solid hsl(var(--border));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.ds-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: hsl(var(--primary-950));
+  color: hsl(var(--primary-400));
+  flex-shrink: 0;
 }
 
 .ds-btn {

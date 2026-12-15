@@ -43,8 +43,8 @@ export function ProtocolView() {
           { k: 'CARGA CAT', v: '30–60 %' },
           { k: 'TAPERING', v: '48 h pre-partido' },
         ].map((stat) => (
-          <div key={stat.k} className="ds-surface" style={{ padding: '12px 14px' }}>
-            <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))' }}>
+          <div key={stat.k} className="ds-surface-tonal" style={{ padding: '12px 14px' }}>
+            <div className="label-upper" style={{ color: 'hsl(var(--primary-300))' }}>
               {stat.k}
             </div>
             <div

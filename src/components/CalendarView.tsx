@@ -181,7 +181,11 @@ export function CalendarView({
                   justifyContent: 'space-between',
                   gap: '10px',
                   borderColor: 'hsl(var(--border))',
-                  background: isSelected ? 'hsl(var(--accent))' : 'hsl(var(--background))',
+                  background: isSelected
+                    ? 'hsl(var(--accent))'
+                    : isToday
+                    ? 'hsl(var(--primary-950) / 0.45)'
+                    : 'hsl(var(--background))',
                   transition: 'background-color 140ms ease',
                 }}
               >
