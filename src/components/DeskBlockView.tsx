@@ -1,4 +1,4 @@
-import { Checkmark, CheckmarkFilled, Laptop, Timer } from '@carbon/icons-react';
+import { Checkmark, CheckmarkFilled, Timer } from '@carbon/icons-react';
 import { DESK_MICRO_BLOCK } from '../data/routine';
 import type { DateLog } from '../hooks/useWorkoutStorage';
 import { toDateKey } from '../hooks/useWorkoutStorage';
@@ -20,12 +20,12 @@ export function DeskBlockView({
   const log = getLog(dateKey);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
-          alignItems: 'flex-start',
+          alignItems: 'center',
           justifyContent: 'space-between',
           gap: '12px',
         }}
@@ -37,17 +37,14 @@ export function DeskBlockView({
           <h1
             style={{
               margin: 0,
-              fontSize: '26px',
-              fontWeight: 400,
+              fontSize: '24px',
+              fontWeight: 500,
               letterSpacing: '-0.03em',
               lineHeight: 1.2,
             }}
           >
             {DESK_MICRO_BLOCK.title}
           </h1>
-          <p style={{ margin: '8px 0 0', fontSize: '13.5px', color: 'hsl(var(--neutral-300))', maxWidth: '620px' }}>
-            {DESK_MICRO_BLOCK.objective}
-          </p>
         </div>
 
         <button
@@ -56,7 +53,7 @@ export function DeskBlockView({
           className={log.deskDone ? 'ds-btn ds-btn-tonal' : 'ds-btn ds-btn-primary'}
         >
           {log.deskDone ? <CheckmarkFilled size={15} /> : <Checkmark size={15} />}
-          <span>{log.deskDone ? 'Pausa completada hoy' : 'Marcar pausa hecha'}</span>
+          <span>{log.deskDone ? 'Pausa hecha' : 'Marcar hecha'}</span>
         </button>
       </div>
 
@@ -65,7 +62,7 @@ export function DeskBlockView({
         <div
           style={{
             aspectRatio: '16 / 9',
-            maxHeight: '320px',
+            maxHeight: '280px',
             width: '100%',
             background: '#171717',
             display: 'flex',
@@ -80,36 +77,22 @@ export function DeskBlockView({
             style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
         </div>
-        <div
-          style={{
-            padding: '10px 14px',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px',
-          }}
-        >
-          <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
-            {DESK_MICRO_BLOCK.diagram.caption}
-          </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            {DESK_MICRO_BLOCK.diagram.poses.map((pose, idx) => (
-              <span key={pose} className="ds-badge ds-badge-muted" style={{ textTransform: 'none' }}>
-                <span className="font-mono-code" style={{ color: 'hsl(var(--primary-400))' }}>
-                  0{idx + 1}
-                </span>
-                {pose}
+        <div style={{ padding: '8px 12px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {DESK_MICRO_BLOCK.diagram.poses.map((pose, idx) => (
+            <span key={pose} className="ds-badge ds-badge-muted" style={{ textTransform: 'none' }}>
+              <span className="font-mono-code" style={{ color: 'hsl(var(--primary-400))' }}>
+                0{idx + 1}
               </span>
-            ))}
-          </div>
+              {pose}
+            </span>
+          ))}
         </div>
       </section>
 
       {/* Exercises */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {DESK_MICRO_BLOCK.exercises.map((ex) => (
-          <article key={ex.id} className="ds-surface" style={{ padding: '14px 16px' }}>
+          <article key={ex.id} className="ds-surface" style={{ padding: '14px' }}>
             <div
               style={{
                 display: 'flex',
@@ -123,8 +106,8 @@ export function DeskBlockView({
                 <span
                   className="font-mono-code"
                   style={{
-                    width: '26px',
-                    height: '26px',
+                    width: '24px',
+                    height: '24px',
                     borderRadius: '6px',
                     background: 'hsl(var(--neutral-800))',
                     color: 'hsl(var(--primary-400))',
@@ -136,7 +119,7 @@ export function DeskBlockView({
                   0{ex.order}
                 </span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600 }}>{ex.name}</h3>
+                  <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600 }}>{ex.name}</h3>
                   <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
                     <span className="ds-badge ds-badge-muted tabular-nums">{ex.setsReps}</span>
                     {ex.tempoTag && <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>}
@@ -148,25 +131,18 @@ export function DeskBlockView({
                 type="button"
                 onClick={() => onStartTimer(ex.restSeconds, ex.name)}
                 className="ds-btn ds-btn-outline"
-                style={{ height: '30px', fontSize: '12px' }}
+                style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
               >
-                <Timer size={14} style={{ color: 'hsl(var(--primary-400))' }} />
-                <span>Timer {ex.restLabel}</span>
+                <Timer size={13} style={{ color: 'hsl(var(--primary-400))' }} />
+                <span>{ex.restLabel}</span>
               </button>
             </div>
 
-            <p style={{ margin: '10px 0 0', paddingLeft: '36px', fontSize: '13px', color: 'hsl(var(--neutral-300))' }}>
+            <p style={{ margin: '8px 0 0', paddingLeft: '34px', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
               {ex.execution}
             </p>
           </article>
         ))}
-      </div>
-
-      <div className="ds-surface-nested" style={{ padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <Laptop size={16} style={{ color: 'hsl(var(--primary-400))', flexShrink: 0 }} />
-        <span style={{ fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
-          Tip: Haz este bloque a media tarde (16:00–17:30 hrs) para resetear la postura cervical y lumbar antes de tu sesión de las 21:10 hrs.
-        </span>
       </div>
     </div>
   );
