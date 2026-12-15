@@ -8,7 +8,7 @@
 .app-sidebar {
   width: 264px;
   flex-shrink: 0;
-  background: hsl(var(--card));
+  background: hsl(var(--sidebar));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -78,7 +78,7 @@
     justify-content: space-between;
     height: 52px;
     padding: 0 14px;
-    background: hsl(var(--card));
+    background: hsl(var(--sidebar));
     border-bottom: var(--border-width) solid hsl(var(--border));
     position: sticky;
     top: 0;
@@ -110,7 +110,7 @@
     right: 0;
     height: calc(58px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: hsl(var(--card));
+    background: hsl(var(--sidebar));
     border-top: var(--border-width) solid hsl(var(--border));
     z-index: 45;
   }
@@ -124,7 +124,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #171717;
+  background: hsl(var(--card));
 }
 
 .focus-modal-body {

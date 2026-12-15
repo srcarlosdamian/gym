@@ -180,9 +180,9 @@ export function CalendarView({
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   gap: '10px',
-                  borderColor: isSelected ? 'hsl(var(--primary-500))' : 'hsl(var(--border))',
-                  background: isSelected ? 'hsl(var(--neutral-900))' : 'hsl(var(--background))',
-                  transition: 'border-color 140ms ease, background-color 140ms ease',
+                  borderColor: 'hsl(var(--border))',
+                  background: isSelected ? 'hsl(var(--accent))' : 'hsl(var(--background))',
+                  transition: 'background-color 140ms ease',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
@@ -340,12 +340,8 @@ export function CalendarView({
                   flexDirection: 'column',
                   alignItems: 'flex-start',
                   justifyContent: 'space-between',
-                  borderColor: isSelected
-                    ? 'hsl(var(--primary-500))'
-                    : isToday
-                    ? 'hsl(var(--neutral-500))'
-                    : 'hsl(var(--border))',
-                  background: isSelected ? 'hsl(var(--neutral-800))' : 'hsl(var(--background))',
+                  borderColor: 'hsl(var(--border))',
+                  background: isSelected ? 'hsl(var(--accent))' : 'hsl(var(--background))',
                 }}
               >
                 <span

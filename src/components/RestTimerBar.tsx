@@ -37,10 +37,10 @@ export function RestTimerBar({
         marginLeft: 'auto',
         padding: '12px 14px',
         zIndex: 50,
-        background: 'rgba(23, 23, 23, 0.88)',
+        background: 'rgba(41, 41, 41, 0.9)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
-        borderColor: isDone ? 'hsl(var(--primary-500))' : 'hsl(var(--neutral-700))',
+        borderColor: 'hsl(var(--border))',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>

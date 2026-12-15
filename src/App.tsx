@@ -222,11 +222,9 @@ export function App() {
                     justifyContent: 'flex-start',
                     width: '100%',
                     padding: '0 10px',
-                    background: isActive ? 'hsl(var(--neutral-800))' : 'transparent',
+                    background: isActive ? 'hsl(var(--accent))' : 'transparent',
                     color: isActive ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
-                    border: isActive
-                      ? '0.5px solid hsl(var(--neutral-700))'
-                      : '0.5px solid transparent',
+                    border: 'none',
                   }}
                 >
                   <Icon
@@ -264,11 +262,9 @@ export function App() {
                     width: '100%',
                     height: '30px',
                     padding: '0 10px',
-                    background: isSelected ? 'hsl(var(--primary-950))' : 'transparent',
-                    color: isSelected ? 'hsl(var(--primary-200))' : 'hsl(var(--neutral-300))',
-                    border: isSelected
-                      ? '0.5px solid hsl(var(--primary-800))'
-                      : '0.5px solid transparent',
+                    background: isSelected ? 'hsl(var(--accent))' : 'transparent',
+                    color: isSelected ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-300))',
+                    border: 'none',
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

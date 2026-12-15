@@ -16,7 +16,6 @@
   --neutral-200: 0 0% 90%;
   --neutral-300: 0 0% 83%;
   --neutral-400: 0 0% 64%;
-  --neutral-50: 0 0% 98%;
   --neutral-500: 0 0% 45%;
   --neutral-600: 0 0% 32%;
   --neutral-700: 0 0% 25%;
@@ -24,24 +23,26 @@
   --neutral-900: 0 0% 9%;
   --neutral-950: 0 0% 4%;
 
-  --background: var(--neutral-950);
+  --background: 0 0% 9%; /* #171717 */
+  --sidebar: 0 0% 12%; /* #1F1F1F */
   --foreground: var(--neutral-50);
-  --card: var(--neutral-900);
+  --card: 0 0% 16%; /* #292929 */
   --card-foreground: var(--neutral-50);
-  --popover: var(--neutral-900);
+  --popover: 0 0% 16%; /* #292929 */
   --popover-foreground: var(--neutral-50);
   --primary: var(--primary-500);
   --primary-cta: #D64000;
   --primary-foreground: 0 0% 100%;
   --secondary: var(--neutral-200);
-  --muted: var(--neutral-800);
+  --muted: 0 0% 19%; /* #303030 */
   --muted-foreground: var(--neutral-300);
   --muted-subtle: var(--neutral-400);
-  --accent: var(--neutral-800);
+  --accent: 0 0% 19%; /* #303030 */
   --accent-foreground: var(--neutral-50);
-  --border: var(--neutral-800);
-  --input: var(--neutral-800);
+  --border: 0 0% 12%; /* #1F1F1F */
+  --input: 0 0% 12%; /* #1F1F1F */
   --ring: var(--primary-400);
+  --color-usage: balanced;
 
   --radius: 6px;
   --radius-button: 6px;
@@ -212,7 +213,7 @@ body {
 .ds-btn-tonal {
   background: hsl(var(--primary-950));
   color: hsl(var(--primary-300));
-  border: var(--control-border-width) solid hsl(var(--primary-800));
+  border: none;
 }
 
 .ds-btn-tonal:hover {

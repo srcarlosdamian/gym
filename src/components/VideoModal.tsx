@@ -35,7 +35,7 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
           maxWidth: '680px',
           width: '100%',
           overflow: 'hidden',
-          background: '#171717',
+          background: 'hsl(var(--card))',
         }}
       >
         {/* Header */}

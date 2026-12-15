@@ -263,12 +263,12 @@ export function SessionView({
           className="ds-surface-nested"
           style={{
             padding: '10px 12px',
-            borderColor: 'hsl(var(--primary-800))',
+            background: 'hsl(var(--accent))',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             fontSize: '12.5px',
-            color: 'hsl(var(--primary-200))',
+            color: 'hsl(var(--foreground))',
           }}
         >
           <RainDrop size={14} style={{ color: 'hsl(var(--primary-400))', flexShrink: 0 }} />
@@ -519,7 +519,7 @@ export function SessionView({
               maxWidth: '540px',
               width: '100%',
               overflow: 'hidden',
-              background: '#171717',
+              background: 'hsl(var(--card))',
             }}
           >
             <div
