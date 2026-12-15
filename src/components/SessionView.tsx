@@ -96,15 +96,23 @@ export function SessionView({
     if (dayId === 'martes' && isRainMode) {
       return {
         ...baseRoutine,
-        exercises: baseRoutine.exercises.map((ex, idx) =>
-          idx < 2
-            ? {
-                ...ex,
-                setsCount: 3,
-                setsReps: ex.setsReps.replace(/^4\s*×/, '3 ×'),
-              }
-            : ex
-        ),
+        exercises: baseRoutine.exercises.map((ex, idx) => {
+          if (idx === 0) {
+            return {
+              ...ex,
+              setsCount: 3,
+              setsReps: ex.setsReps.replace(/^4\s*×/, '3 ×'),
+            };
+          }
+          if (idx === 1) {
+            return {
+              ...ex,
+              setsCount: 2,
+              setsReps: ex.setsReps.replace(/^3\s*×/, '2–3 ×'),
+            };
+          }
+          return ex;
+        }),
       };
     }
     return baseRoutine;
@@ -279,7 +287,7 @@ export function SessionView({
             <RainDrop size={14} />
           </span>
           <span>
-            Lunes en Escenario B: los 2 primeros ejercicios se ajustaron a <strong>3 series</strong> para evitar fatiga acumulada.
+            Lunes en Escenario B: <strong>3 series</strong> en Goblet y <strong>2–3 series</strong> en RDL para gestionar fatiga.
           </span>
         </div>
       )}
@@ -412,6 +420,11 @@ export function SessionView({
                     <span className="ds-badge ds-badge-muted tabular-nums" style={{ height: '19px', fontSize: '10px' }}>
                       {ex.setsReps}
                     </span>
+                    {ex.tempoTag && (
+                      <span className="ds-badge ds-badge-primary" style={{ height: '19px', fontSize: '10px' }}>
+                        {ex.tempoTag}
+                      </span>
+                    )}
                   </div>
 
                   <h3
