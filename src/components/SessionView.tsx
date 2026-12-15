@@ -39,6 +39,7 @@ interface SessionViewProps {
   onToggleDayCompleted: (dateKey: string) => void;
   onStartTimer: (seconds: number, label: string) => void;
   onOpenDeskView: () => void;
+  onGoToday: () => void;
 }
 
 const MONTH_SHORT = [
@@ -71,6 +72,7 @@ export function SessionView({
   onToggleDayCompleted,
   onStartTimer,
   onOpenDeskView,
+  onGoToday,
 }: SessionViewProps) {
   const [expandedCues, setExpandedCues] = useState<Record<string, boolean>>({});
   const [showObjective, setShowObjective] = useState(false);
@@ -78,6 +80,7 @@ export function SessionView({
   const dayId = getDayIdFromDate(selectedDate);
   const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
   const dateKey = toDateKey(selectedDate);
+  const isToday = dateKey === toDateKey(new Date());
   const log = getLog(dateKey);
 
   const precedingSundayKey = getPrecedingSundayKey(selectedDate);
@@ -152,10 +155,24 @@ export function SessionView({
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <span className="label-upper tabular-nums" style={{ color: 'hsl(var(--primary-400))' }}>
               {formattedDate}
             </span>
+            {isToday ? (
+              <span className="ds-badge ds-badge-primary" style={{ height: '18px', fontSize: '9.5px' }}>
+                Hoy
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={onGoToday}
+                className="ds-btn ds-btn-ghost"
+                style={{ height: '20px', padding: '0 6px', fontSize: '10.5px', color: 'hsl(var(--primary-400))' }}
+              >
+                Ir a hoy
+              </button>
+            )}
             <span className="ds-badge ds-badge-muted">
               <Time size={11} />
               {routine.duration}

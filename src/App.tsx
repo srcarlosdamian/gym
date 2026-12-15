@@ -57,8 +57,33 @@ function playTimerBeep() {
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('session');
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
+  const [todayKey, setTodayKey] = useState<string>(() => toDateKey(new Date()));
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  useEffect(() => {
+    const syncToday = () => {
+      const now = new Date();
+      const currentKey = toDateKey(now);
+      if (currentKey !== todayKey) {
+        setTodayKey(currentKey);
+        setSelectedDate(now);
+      }
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncToday();
+      }
+    };
+    window.addEventListener('focus', syncToday);
+    document.addEventListener('visibilitychange', handleVisibility);
+    const interval = window.setInterval(syncToday, 60_000);
+    return () => {
+      window.removeEventListener('focus', syncToday);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.clearInterval(interval);
+    };
+  }, [todayKey]);
 
   // Rest Timer state
   const [timerOpen, setTimerOpen] = useState(false);
@@ -513,6 +538,7 @@ export function App() {
               onToggleDayCompleted={toggleDayCompleted}
               onStartTimer={handleStartTimer}
               onOpenDeskView={() => setActiveTab('desk')}
+              onGoToday={() => setSelectedDate(new Date())}
             />
           )}
 
