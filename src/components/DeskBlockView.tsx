@@ -137,6 +137,34 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
                 {ex.execution}
               </p>
             )}
+
+            {ex.avoid && ex.avoid.length > 0 && (
+              <div
+                style={{
+                  marginTop: '8px',
+                  padding: '10px 12px',
+                  fontSize: '12px',
+                  color: 'hsl(var(--neutral-300))',
+                  background: 'hsl(var(--background))',
+                  border: '0.5px solid hsl(var(--border))',
+                  borderRadius: 'var(--radius)',
+                }}
+              >
+                <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '6px' }}>
+                  Evitar
+                </div>
+                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  {ex.avoid.map((item, idx) => (
+                    <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                      <span className="font-mono-code" style={{ color: 'hsl(var(--primary-400))', fontSize: '11px' }}>
+                        ×
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </article>
         ))}
       </div>

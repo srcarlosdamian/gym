@@ -19,6 +19,7 @@ export interface Exercise {
   restSeconds: number;
   execution: string;
   steps?: string[];
+  avoid?: string[];
   tempoTag?: string;
   image?: string;
   youtubeId?: string;
@@ -63,6 +64,10 @@ export const DESK_MICRO_BLOCK = {
   exercises: [
     {
       id: 'desk-1',
+      avoid: [
+        "Encoger los hombros hacia las orejas (trapecio superior).",
+        "Despegar las costillas o arquear la zona lumbar al subir brazos."
+      ],
       steps: [
         "Acuéstate boca abajo con frente apoyada y costillas pegadas al suelo.",
         "Sube brazos en forma de Y (pulgares arriba) o W (codos doblados a 90°).",
@@ -83,6 +88,10 @@ export const DESK_MICRO_BLOCK = {
     },
     {
       id: 'desk-2',
+      avoid: [
+        "Arquear la espalda baja en lugar de extender la cadera.",
+        "Dejar el glúteo trasero relajado."
+      ],
       steps: [
         "Colócate en media rodilla (pie delantero a 90°, rodilla trasera en cojín/tapete).",
         "Aprieta el glúteo de la pierna trasera y mete la pelvis hacia adentro (retroversión).",
@@ -129,6 +138,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'lun-1',
+      avoid: [
+        "Girar solo el brazo hacia atrás sin rotar la caja torácica.",
+        "Dejar caer la rodilla trasera o despegar el talón delantero."
+      ],
       steps: [
         "Desde plancha alta, lleva un pie por fuera de tu mano del mismo lado.",
         "Aprieta el glúteo de la pierna trasera (rodilla extendida) y baja la cadera.",
@@ -148,6 +161,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-2',
+      avoid: [
+        "Redondear o encorvar la espalda baja al rotar.",
+        "Levantar los talones del suelo o ir demasiado rápido."
+      ],
       steps: [
         "Siéntate en el suelo con ambas rodillas dobladas a 90° (una al frente, otra al lado).",
         "Mantén el torso erguido (usa manos atrás solo si necesitas apoyo ligero).",
@@ -167,6 +184,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-3',
+      avoid: [
+        "Subir los hombros hacia las orejas al jalar el palo.",
+        "Levantar el pecho demasiado arqueando la lumbar."
+      ],
       steps: [
         "Acuéstate boca abajo sujetando un palo de escoba más ancho que tus hombros.",
         "Pega costillas y abdomen al suelo; despega el pecho apenas 2 cm.",
@@ -186,6 +207,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-4',
+      avoid: [
+        "Hundir el cuello entre los hombros sin empujar el suelo.",
+        "Dejar caer la cadera o bloquear la respiración al alcanzar."
+      ],
       steps: [
         "Siéntate con manos atrás y pies apoyados; eleva la cadera empujando el suelo (puente inverso).",
         "Sostén 20 s isométricos sacando el pecho arriba y activando el serrato anterior.",
@@ -205,6 +230,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-5',
+      avoid: [
+        "Dejar que la cadera cuelgue (hiperextensión lumbar).",
+        "Subir los glúteos en pico o aguantar la respiración."
+      ],
       steps: [
         "Apoya antebrazos al ancho de hombros y estira piernas atrás.",
         "Empuja el suelo con los codos para separar escápulas ligeramente.",
@@ -248,6 +277,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mar-1',
+      avoid: [
+        "Despegar talones del suelo o meter rodillas hacia adentro.",
+        "Rebotar en el fondo en lugar de hacer la pausa isométrica de 2 s."
+      ],
       steps: [
         "Pies al ancho de hombros o ligeramente más; sujeta una mancuerna vertical pegada al pecho.",
         "Baja en 3 s empujando rodillas hacia afuera y manteniendo el torso erguido.",
@@ -268,6 +301,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-2',
+      avoid: [
+        "Abrir la cadera o girar el pie trasero hacia afuera.",
+        "Redondear la espalda baja o bajar más de lo que permite tu isquio."
+      ],
       steps: [
         "Sostén una mancuerna en la mano contraria a la pierna de apoyo (o dos mancuernas).",
         "Con rodilla de apoyo semiflexionada, lleva la cadera atrás mientras la pierna libre sube recta.",
@@ -288,6 +325,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-3',
+      avoid: [
+        "Dejar que la rodilla pase muy adelante sin cargar el glúteo atrás.",
+        "Despegar el borde externo del pie de apoyo."
+      ],
       steps: [
         "Sujeta una mancuerna moderada al pecho; pies juntos al centro.",
         "Da un paso lateral amplio cargando el peso en el glúteo de la pierna que recibe.",
@@ -308,6 +349,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-4',
+      avoid: [
+        "Dejar caer la cadera al suelo mientras estiras las piernas.",
+        "Bajar rápido sin respetar los 4 s excéntricos."
+      ],
       steps: [
         "Acuéstate boca arriba con talones sobre deslizadores o una toalla en piso liso.",
         "Eleva la cadera en puente (glúteos activos, costillas abajo).",
@@ -328,6 +373,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-5',
+      avoid: [
+        "Rotar la zona lumbar o mover la cadera de lado.",
+        "Usar solo los brazos sin controlar el freno con el abdomen."
+      ],
       steps: [
         "En media rodilla, toma una mancuerna por ambos extremos con brazos casi estirados.",
         "Aprieta glúteo de la pierna trasera y fija costillas y zona lumbar.",
@@ -372,6 +421,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mie-1',
+      avoid: [
+        "Dejar caer la cadera o impulsar con las piernas.",
+        "Subir sin juntar escápulas o cortar el rango sin estirar brazos."
+      ],
       steps: [
         "Colócate debajo de las barras bajas con agarre firme al ancho de hombros.",
         "Aprieta glúteos y abdomen para mantener el cuerpo recto como una tabla.",
@@ -392,6 +445,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-2',
+      avoid: [
+        "Iniciar el tirón con los hombros pegados a las orejas.",
+        "Balancear las piernas para ganar impulso."
+      ],
       steps: [
         "Cuelga de las barras bajas con rodillas flexionadas o piernas en L para regular peso.",
         "Inicia cada rep bajando los hombros lejos de las orejas (depresión escapular).",
@@ -412,6 +469,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-3',
+      avoid: [
+        "Abrir los codos a 90° (en T) y colapsar la cadera al bajar.",
+        "Omitir el empuje hacia atrás en Perro Boca Abajo."
+      ],
       steps: [
         "Manos en barras bajas en plancha firme; codos a 45° del torso.",
         "Baja profundo aprovechando el espacio entre barras hasta estirar el pecho.",
@@ -432,6 +493,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-4',
+      avoid: [
+        "Usar mancuernas muy pesadas y balancear el torso.",
+        "Encoger el cuello o subir los brazos hacia atrás con trapecio."
+      ],
       steps: [
         "Apoya el pecho en el respaldo inclinado de una silla firme o inclínate a 45° con espalda recta.",
         "Sostén mancuernas ligeras con codos ligeramente doblados y palmas enfrentadas.",
@@ -452,6 +517,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-5',
+      avoid: [
+        "Arquear la espalda baja cuando la mancuerna pasa por detrás.",
+        "Mover los codos hacia adelante en el curl martillo."
+      ],
       steps: [
         "De rodillas con glúteos apretados y costillas abajo, toma una mancuerna por los extremos.",
         "Rodea tu cabeza en círculo pegando los codos cerca del cuerpo (8 reps por sentido).",
@@ -530,6 +599,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'vie-1',
+      avoid: [
+        "Dejar que la rodilla delantera se vaya hacia adentro al girar.",
+        "Girar desde la pelvis en lugar de rotar la caja torácica."
+      ],
       steps: [
         "Sostén una mancuerna pegada al pecho con ambos brazos y pies al ancho de cadera.",
         "Da un paso atrás bajando controlado a desplante (rodilla trasera cerca del suelo).",
@@ -549,6 +622,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-2',
+      avoid: [
+        "Girar la pelvis o abrir la cadera al remar la mancuerna.",
+        "Juntar demasiado los pies perdiendo base de apoyo."
+      ],
       steps: [
         "En plancha alta sobre dos mancuernas, separa los pies más ancho que tus hombros.",
         "Haz 1 flexión controlada bajando el pecho entre las manos.",
@@ -569,6 +646,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-3',
+      avoid: [
+        "Rotar las caderas junto con el torso al dar el paso.",
+        "Caminar rápido sin estabilizar cada rotación."
+      ],
       steps: [
         "Sostén una mancuerna pesada pegada al pecho con ambos brazos.",
         "Da un paso firme al frente manteniendo la cadera nivelada.",
@@ -589,6 +670,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-4',
+      avoid: [
+        "Hundir los hombros hacia las orejas (sin empujar las barras).",
+        "Balancear el cuerpo para subir las piernas."
+      ],
       steps: [
         "Sujeta las barras paralelas bajas y apoya todo tu peso en los brazos.",
         "Empuja fuerte las barras hacia abajo para alejar los hombros de las orejas.",
@@ -609,6 +694,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-5',
+      avoid: [
+        "Dejar caer la cadera hacia el suelo en la plancha lateral.",
+        "Arquear el cuello mirando al frente en los nadadores."
+      ],
       steps: [
         "Boca abajo, despega pecho y muslos 2 cm y haz 10 brazadas lentas de nadador atrás y adelante.",
         "Gira directo a plancha lateral sobre un antebrazo con pies juntos y cadera alineada.",
@@ -653,6 +742,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'sab-1',
+      avoid: [
+        "Forzar el rango provocando fatiga o rebotes.",
+        "Aguantar la respiración."
+      ],
       steps: [
         "Desde plancha, lleva un pie por fuera de tu mano y baja la cadera suave.",
         "Rota el pecho hacia la pierna adelantada mirando tu mano arriba.",
@@ -671,6 +764,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-2',
+      avoid: [
+        "Despegar el talón de la pierna que flexiona.",
+        "Bajar con la espalda redondeada."
+      ],
       steps: [
         "Abre piernas anchas sin peso; baja lento hacia un lado manteniendo el talón en el suelo.",
         "Estira la otra pierna con la punta del pie hacia arriba.",
@@ -689,6 +786,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-3',
+      avoid: [
+        "Rotar la pelvis hacia atrás para abrir más la rodilla.",
+        "Dejar los pies separados."
+      ],
       steps: [
         "Acuéstate de lado con rodillas flexionadas a 90° y pies juntos.",
         "Opcional: despega ligeramente la cadera del suelo en plancha lateral corta.",
@@ -707,6 +808,10 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-4',
+      avoid: [
+        "Arquear la zona lumbar al llevar la cadera al frente.",
+        "Estirar hasta sentir dolor o tensión excesiva."
+      ],
       steps: [
         "En media rodilla, aprieta el glúteo trasero y mete la pelvis (retroversión).",
         "Inclínate apenas hacia adelante hasta sentir apertura suave al frente de la cadera.",
@@ -813,6 +918,10 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
   exercises: [
     {
       id: 'lunb-1',
+      avoid: [
+        "Dejar que la rodilla delantera se meta hacia adentro (valgo).",
+        "Apoyar demasiado peso en el pie trasero o rebotar abajo."
+      ],
       steps: [
         "Coloca el empeine trasero sobre un sillón o silla firme; pie delantero 2–3 pasos al frente.",
         "Inclina el torso 10–15° hacia adelante sosteniendo mancuernas a los lados.",
@@ -833,6 +942,10 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-2',
+      avoid: [
+        "Despegar el talón de la pierna flexionada.",
+        "Colapsar el pecho hacia el suelo o doblar la rodilla estirada."
+      ],
       steps: [
         "Abre piernas bien anchas con puntas ligeramente hacia afuera; mancuerna pegada al pecho.",
         "Desplaza la cadera atrás y baja hacia un lado manteniendo ese talón 100% apoyado.",
@@ -853,6 +966,10 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-3',
+      avoid: [
+        "Hiperextender la espalda baja arriba (costillas abiertas).",
+        "Empujar con la punta del pie en lugar del talón."
+      ],
       steps: [
         "Acuéstate boca arriba con una rodilla doblada (talón cerca del glúteo) y la otra pierna estirada arriba.",
         "Empuja el suelo solo con el talón apoyado sin usar la espalda baja.",
@@ -873,6 +990,10 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-4',
+      avoid: [
+        "Encoger hombros hacia las orejas en las Y/W.",
+        "Hacer las repeticiones con impulso sin pausar 2 s."
+      ],
       steps: [
         "Boca abajo, haz 12 retracciones en Y/W con pausa de 2 s arriba sin encoger hombros.",
         "Sin descansar, toma el palo de escoba y haz 12 jalones al pecho boca abajo.",
@@ -893,6 +1014,10 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-5',
+      avoid: [
+        "Subir la cadera como tienda de campaña o golpear fuerte el piso.",
+        "Hundir los hombros sobre las muñecas."
+      ],
       steps: [
         "Coloca las manos firmes sobre las barras paralelas bajas en posición de plancha.",
         "Alinea hombros sobre muñecas y activa el abdomen para que la cadera no suba.",

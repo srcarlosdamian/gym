@@ -185,6 +185,56 @@ export function WorkoutFocusModal({
               )}
             </div>
 
+            {ex.avoid && ex.avoid.length > 0 && (
+              <div
+                className="ds-surface-nested"
+                style={{
+                  padding: '12px 14px',
+                  fontSize: '13px',
+                  color: 'hsl(var(--neutral-300))',
+                  lineHeight: 1.5,
+                }}
+              >
+                <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '8px' }}>
+                  Evitar
+                </div>
+                <ul
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    listStyle: 'none',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                  }}
+                >
+                  {ex.avoid.map((item, idx) => (
+                    <li
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '8px',
+                      }}
+                    >
+                      <span
+                        className="font-mono-code"
+                        style={{
+                          color: 'hsl(var(--primary-400))',
+                          fontSize: '11px',
+                          marginTop: '1px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        ×
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto', paddingTop: '4px' }}>
               <button
                 type="button"
