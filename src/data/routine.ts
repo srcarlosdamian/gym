@@ -20,6 +20,7 @@ export interface Exercise {
   execution: string;
   tempoTag?: string;
   image?: string;
+  youtubeId?: string;
 }
 
 export interface DayRoutine {
@@ -61,6 +62,7 @@ export const DESK_MICRO_BLOCK = {
   exercises: [
     {
       id: 'desk-1',
+      youtubeId: 'QdGTI4Lshg4',
       image: 'exercises/ex_desk_1.jpg',
       order: 1,
       name: 'Retracciones escapulares y elevaciones en Y/W boca abajo',
@@ -74,6 +76,7 @@ export const DESK_MICRO_BLOCK = {
     },
     {
       id: 'desk-2',
+      youtubeId: 'F55tzqJggAY',
       image: 'exercises/ex_desk_2.jpg',
       order: 2,
       name: 'Estiramiento de psoas en zancada de rodillas (con retroversión pélvica)',
@@ -113,6 +116,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'lun-1',
+      youtubeId: 'N-q2uGfOflc',
       image: 'exercises/ex_lun_1.jpg',
         order: 1,
         name: "World's Greatest Stretch (Zancada con rotación torácica)",
@@ -125,6 +129,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-2',
+      youtubeId: 'f_7qIPxw6nE',
       image: 'exercises/ex_lun_2.jpg',
         order: 2,
         name: 'Rotaciones de cadera 90/90 + Círculos en cuadrupedia',
@@ -137,6 +142,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-3',
+      youtubeId: 'ud3qjfjHaCE',
       image: 'exercises/ex_lun_3.jpg',
         order: 3,
         name: 'Dislocaciones y jalones al pecho boca abajo con palo',
@@ -149,6 +155,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-4',
+      youtubeId: 'dPfToVNQehs',
       image: 'exercises/ex_lun_4.jpg',
         order: 4,
         name: 'Puente inverso (cangrejo) con empuje escapular',
@@ -161,6 +168,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-5',
+      youtubeId: 'Jq9zlRyR45c',
       image: 'exercises/ex_lun_5.jpg',
         order: 5,
         name: 'Plancha sobre antebrazos con retroversión pélvica',
@@ -197,6 +205,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mar-1',
+      youtubeId: '6mf0oa2GGUc',
       image: 'exercises/ex_mar_1.jpg',
         order: 1,
         name: 'Sentadilla Goblet Estático-Dinámica (mancuerna al pecho)',
@@ -210,6 +219,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-2',
+      youtubeId: '4I6txKzGkzk',
       image: 'exercises/ex_mar_2.jpg',
         order: 2,
         name: 'Peso Muerto Rumano Unilateral (con mancuerna)',
@@ -223,6 +233,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-3',
+      youtubeId: 'amR7ZbZDqck',
       image: 'exercises/ex_mar_3.jpg',
         order: 3,
         name: 'Desplantes Laterales Explosivos (mancuerna moderada)',
@@ -236,6 +247,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-4',
+      youtubeId: 'e17hjjvQLQQ',
       image: 'exercises/ex_mar_4.jpg',
         order: 4,
         name: 'Curl Femoral Deslizante en Suelo (toalla o deslizadores)',
@@ -249,6 +261,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-5',
+      youtubeId: 'P88g9w0Z5-I',
       image: 'exercises/ex_mar_5.jpg',
         order: 5,
         name: 'Leñadores Diagonales de Rodillas (Half-Kneeling Chop)',
@@ -286,6 +299,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mie-1',
+      youtubeId: 'hXTc1mDnZCw',
       image: 'exercises/ex_mie_1.jpg',
         order: 1,
         name: 'Dominadas Australianas / Remo Invertido en Barras Bajas',
@@ -299,6 +313,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-2',
+      youtubeId: '-QFX2gDASQk',
       image: 'exercises/ex_mie_2.jpg',
         order: 2,
         name: 'Dominadas Asistidas en Barras Bajas (piernas flexionadas / L-sit)',
@@ -312,6 +327,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-3',
+      youtubeId: '2gtyBvA3Uxg',
       image: 'exercises/ex_mie_3.jpg',
         order: 3,
         name: 'Flexiones Profundas en Barras Bajas + Perro Boca Abajo',
@@ -325,6 +341,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-4',
+      youtubeId: 'N_AWzSotxOQ',
       image: 'exercises/ex_mie_4.jpg',
         order: 4,
         name: 'Pájaros para Deltoides Posterior con Pecho Apoyado',
@@ -338,6 +355,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-5',
+      youtubeId: 'rMN4RsM4jmc',
       image: 'exercises/ex_mie_5.jpg',
         order: 5,
         name: 'Halos de Rodillas + Curl Martillo con Mancuernas (Superserie)',
@@ -409,6 +427,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'vie-1',
+      youtubeId: 'E5wJkfl1np8',
       image: 'exercises/ex_vie_1.jpg',
         order: 1,
         name: 'Desplante Atrás a Elevación Explosiva de Rodilla (mancuernas)',
@@ -422,6 +441,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-2',
+      youtubeId: 'NTl_ALR8Tlc',
       image: 'exercises/ex_vie_2.jpg',
         order: 2,
         name: 'Flexión en Suelo con Remo Unilateral (Renegade Row)',
@@ -435,6 +455,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-3',
+      youtubeId: 'E5wJkfl1np8',
       image: 'exercises/ex_vie_3.jpg',
         order: 3,
         name: 'Marcha Atlética con Carga Frontal y Rotación Controlada',
@@ -448,6 +469,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-4',
+      youtubeId: 'SSObIetKzoE',
       image: 'exercises/ex_vie_4.jpg',
         order: 4,
         name: 'L-Sit / Elevaciones de Piernas en Barras Paralelas Bajas',
@@ -461,6 +483,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-5',
+      youtubeId: 'iNbH7_edNI8',
       image: 'exercises/ex_vie_5.jpg',
         order: 5,
         name: 'Nadadores en Prono + Plancha Lateral (Superserie)',
@@ -498,6 +521,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'sab-1',
+      youtubeId: 'N-q2uGfOflc',
       image: 'exercises/ex_lun_1.jpg',
         order: 1,
         name: "World's Greatest Stretch",
@@ -509,6 +533,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-2',
+      youtubeId: 'JaCbmoDqUc4',
       image: 'exercises/ex_sab_2.jpg',
         order: 2,
         name: 'Sentadilla Cosaca Lateral (sin peso)',
@@ -520,6 +545,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-3',
+      youtubeId: 'aQVApsdOLSI',
       image: 'exercises/ex_sab_3.jpg',
         order: 3,
         name: 'Almejas Elevadas para Glúteo Medio',
@@ -531,6 +557,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-4',
+      youtubeId: 'F55tzqJggAY',
       image: 'exercises/ex_desk_2.jpg',
         order: 4,
         name: 'Estiramiento de Psoas en Zancada',
@@ -631,6 +658,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
   exercises: [
     {
       id: 'lunb-1',
+      youtubeId: '4Qnfw1FqWxQ',
       image: 'exercises/ex_lunb_1.jpg',
       order: 1,
       name: 'Sentadilla Búlgara Estático-Dinámica (pie trasero en sillón/silla)',
@@ -644,6 +672,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-2',
+      youtubeId: 'JaCbmoDqUc4',
       image: 'exercises/ex_lunb_2.jpg',
       order: 2,
       name: 'Sentadilla Cosaca con Mancuerna al Pecho',
@@ -657,6 +686,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-3',
+      youtubeId: 'VUl8R0kn6v4',
       image: 'exercises/ex_lunb_3.jpg',
       order: 3,
       name: 'Puente de Glúteo Unilateral',
@@ -670,6 +700,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-4',
+      youtubeId: 'ud3qjfjHaCE',
       image: 'exercises/ex_lunb_4.jpg',
       order: 4,
       name: 'Bloque Postural Extra (Y/W + Jalones con palo boca abajo)',
@@ -683,6 +714,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-5',
+      youtubeId: 'rte-AzwLcUw',
       image: 'exercises/ex_lunb_5.jpg',
       order: 5,
       name: 'Finisher Atlético Silencioso: Mountain Climbers en Barras Bajas',

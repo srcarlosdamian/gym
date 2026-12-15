@@ -1,7 +1,9 @@
-import { Checkmark, CheckmarkFilled, Timer } from '@carbon/icons-react';
+import { useState } from 'react';
+import { Checkmark, CheckmarkFilled, Play, Timer } from '@carbon/icons-react';
 import { DESK_MICRO_BLOCK } from '../data/routine';
 import type { DateLog } from '../hooks/useWorkoutStorage';
 import { toDateKey } from '../hooks/useWorkoutStorage';
+import { VideoModal } from './VideoModal';
 
 interface DeskBlockViewProps {
   selectedDate: Date;
@@ -16,6 +18,7 @@ export function DeskBlockView({
   onToggleDeskDone,
   onStartTimer,
 }: DeskBlockViewProps) {
+  const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
   const dateKey = toDateKey(selectedDate);
   const log = getLog(dateKey);
 
@@ -136,15 +139,26 @@ export function DeskBlockView({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onStartTimer(ex.restSeconds, ex.name)}
-                className="ds-btn ds-btn-outline"
-                style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
-              >
-                <Timer size={13} style={{ color: 'hsl(var(--primary-400))' }} />
-                <span>{ex.restLabel}</span>
-              </button>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                  className="ds-btn ds-btn-outline"
+                  style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
+                >
+                  <Play size={12} style={{ color: 'hsl(var(--primary-400))' }} />
+                  <span>Video</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onStartTimer(ex.restSeconds, ex.name)}
+                  className="ds-btn ds-btn-outline"
+                  style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
+                >
+                  <Timer size={13} style={{ color: 'hsl(var(--primary-400))' }} />
+                  <span>{ex.restLabel}</span>
+                </button>
+              </div>
             </div>
 
             <p style={{ margin: '10px 0 0', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
@@ -153,6 +167,14 @@ export function DeskBlockView({
           </article>
         ))}
       </div>
+
+      {activeVideo && (
+        <VideoModal
+          title={activeVideo.title}
+          youtubeId={activeVideo.youtubeId}
+          onClose={() => setActiveVideo(null)}
+        />
+      )}
     </div>
   );
 }

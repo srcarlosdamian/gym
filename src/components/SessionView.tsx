@@ -11,6 +11,7 @@ import {
   Laptop,
   RainDrop,
   Trophy,
+  Play,
 } from '@carbon/icons-react';
 import {
   MONDAY_SCENARIO_B,
@@ -24,6 +25,7 @@ import {
   getPrecedingSundayKey,
   toDateKey,
 } from '../hooks/useWorkoutStorage';
+import { VideoModal } from './VideoModal';
 
 interface SessionViewProps {
   selectedDate: Date;
@@ -78,6 +80,7 @@ export function SessionView({
   const [expandedCues, setExpandedCues] = useState<Record<string, boolean>>({});
   const [showObjective, setShowObjective] = useState(false);
   const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
 
   const dayId = getDayIdFromDate(selectedDate);
   const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
@@ -593,6 +596,15 @@ export function SessionView({
                     />
                     <button
                       type="button"
+                      onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                      className="ds-btn ds-btn-outline"
+                      style={{ height: '30px', padding: '0 8px', fontSize: '11.5px' }}
+                    >
+                      <Play size={12} style={{ color: 'hsl(var(--primary-400))' }} />
+                      <span>Video</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => toggleCue(ex.id)}
                       className="ds-btn ds-btn-ghost"
                       style={{ height: '30px', padding: '0 8px', fontSize: '11.5px' }}
@@ -752,6 +764,15 @@ export function SessionView({
             />
           </div>
         </div>
+      )}
+
+      {/* Video Tutorial Modal */}
+      {activeVideo && (
+        <VideoModal
+          title={activeVideo.title}
+          youtubeId={activeVideo.youtubeId}
+          onClose={() => setActiveVideo(null)}
+        />
       )}
     </div>
   );
