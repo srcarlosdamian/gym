@@ -137,15 +137,52 @@ export function WorkoutFocusModal({
               className="ds-surface-nested"
               style={{
                 padding: '12px 14px',
-                fontSize: '14px',
+                fontSize: '13.5px',
                 color: 'hsl(var(--neutral-200))',
-                lineHeight: 1.6,
+                lineHeight: 1.5,
               }}
             >
-              <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))', marginBottom: '6px' }}>
-                Instrucciones
+              <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))', marginBottom: '8px' }}>
+                Paso a paso
               </div>
-              {ex.execution}
+              {ex.steps && ex.steps.length > 0 ? (
+                <ol
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    listStyle: 'none',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  }}
+                >
+                  {ex.steps.map((step, idx) => (
+                    <li
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '8px',
+                      }}
+                    >
+                      <span
+                        className="font-mono-code"
+                        style={{
+                          color: 'hsl(var(--primary-400))',
+                          fontSize: '11px',
+                          marginTop: '2px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <span>{ex.execution}</span>
+              )}
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto', paddingTop: '4px' }}>

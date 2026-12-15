@@ -104,9 +104,39 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
               </button>
             </div>
 
-            <p style={{ margin: '10px 0 0', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
-              {ex.execution}
-            </p>
+            {ex.steps && ex.steps.length > 0 ? (
+              <ol
+                style={{
+                  margin: '10px 0 0',
+                  padding: '10px 12px',
+                  listStyle: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  fontSize: '12.5px',
+                  color: 'hsl(var(--neutral-200))',
+                  background: 'hsl(var(--background))',
+                  border: '0.5px solid hsl(var(--border))',
+                  borderRadius: 'var(--radius)',
+                }}
+              >
+                {ex.steps.map((step, idx) => (
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                    <span
+                      className="font-mono-code"
+                      style={{ color: 'hsl(var(--primary-400))', fontSize: '11px', marginTop: '1px', flexShrink: 0 }}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p style={{ margin: '10px 0 0', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
+                {ex.execution}
+              </p>
+            )}
           </article>
         ))}
       </div>

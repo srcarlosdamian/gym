@@ -18,6 +18,7 @@ export interface Exercise {
   restLabel: string;
   restSeconds: number;
   execution: string;
+  steps?: string[];
   tempoTag?: string;
   image?: string;
   youtubeId?: string;
@@ -62,6 +63,12 @@ export const DESK_MICRO_BLOCK = {
   exercises: [
     {
       id: 'desk-1',
+      steps: [
+        "Acuéstate boca abajo con frente apoyada y costillas pegadas al suelo.",
+        "Sube brazos en forma de Y (pulgares arriba) o W (codos doblados a 90°).",
+        "Aprieta omóplatos atrás y abajo por 2 s sin encoger hombros hacia las orejas.",
+        "Baja lento con control y repite 10 veces."
+      ],
       youtubeId: 'QdGTI4Lshg4',
       image: 'exercises/ex_desk_1.jpg',
       order: 1,
@@ -76,6 +83,12 @@ export const DESK_MICRO_BLOCK = {
     },
     {
       id: 'desk-2',
+      steps: [
+        "Colócate en media rodilla (pie delantero a 90°, rodilla trasera en cojín/tapete).",
+        "Aprieta el glúteo de la pierna trasera y mete la pelvis hacia adentro (retroversión).",
+        "Avanza la cadera 3–5 cm sin arquear la espalda baja hasta sentir el estiramiento al frente.",
+        "Mantén 30 s respirando lento y cambia de lado."
+      ],
       youtubeId: 'F55tzqJggAY',
       image: 'exercises/ex_desk_2.jpg',
       order: 2,
@@ -116,6 +129,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'lun-1',
+      steps: [
+        "Desde plancha alta, lleva un pie por fuera de tu mano del mismo lado.",
+        "Aprieta el glúteo de la pierna trasera (rodilla extendida) y baja la cadera.",
+        "Apoya la mano contraria en el suelo y gira el pecho abriendo el otro brazo al techo.",
+        "Sigue tu mano con la mirada, exhala 1 s arriba, baja y alterna."
+      ],
       youtubeId: 'N-q2uGfOflc',
       image: 'exercises/ex_lun_1.jpg',
         order: 1,
@@ -129,6 +148,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-2',
+      steps: [
+        "Siéntate en el suelo con ambas rodillas dobladas a 90° (una al frente, otra al lado).",
+        "Mantén el torso erguido (usa manos atrás solo si necesitas apoyo ligero).",
+        "Rota ambas rodillas hacia el lado contrario sin despegar los talones del suelo.",
+        "Completa 6 por lado y pasa a círculos lentos de cadera en cuadrupedia."
+      ],
       youtubeId: 'f_7qIPxw6nE',
       image: 'exercises/ex_lun_2.jpg',
         order: 2,
@@ -142,6 +167,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-3',
+      steps: [
+        "Acuéstate boca abajo sujetando un palo de escoba más ancho que tus hombros.",
+        "Pega costillas y abdomen al suelo; despega el pecho apenas 2 cm.",
+        "Jala el palo hacia la parte alta del pecho bajando los hombros lejos de las orejas.",
+        "Aprieta escápulas 1 s atrás, extiende brazos al frente y repite."
+      ],
       youtubeId: 'ud3qjfjHaCE',
       image: 'exercises/ex_lun_3.jpg',
         order: 3,
@@ -155,6 +186,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-4',
+      steps: [
+        "Siéntate con manos atrás (dedos apuntando hacia los lados o atrás) y pies apoyados.",
+        "Empuja el suelo con las manos para elevar la cadera hasta formar una mesa.",
+        "Saca el pecho hacia el techo activando el serrato anterior (no hundas los hombros).",
+        "Mantén 25 s apretando glúteos y baja controlado."
+      ],
       youtubeId: 'dPfToVNQehs',
       image: 'exercises/ex_lun_4.jpg',
         order: 4,
@@ -168,6 +205,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-5',
+      steps: [
+        "Apoya antebrazos al ancho de hombros y estira piernas atrás.",
+        "Empuja el suelo con los codos para separar escápulas ligeramente.",
+        "Aprieta glúteos y mete la pelvis (retroversión) para borrar el arco lumbar.",
+        "Sostén 30 s respirando corto por nariz sin dejar caer la cadera."
+      ],
       youtubeId: 'Jq9zlRyR45c',
       image: 'exercises/ex_lun_5.jpg',
         order: 5,
@@ -205,6 +248,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mar-1',
+      steps: [
+        "Pies al ancho de hombros o ligeramente más; sujeta una mancuerna vertical pegada al pecho.",
+        "Baja en 3 s empujando rodillas hacia afuera y manteniendo el torso erguido.",
+        "Frena abajo y haz una pausa isométrica de 2 s sin rebotar ni despegar talones.",
+        "Sube lo más explosivo posible sin saltar (Aceleración Compensatoria)."
+      ],
       youtubeId: '6mf0oa2GGUc',
       image: 'exercises/ex_mar_1.jpg',
         order: 1,
@@ -219,6 +268,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-2',
+      steps: [
+        "Sostén una mancuerna en la mano contraria a la pierna de apoyo (o dos mancuernas).",
+        "Con rodilla de apoyo semiflexionada, lleva la cadera atrás mientras la pierna libre sube recta.",
+        "Mantén la cadera cuadrada (no gires ni abras el pie trasero) y espalda neutra.",
+        "Sube rápido empujando la cadera hacia adelante y apretando el glúteo."
+      ],
       youtubeId: '4I6txKzGkzk',
       image: 'exercises/ex_mar_2.jpg',
         order: 2,
@@ -233,6 +288,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-3',
+      steps: [
+        "Sujeta una mancuerna moderada al pecho; pies juntos al centro.",
+        "Da un paso lateral amplio cargando el peso en el glúteo de la pierna que recibe.",
+        "Mantén la pierna contraria estirada y el pecho alto.",
+        "Empújate con fuerza en un solo movimiento rápido de vuelta al centro."
+      ],
       youtubeId: 'amR7ZbZDqck',
       image: 'exercises/ex_mar_3.jpg',
         order: 3,
@@ -247,6 +308,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-4',
+      steps: [
+        "Acuéstate boca arriba con talones sobre deslizadores o una toalla en piso liso.",
+        "Eleva la cadera en puente (glúteos activos, costillas abajo).",
+        "Desliza los talones hacia afuera lentamente contando 4 s hasta casi estirar piernas.",
+        "Baja la cadera o recoge talones fuerte hacia tus glúteos para repetir."
+      ],
       youtubeId: 'e17hjjvQLQQ',
       image: 'exercises/ex_mar_4.jpg',
         order: 4,
@@ -261,6 +328,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-5',
+      steps: [
+        "En media rodilla, toma una mancuerna por ambos extremos con brazos casi estirados.",
+        "Aprieta glúteo de la pierna trasera y fija costillas y zona lumbar.",
+        "Traza una diagonal desde la cadera baja hacia arriba por encima del hombro opuesto.",
+        "Frena el giro arriba usando el abdomen (sin doblar la lumbar) y regresa controlado."
+      ],
       youtubeId: 'P88g9w0Z5-I',
       image: 'exercises/ex_mar_5.jpg',
         order: 5,
@@ -299,6 +372,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mie-1',
+      steps: [
+        "Colócate debajo de las barras bajas con agarre firme al ancho de hombros.",
+        "Aprieta glúteos y abdomen para mantener el cuerpo recto como una tabla.",
+        "Jala el pecho hacia la barra juntando escápulas al final y pausa 1 s arriba.",
+        "Baja en 2 s hasta estirar brazos por completo."
+      ],
       youtubeId: 'hXTc1mDnZCw',
       image: 'exercises/ex_mie_1.jpg',
         order: 1,
@@ -313,6 +392,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-2',
+      steps: [
+        "Cuelga de las barras bajas con rodillas flexionadas o piernas en L para regular peso.",
+        "Inicia cada rep bajando los hombros lejos de las orejas (depresión escapular).",
+        "Sube el pecho hacia las barras con los codos apuntando hacia abajo/atrás.",
+        "Baja controlado sin soltar la tensión de los hombros."
+      ],
       youtubeId: '-QFX2gDASQk',
       image: 'exercises/ex_mie_2.jpg',
         order: 2,
@@ -327,6 +412,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-3',
+      steps: [
+        "Manos en barras bajas en plancha firme; codos a 45° del torso.",
+        "Baja profundo aprovechando el espacio entre barras hasta estirar el pecho.",
+        "Empuja fuerte arriba y, al extender codos, lleva la cadera atrás y arriba (Perro Boca Abajo).",
+        "Empuja el pecho hacia tus muslos 1 s para abrir la columna torácica y vuelve a plancha."
+      ],
       youtubeId: '2gtyBvA3Uxg',
       image: 'exercises/ex_mie_3.jpg',
         order: 3,
@@ -341,6 +432,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-4',
+      steps: [
+        "Apoya el pecho en el respaldo inclinado de una silla firme o inclínate a 45° con espalda recta.",
+        "Sostén mancuernas ligeras con codos ligeramente doblados y palmas enfrentadas.",
+        "Abre los brazos hacia los lados hasta la altura de los hombros sin usar impulso.",
+        "Controla la bajada en 2 s sintiendo el trabajo en la parte posterior del hombro."
+      ],
       youtubeId: 'N_AWzSotxOQ',
       image: 'exercises/ex_mie_4.jpg',
         order: 4,
@@ -355,6 +452,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-5',
+      steps: [
+        "De rodillas con glúteos apretados y costillas abajo, toma una mancuerna por los extremos.",
+        "Rodea tu cabeza en círculo pegando los codos cerca del cuerpo (8 reps por sentido).",
+        "Ponte de pie o quédate de rodillas y pasa directo a 10 curls martillo con palmas neutras.",
+        "No balancees el torso en el curl; descansa 90 s al terminar ambos."
+      ],
       youtubeId: 'rMN4RsM4jmc',
       image: 'exercises/ex_mie_5.jpg',
         order: 5,
@@ -427,6 +530,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'vie-1',
+      steps: [
+        "Con mancuernas a los lados, da un paso atrás bajando controlado a desplante.",
+        "Mantén el torso firme y el peso repartido en el pie delantero.",
+        "Empuja el suelo con máxima velocidad llevando la rodilla trasera arriba hacia el pecho.",
+        "Estabiliza 1 s arriba sobre una pierna (sin saltar) y vuelve atrás directo."
+      ],
       youtubeId: 'E5wJkfl1np8',
       image: 'exercises/ex_vie_1.jpg',
         order: 1,
@@ -441,6 +550,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-2',
+      steps: [
+        "En plancha alta sobre dos mancuernas, separa los pies más ancho que tus hombros.",
+        "Haz 1 flexión controlada bajando el pecho entre las manos.",
+        "Al subir, bloquea el abdomen y rema una mancuerna hacia tu cadera sin girar la pelvis.",
+        "Apoya firme y rema con el otro brazo."
+      ],
       youtubeId: 'NTl_ALR8Tlc',
       image: 'exercises/ex_vie_2.jpg',
         order: 2,
@@ -455,6 +570,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-3',
+      steps: [
+        "Sostén una mancuerna pesada pegada al pecho con ambos brazos.",
+        "Da un paso firme al frente manteniendo la cadera nivelada.",
+        "Gira únicamente la caja torácica hacia el lado de la pierna adelantada (pelvis fija al frente).",
+        "Vuelve al centro, da el siguiente paso y gira al otro lado (10 pasos totales)."
+      ],
       youtubeId: 'E5wJkfl1np8',
       image: 'exercises/ex_vie_3.jpg',
         order: 3,
@@ -469,6 +590,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-4',
+      steps: [
+        "Sujeta las barras paralelas bajas y apoya todo tu peso en los brazos.",
+        "Empuja fuerte las barras hacia abajo para alejar los hombros de las orejas.",
+        "Sube piernas estiradas (o rodillas al pecho) activando abdomen sin balancearte.",
+        "Sostén 15–20 s respirando corto (o completa 8 elevaciones lentas)."
+      ],
       youtubeId: 'SSObIetKzoE',
       image: 'exercises/ex_vie_4.jpg',
         order: 4,
@@ -483,6 +610,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-5',
+      steps: [
+        "Boca abajo, despega pecho y muslos 2 cm y haz 10 brazadas lentas de nadador atrás y adelante.",
+        "Gira directo a plancha lateral sobre un antebrazo con pies juntos y cadera alineada.",
+        "Sostén 25 s por lado empujando la cadera hacia el techo sin dejarla caer.",
+        "Descansa 60 s y repite 3 rondas."
+      ],
       youtubeId: 'iNbH7_edNI8',
       image: 'exercises/ex_vie_5.jpg',
         order: 5,
@@ -521,6 +654,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'sab-1',
+      steps: [
+        "Desde plancha, lleva un pie por fuera de tu mano y baja la cadera suave.",
+        "Rota el pecho hacia la pierna adelantada mirando tu mano arriba.",
+        "Respira profundo por la nariz y busca fluidez sin forzar rango.",
+        "Haz 4 por lado."
+      ],
       youtubeId: 'N-q2uGfOflc',
       image: 'exercises/ex_lun_1.jpg',
         order: 1,
@@ -533,6 +672,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-2',
+      steps: [
+        "Abre piernas anchas sin peso; baja lento hacia un lado manteniendo el talón en el suelo.",
+        "Estira la otra pierna con la punta del pie hacia arriba.",
+        "Pausa 1 s abajo sintiendo el estiramiento en aductores y pasa al otro lado.",
+        "5 por lado de forma suave."
+      ],
       youtubeId: 'JaCbmoDqUc4',
       image: 'exercises/ex_sab_2.jpg',
         order: 2,
@@ -545,6 +690,12 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-3',
+      steps: [
+        "Acuéstate de lado con rodillas flexionadas a 90° y pies juntos.",
+        "Opcional: despega ligeramente la cadera del suelo en plancha lateral corta.",
+        "Abre la rodilla superior hacia el techo apretando el glúteo medio sin rotar la pelvis atrás.",
+        "10 reps controladas por lado."
+      ],
       youtubeId: 'aQVApsdOLSI',
       image: 'exercises/ex_sab_3.jpg',
         order: 3,
@@ -557,6 +708,11 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-4',
+      steps: [
+        "En media rodilla, aprieta el glúteo trasero y mete la pelvis (retroversión).",
+        "Inclínate apenas hacia adelante hasta sentir apertura suave al frente de la cadera.",
+        "Cero fatiga muscular; respira lento 30 s por lado."
+      ],
       youtubeId: 'F55tzqJggAY',
       image: 'exercises/ex_desk_2.jpg',
         order: 4,
@@ -658,6 +814,12 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
   exercises: [
     {
       id: 'lunb-1',
+      steps: [
+        "Coloca el empeine trasero sobre un sillón o silla firme; pie delantero 2–3 pasos al frente.",
+        "Inclina el torso 10–15° hacia adelante sosteniendo mancuernas a los lados.",
+        "Baja controlado en 3 s hasta que la rodilla trasera casi roce el suelo.",
+        "Haz pausa de 1 s abajo y empuja el suelo explosivo con el talón delantero."
+      ],
       youtubeId: '4Qnfw1FqWxQ',
       image: 'exercises/ex_lunb_1.jpg',
       order: 1,
@@ -672,6 +834,12 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-2',
+      steps: [
+        "Abre piernas bien anchas con puntas ligeramente hacia afuera; mancuerna pegada al pecho.",
+        "Desplaza la cadera atrás y baja hacia un lado manteniendo ese talón 100% apoyado.",
+        "Deja la otra pierna completamente estirada con la punta del pie hacia arriba.",
+        "Empuja fuerte desde el talón para volver al centro y cambia de lado."
+      ],
       youtubeId: 'JaCbmoDqUc4',
       image: 'exercises/ex_lunb_2.jpg',
       order: 2,
@@ -686,6 +854,12 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-3',
+      steps: [
+        "Acuéstate boca arriba con una rodilla doblada (talón cerca del glúteo) y la otra pierna estirada arriba.",
+        "Empuja el suelo solo con el talón apoyado sin usar la espalda baja.",
+        "Sube la cadera hasta alinear rodilla, cadera y hombro; pausa 2 s apretando el glúteo.",
+        "Baja lento sin tocar del todo el suelo y completa 10 reps por pierna."
+      ],
       youtubeId: 'VUl8R0kn6v4',
       image: 'exercises/ex_lunb_3.jpg',
       order: 3,
@@ -700,6 +874,12 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-4',
+      steps: [
+        "Boca abajo, haz 12 retracciones en Y/W con pausa de 2 s arriba sin encoger hombros.",
+        "Sin descansar, toma el palo de escoba y haz 12 jalones al pecho boca abajo.",
+        "Mantén la frente cerca del suelo y costillas pegadas en todo momento.",
+        "Descansa 60 s y repite 3 rondas."
+      ],
       youtubeId: 'ud3qjfjHaCE',
       image: 'exercises/ex_lunb_4.jpg',
       order: 4,
@@ -714,6 +894,12 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-5',
+      steps: [
+        "Coloca las manos firmes sobre las barras paralelas bajas en posición de plancha.",
+        "Alinea hombros sobre muñecas y activa el abdomen para que la cadera no suba.",
+        "Lleva una rodilla al pecho y alterna rápido pero controlado (sin golpear el piso).",
+        "Trabaja 20 s continuos y descansa 40 s (4 rondas en total)."
+      ],
       youtubeId: 'rte-AzwLcUw',
       image: 'exercises/ex_lunb_5.jpg',
       order: 5,
