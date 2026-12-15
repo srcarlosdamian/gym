@@ -311,31 +311,32 @@ execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) 
     exercises: [
       {
         id: 'mar-1',
-      youtubeStart: 10,
-      avoid: [
-        "Despegar talones del suelo o meter rodillas hacia adentro.",
-        "Rebotar en el fondo en lugar de hacer la pausa isométrica de 2 s."
-      ],
-      steps: [
-        "Pies al ancho de hombros o ligeramente más; sujeta una mancuerna vertical pegada al pecho.",
-        "Baja en 3 s empujando rodillas hacia afuera y manteniendo el torso erguido.",
-        "Frena abajo y haz una pausa isométrica de 2 s sin rebotar ni despegar talones.",
-        "Sube lo más explosivo posible sin saltar (Aceleración Compensatoria)."
-      ],
-      youtubeId: '6mf0oa2GGUc',
-      image: 'exercises/ex_mar_1.jpg',
-      images: ['exercises/ex_mar_1.jpg', 'exercises/ex_mar_1_b.jpg'],
+        youtubeStart: 10,
+        avoid: [
+          'Arquear la espalda baja al bajar o subir.',
+          'Dejar que la rodilla delantera se meta hacia adentro (valgo) o despegar el talón delantero.',
+        ],
+        steps: [
+          'Colócate en posición de paso largo (un pie adelante firme y el otro atrás apoyado en metatarso) con brazos relajados a los lados (sin peso o con mancuernas ligeras).',
+          'Inclina ligeramente el torso hacia adelante (10–15°) manteniendo la espalda neutra y baja controlado en 3 s hasta que la rodilla trasera casi roce el suelo.',
+          'Frena abajo y haz una pausa isométrica de 2 s sin rebotar ni perder tensión en el abdomen.',
+          'Empuja fuerte el suelo con el talón delantero y sube lo más explosivo posible sin despegar el pie (Aceleración Compensatoria).',
+        ],
+        youtubeId: 'Ca9P1Te6vvA',
+        image: 'exercises/ex_mar_1.jpg?v=2',
+        images: ['exercises/ex_mar_1_b.jpg?v=2', 'exercises/ex_mar_1.jpg?v=2'],
         order: 1,
-        name: 'Sentadilla Goblet Estático-Dinámica (mancuerna al pecho)',
-        setsReps: '4 × 6–8',
+        name: 'Sentadilla Split Unilateral Estático-Dinámica',
+        setsReps: '4 × 6–8 por pierna (3 × 6–8 si Lunes fue B)',
         setsCount: 4,
         restLabel: '2–3 min',
         restSeconds: 150,
-        tempoTag: '3s baja · 2s pausa · Explosivo',
-                muscles: ["Cuádriceps","Glúteos","Core anterior","Espalda alta"],
-        benefit: "La pausa de 2 s elimina el rebote y multiplica tu fuerza de arranque (RFD) con carga segura para la lumbar.",
-execution:
-          'Baja controlado en 3 s, haz pausa isométrica de 2 s abajo y sube explosivo sin despegar talones.',
+        tempoTag: '3s baja · 2s pausa · ⚡ Explosivo',
+        muscles: ['Cuádriceps', 'Glúteos', 'Estabilidad de cadera y tobillo'],
+        benefit:
+          'Permite aplicar máxima fuerza explosiva unilateral con la pelvis bloqueada, eliminando la flexión y palanca lumbar de la sentadilla bilateral.',
+        execution:
+          'Baja en 3 s con torso ligeramente inclinado (10–15°), haz pausa de 2 s abajo y empuja explosivo con el talón delantero.',
       },
       {
         id: 'mar-2',
