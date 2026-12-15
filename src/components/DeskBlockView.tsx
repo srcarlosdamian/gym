@@ -114,6 +114,39 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
               </button>
             </div>
 
+            {(ex.muscles?.length || ex.benefit) && (
+              <div
+                style={{
+                  marginTop: '10px',
+                  padding: '10px 12px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  background: 'hsl(var(--background))',
+                  border: '0.5px solid hsl(var(--border))',
+                  borderRadius: 'var(--radius)',
+                }}
+              >
+                {ex.muscles && ex.muscles.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
+                    <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginRight: '4px' }}>
+                      Trabaja:
+                    </span>
+                    {ex.muscles.map((muscle, idx) => (
+                      <span key={idx} className="ds-badge ds-badge-muted">
+                        {muscle}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {ex.benefit && (
+                  <p style={{ margin: 0, fontSize: '12.5px', color: 'hsl(var(--neutral-200))', lineHeight: 1.45 }}>
+                    {ex.benefit}
+                  </p>
+                )}
+              </div>
+            )}
+
             {ex.steps && ex.steps.length > 0 ? (
               <ol
                 style={{

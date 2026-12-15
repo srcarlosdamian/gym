@@ -209,6 +209,51 @@ export function WorkoutFocusModal({
               {ex.name}
             </h2>
 
+            {(ex.muscles?.length || ex.benefit) && (
+              <div
+                className="ds-surface-nested"
+                style={{
+                  padding: '12px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                {ex.muscles && ex.muscles.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+                      Qué trabaja
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                      {ex.muscles.map((muscle, idx) => (
+                        <span key={idx} className="ds-badge ds-badge-muted">
+                          {muscle}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {ex.benefit && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+                      Para qué sirve
+                    </div>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '13px',
+                        color: 'hsl(var(--neutral-200))',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {ex.benefit}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div
               className="ds-surface-nested"
               style={{

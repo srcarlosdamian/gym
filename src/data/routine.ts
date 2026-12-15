@@ -20,6 +20,8 @@ export interface Exercise {
   execution: string;
   steps?: string[];
   avoid?: string[];
+  muscles?: string[];
+  benefit?: string;
   tempoTag?: string;
   image?: string;
   images?: string[];
@@ -87,7 +89,9 @@ export const DESK_MICRO_BLOCK = {
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: 'Pausa 2 s arriba',
-      execution:
+            muscles: ["Trapecio medio e inferior","Romboides","Deltoides posterior"],
+      benefit: "Corrige los hombros adelantados por el monitor, abre la postura torácica y quita tensión del cuello.",
+execution:
         'Pausa de 2 s arriba apretando omóplatos sin encoger hombros hacia las orejas.',
     },
     {
@@ -113,7 +117,9 @@ export const DESK_MICRO_BLOCK = {
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: '30 s / lado',
-      execution:
+            muscles: ["Psoas ilíaco","Flexores de cadera","Glúteo mayor"],
+      benefit: "Libera la tensión lumbar acumulada por estar sentado y devuelve extensión de cadera para correr más fluido.",
+execution:
         'Mete ligeramente la pelvis (retroversión) y aprieta el glúteo de la pierna trasera para contrarrestar las horas sentado.',
     },
   ] as Exercise[],
@@ -164,7 +170,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         setsCount: 2,
         restLabel: '45 s',
         restSeconds: 45,
-        execution:
+                muscles: ["Cadera (psoas y aductores)","Columna torácica","Glúteos"],
+        benefit: "Desbloquea caderas rígidas tras el partido del domingo y mejora la rotación del tronco sin forzar la lumbar.",
+execution:
           'Mano apoyada en el suelo, gira el pecho hacia la pierna adelantada mirando tu mano arriba.',
       },
       {
@@ -189,7 +197,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         setsCount: 2,
         restLabel: '45 s',
         restSeconds: 45,
-        execution:
+                muscles: ["Rotadores internos/externos de cadera","Cápsula articular","Core"],
+        benefit: "Lubrica la articulación de la cadera después de los cambios de dirección en cancha y previene molestias inguinales.",
+execution:
           'Mantén la espalda neutra; mueve solo la articulación de la cadera sin balancear la pelvis.',
       },
       {
@@ -214,7 +224,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         setsCount: 3,
         restLabel: '60 s',
         restSeconds: 60,
-        execution:
+                muscles: ["Dorsal ancho","Trapecio inferior","Manguito rotador"],
+        benefit: "Descomprime la espalda alta y fortalece la tracción postural para mantener el pecho abierto todo el día.",
+execution:
           'Usa un palo de escoba; mantén costillas pegadas al suelo y baja los hombros lejos de las orejas.',
       },
       {
@@ -240,7 +252,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '60 s',
       restSeconds: 60,
       tempoTag: 'Depresión escapular',
-      execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) y alterna 4 Crab Reach por lado abriendo pecho.',
+            muscles: ["Pectoral mayor","Hombros","Extensores torácicos","Glúteos"],
+      benefit: "Revierte el encorvamiento del escritorio abriendo pecho y hombros mientras activa la cadena posterior.",
+execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) y alterna 4 Crab Reach por lado abriendo pecho.',
       },
       {
         id: 'lun-5',
@@ -264,7 +278,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         setsCount: 3,
         restLabel: '60 s',
         restSeconds: 60,
-        execution:
+                muscles: ["Transverso abdominal","Oblicuos","Glúteos","Serrato anterior"],
+        benefit: "Alinea la pelvis para proteger la zona lumbar y construye un abdomen firme que transfiere fuerza al correr.",
+execution:
           'Aprieta glúteos y mete ligeramente la pelvis para evitar que la zona lumbar se arquee.',
       },
     ],
@@ -314,7 +330,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '2–3 min',
         restSeconds: 150,
         tempoTag: '3s baja · 2s pausa · Explosivo',
-        execution:
+                muscles: ["Cuádriceps","Glúteos","Core anterior","Espalda alta"],
+        benefit: "La pausa de 2 s elimina el rebote y multiplica tu fuerza de arranque (RFD) con carga segura para la lumbar.",
+execution:
           'Baja controlado en 3 s, haz pausa isométrica de 2 s abajo y sube explosivo sin despegar talones.',
       },
       {
@@ -340,7 +358,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '2 min',
         restSeconds: 120,
         tempoTag: 'CAT · Empuje rápido',
-        execution:
+                muscles: ["Isquiotibiales","Glúteo mayor y medio","Pie y tobillo"],
+        benefit: "Protege los isquios contra desgarros al frenar o patear y mejora tu equilibrio al apoyar una sola pierna.",
+execution:
           'Cadera cuadrada (no abras el pie trasero), espalda neutra y empuje rápido de cadera al subir.',
       },
       {
@@ -366,7 +386,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: 'Cambio de dirección',
-        execution:
+                muscles: ["Glúteo medio","Aductores","Cuádriceps"],
+        benefit: "Te da empuje lateral explosivo para cambiar de ritmo y dirección en cancha con rodillas estables.",
+execution:
           'Baja profundo hacia un lado cargando el glúteo y empújate de vuelta al centro en un solo movimiento rápido.',
       },
       {
@@ -392,7 +414,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: '4 s excéntrico lento',
-        execution:
+                muscles: ["Isquiotibiales (excéntrico)","Glúteos","Pantorrillas"],
+        benefit: "Fortalece el frenado de los isquios en 4 s — la mejor vacuna contra tirones en sprints de fútbol.",
+execution:
           'Cadera elevada en puente; desliza talones hacia afuera en 4 s (excéntrico lento) y recoge. Silencioso y protege isquios.',
       },
       {
@@ -418,7 +442,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '60 s',
         restSeconds: 60,
         tempoTag: 'Core anti-rotación',
-        execution:
+                muscles: ["Oblicuos","Core anti-rotación","Hombros","Glúteo estabilizador"],
+        benefit: "Mejora la estabilidad del tronco al disputar balones, chocar hombro con hombro o girar a máxima velocidad.",
+execution:
           'Con una mancuerna tomada por los extremos, traza una diagonal sin rotar ni doblar la zona lumbar.',
       },
     ],
@@ -468,7 +494,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '2 min',
         restSeconds: 120,
         tempoTag: 'Pausa 1 s arriba',
-        execution:
+                muscles: ["Dorsal ancho","Romboides","Trapecio medio","Bíceps"],
+        benefit: "Construye una espalda ancha y fuerte que jala tus hombros hacia atrás de forma natural y mejora tu postura.",
+execution:
           'Cuerpo rígido como tabla, lleva el pecho hacia la barra juntando escápulas al final y pausa 1 s.',
       },
       {
@@ -494,7 +522,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '2 min',
         restSeconds: 120,
         tempoTag: 'Depresión escapular',
-        execution:
+                muscles: ["Dorsal ancho","Redondo mayor","Trapecio inferior","Bíceps y antebrazo"],
+        benefit: "Aumenta fuerza de tracción vertical y control escapular sin sobrecargar el cuello.",
+execution:
           'Inicia cada repetición bajando los hombros (depresión escapular) antes de flexionar los codos.',
       },
       {
@@ -520,7 +550,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: 'Rango completo',
-        execution:
+                muscles: ["Pectoral","Tríceps","Deltoides anterior","Serrato y columna torácica"],
+        benefit: "Mayor rango de movimiento para pecho y tríceps mientras abre tu espalda alta en cada repetición.",
+execution:
           'Aprovecha el rango extra de las barras; al subir, empuja la cadera atrás abriendo la columna torácica.',
       },
       {
@@ -546,7 +578,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '60–90 s',
         restSeconds: 75,
         tempoTag: 'Sin impulso',
-        execution:
+                muscles: ["Deltoides posterior","Trapecio medio","Manguito rotador"],
+        benefit: "Equilibra el hombro frente a las horas de escritorio y te da hombros más redondos, sanos y estables.",
+execution:
           'Apoya el pecho en el respaldo de una silla firme o inclínate a 45°; abre brazos con mancuernas ligeras sin impulso.',
       },
       {
@@ -572,7 +606,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '90 s',
       restSeconds: 90,
       tempoTag: 'Superserie · Manguito',
-      execution: 'Rodea la cabeza con pausa de 1 s atrás bajando escápulas; pasa directo a curl martillo controlado.',
+            muscles: ["Manguito rotador","Hombros","Core","Bíceps y braquiorradial"],
+      benefit: "Lubrica y protege tus hombros en 360° mientras suma fuerza y volumen funcional en brazos.",
+execution: 'Rodea la cabeza con pausa de 1 s atrás bajando escápulas; pasa directo a curl martillo controlado.',
       },
     ],
   },
@@ -655,7 +691,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '2 min',
       restSeconds: 120,
       tempoTag: 'Anti-rotación',
-      execution: 'Baja a desplante atrás con mancuerna al pecho, gira el torso controlado hacia la pierna adelantada sin desviar la rodilla ni la pelvis.',
+            muscles: ["Cuádriceps","Glúteos","Oblicuos","Estabilidad de tobillo"],
+      benefit: "Integra fuerza de pierna con control rotacional para girar y acelerar en cancha sin perder equilibrio.",
+execution: 'Baja a desplante atrás con mancuerna al pecho, gira el torso controlado hacia la pierna adelantada sin desviar la rodilla ni la pelvis.',
       },
       {
         id: 'vie-2',
@@ -680,7 +718,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: 'Pelvis fija',
-        execution:
+                muscles: ["Pectoral","Dorsal","Core anti-rotación","Tríceps"],
+        benefit: "Trabaja empuje, tracción y abdomen al mismo tiempo, blindando tu centro ante cargas asimétricas.",
+execution:
           'Pies separados al ancho de hombros; rema la mancuerna hacia la cadera evitando que la pelvis gire.',
       },
       {
@@ -706,7 +746,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: 'Disociación torácica',
-        execution:
+                muscles: ["Core profundo","Flexores de cadera","Columna torácica","Glúteo de apoyo"],
+        benefit: "Transfiere directamente la coordinación pierna-tronco de la carrera sin generar impacto ni ruido.",
+execution:
           'Sostén una mancuerna pesada frente al pecho; da pasos firmes girando solo la caja torácica sobre la pierna adelantada.',
       },
       {
@@ -732,7 +774,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '90 s',
         restSeconds: 90,
         tempoTag: 'Empuje escapular',
-        execution:
+                muscles: ["Abdomen inferior","Flexores de cadera","Depresores escapulares","Tríceps"],
+        benefit: "Desarrolla un core de calistenia sólido y fortalece la depresión de hombros para descomprimir el cuello.",
+execution:
           'Empuja fuerte las barras hacia abajo para alejar hombros de las orejas; activa abdomen sin balancearte.',
       },
       {
@@ -758,7 +802,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         restLabel: '60 s',
         restSeconds: 60,
         tempoTag: 'Superserie cierre',
-        execution:
+                muscles: ["Extensores torácicos","Glúteo medio","Oblicuos","Cuadrado lumbar"],
+        benefit: "Cierra la semana reforzando toda tu faja lumbar y espalda alta para llegar protegido al partido.",
+execution:
           'Cierra la semana reforzando extensores torácicos y estabilidad lateral de cadera/lumbar.',
       },
     ],
@@ -807,7 +853,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: 'Cadera y torácica',
-      execution: 'Transición fluida y respiración nasal profunda en cada rotación.',
+            muscles: ["Cadera","Columna torácica","Isquiotibiales","Glúteos"],
+      benefit: "Despierta las articulaciones clave antes del domingo para sentirte ágil y suelto desde el minuto 1.",
+execution: 'Transición fluida y respiración nasal profunda en cada rotación.',
       },
       {
         id: 'sab-2',
@@ -831,7 +879,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: 'Aductores y tobillo',
-      execution: 'Mantén el talón apoyado y abre aductores con control suave.',
+            muscles: ["Aductores","Tobillo","Cadera"],
+      benefit: "Gana movilidad lateral en ingle y tobillo sin fatigar las piernas antes del partido.",
+execution: 'Mantén el talón apoyado y abre aductores con control suave.',
       },
       {
         id: 'sab-3',
@@ -855,7 +905,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: 'Estabilidad rodilla',
-      execution: 'Activa el glúteo medio para proteger rodillas en los cambios de ritmo del domingo.',
+            muscles: ["Glúteo medio","Estabilizadores de rodilla","Oblicuos"],
+      benefit: "Activa el glúteo lateral para proteger tus rodillas en giros y frenados sobre cancha de concreto.",
+execution: 'Activa el glúteo medio para proteger rodillas en los cambios de ritmo del domingo.',
       },
       {
         id: 'sab-4',
@@ -879,7 +931,9 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       restLabel: '30 s',
       restSeconds: 30,
       tempoTag: 'Descompresión lumbar',
-      execution: 'Sin fatiga muscular; libera la extensión de cadera para el sprint.',
+            muscles: ["Psoas ilíaco","Recto femoral","Glúteo mayor"],
+      benefit: "Suelta la cadera anterior para correr con zancada amplia y sin tirantez en la espalda baja.",
+execution: 'Sin fatiga muscular; libera la extensión de cadera para el sprint.',
       },
     ],
   },
@@ -993,7 +1047,9 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
       restLabel: '2 min',
       restSeconds: 120,
       tempoTag: '3s baja · 1s pausa · Explosivo',
-      execution:
+            muscles: ["Cuádriceps","Glúteo mayor y medio","Estabilizadores de tobillo"],
+      benefit: "Desarrolla potencia explosiva a una pierna para arrancadas y frenados en fútbol, sin impacto en el 2.º piso.",
+execution:
         'Con mancuernas, pie trasero apoyado en sillón o silla. Baja controlado en 3 s, pausa 1 s abajo y sube explosivo.',
     },
     {
@@ -1019,7 +1075,9 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
       restLabel: '90 s',
       restSeconds: 90,
       tempoTag: 'Movilidad con carga',
-      execution:
+            muscles: ["Aductores","Glúteos","Cuádriceps","Movilidad de tobillo"],
+      benefit: "Blinda la ingle y los aductores contra tirones en recortes laterales y amplía tu rango de sentadilla.",
+execution:
         'Sostén la mancuerna al pecho, baja profundo hacia un lado manteniendo el talón apoyado y empuja fuerte al centro.',
     },
     {
@@ -1045,7 +1103,9 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
       restLabel: '60 s',
       restSeconds: 60,
       tempoTag: 'Pausa 2 s arriba',
-      execution:
+            muscles: ["Glúteo mayor","Isquiotibiales","Estabilidad pélvica"],
+      benefit: "Aumenta la potencia de empuje de cadera en cada zancada y descarga el trabajo excesivo de la espalda baja.",
+execution:
         'Sube la cadera empujando con el talón y haz pausa de 2 s arriba apretando glúteo sin arquear la lumbar.',
     },
     {
@@ -1071,7 +1131,9 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
       restLabel: '60 s',
       restSeconds: 60,
       tempoTag: 'Postura alta',
-      execution:
+            muscles: ["Trapecio medio/inferior","Romboides","Extensores dorsales"],
+      benefit: "Refuerza la musculatura que sostiene una postura erguida y previene dolor cervical por trabajo en computadora.",
+execution:
         'Combina 12 retracciones en Y/W boca abajo con 12 jalones al pecho con palo manteniendo costillas pegadas al suelo.',
     },
     {
@@ -1097,7 +1159,9 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
       restLabel: '40 s',
       restSeconds: 40,
       tempoTag: 'Piques sin ruido',
-      execution:
+            muscles: ["Core completo","Flexores de cadera","Serrato y hombros"],
+      benefit: "Simula piques intermitentes de fútbol elevando pulsaciones y resistencia abdominal totalmente en silencio.",
+execution:
         '20 s de Mountain Climbers controlados en barras bajas por 40 s de descanso; simula piques intermitentes sin ruido en el piso.',
     },
   ],
