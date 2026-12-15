@@ -472,9 +472,9 @@ export function App() {
                     fontSize: '11.5px',
                     fontFamily: 'var(--font-mono)',
                     flexShrink: 0,
-                    background: isSelected ? 'var(--primary-cta)' : 'hsl(var(--card))',
-                    color: isSelected ? '#fff' : 'hsl(var(--neutral-300))',
-                    border: isSelected ? 'none' : '0.5px solid hsl(var(--border))',
+                    background: isSelected ? 'hsl(var(--accent))' : 'hsl(var(--card))',
+                    color: isSelected ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
+                    border: 'none',
                   }}
                 >
                   {r.shortName} {d.getDate()}

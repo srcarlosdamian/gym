@@ -240,9 +240,9 @@ export function SessionView({
                 height: '30px',
                 fontSize: '12px',
                 padding: '0 10px',
-                background: !isRainMode ? 'var(--primary-cta)' : 'hsl(var(--background))',
-                color: !isRainMode ? '#fff' : 'hsl(var(--neutral-300))',
-                border: !isRainMode ? 'none' : '0.5px solid hsl(var(--neutral-700))',
+                background: !isRainMode ? 'hsl(var(--accent))' : 'hsl(var(--background))',
+                color: !isRainMode ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
+                border: !isRainMode ? 'none' : '0.5px solid hsl(var(--border))',
               }}
             >
               <Trophy size={13} />
@@ -257,9 +257,9 @@ export function SessionView({
                 height: '30px',
                 fontSize: '12px',
                 padding: '0 10px',
-                background: isRainMode ? 'var(--primary-cta)' : 'hsl(var(--background))',
-                color: isRainMode ? '#fff' : 'hsl(var(--neutral-300))',
-                border: isRainMode ? 'none' : '0.5px solid hsl(var(--neutral-700))',
+                background: isRainMode ? 'hsl(var(--accent))' : 'hsl(var(--background))',
+                color: isRainMode ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
+                border: isRainMode ? 'none' : '0.5px solid hsl(var(--border))',
               }}
             >
               <RainDrop size={13} />
