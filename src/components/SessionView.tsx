@@ -297,52 +297,6 @@ export function SessionView({
         </div>
       )}
 
-      {/* Minimalist Biomechanical Diagram */}
-      {routine.diagram && (
-        <section className="ds-surface" style={{ overflow: 'hidden' }}>
-          <div
-            style={{
-              aspectRatio: '16 / 9',
-              maxHeight: '260px',
-              width: '100%',
-              background: '#171717',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderBottom: '0.5px solid hsl(var(--border))',
-            }}
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}${routine.diagram.src}`}
-              alt={routine.diagram.caption}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                display: 'block',
-              }}
-            />
-          </div>
-          <div
-            style={{
-              padding: '8px 12px',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '6px',
-            }}
-          >
-            {routine.diagram.poses.map((pose, idx) => (
-              <span key={pose} className="ds-badge ds-badge-muted" style={{ textTransform: 'none' }}>
-                <span className="font-mono-code" style={{ color: 'hsl(var(--primary-400))' }}>
-                  0{idx + 1}
-                </span>
-                {pose}
-              </span>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Clean Exercise Cards (No Checklists / Progress) */}
       {routine.exercises.length > 0 && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
