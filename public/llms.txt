@@ -1,0 +1,19 @@
+# Rutina Semanal — Potencia, Postura y Fútbol (21:10 hrs)
+
+URL: https://srcarlosdamian.github.io/gym/
+
+Aplicación web de entrenamiento semanal enfocada en fuerza, potencia sin impacto (CAT y métodos estático-dinámicos), postura diaria y fútbol dominical con variante por lluvia.
+
+## Estructura Semanal
+- **Lunes a Viernes (Micro-hábito escritorio · 5–7 min):** Retracciones escapulares Y/W boca abajo (2×10) + Estiramiento de psoas en zancada (2×30 s/lado).
+- **Domingo (Base):**
+  - Sí hubo fútbol: Paseo con Sharpie + Desayuno pre-partido (café con miel, pan tostado con crema de cacahuate/mermelada, 2 botellas de electrolitos) + Partido en cancha de concreto.
+  - No hubo fútbol (Lluvia): Paseo con Sharpie (8,000–9,000+ pasos) + descanso muscular completo sin carga extra.
+- **Lunes (21:10 hrs · Dos escenarios):**
+  - Escenario A (Sí hubo partido): Recuperación Activa y Postura (World's Greatest Stretch, 90/90, jalones con palo, Crab Reach + Puente inverso, plancha con retroversión pélvica).
+  - Escenario B (No hubo partido por lluvia): Día Muy Activo (Sentadilla Búlgara estático-dinámica, Sentadilla Cosaca con mancuerna, Puente de glúteo unilateral, Bloque postural Y/W + palo, Mountain Climbers en barras bajas).
+- **Martes (21:10 hrs):** Tren Inferior Fuerza/Explosividad + Core (Sentadilla Goblet estático-dinámica, Peso Muerto Rumano Unilateral, Desplantes laterales explosivos, Curl femoral deslizante 4 s, Leñadores diagonales). Si el lunes fue Escenario B, bajar a 3 series en los 2 primeros ejercicios.
+- **Miércoles (21:10 hrs):** Tren Superior Calistenia, Pesas y Postura (Dominadas australianas, Dominadas asistidas, Flexiones profundas en barras bajas + Perro boca abajo, Pájaros deltoide posterior, Superserie Halos + Curl martillo).
+- **Jueves:** Descanso total de fuerza (8,000–9,000+ pasos + paseo con Sharpie).
+- **Viernes (21:10 hrs):** Full Body Atlético Sin Impacto (Desplante atrás con rotación controlada, Renegade Row, Marcha atlética con carga frontal y rotación, L-Sit en paralelas bajas, Superserie Nadadores + Plancha lateral).
+- **Sábado:** Descarga Pre-Partido (20 min movilidad fluida: World's Greatest Stretch, Cosaca sin peso, Almejas elevadas, Estiramiento de psoas).
