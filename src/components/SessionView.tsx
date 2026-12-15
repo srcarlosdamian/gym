@@ -5,11 +5,11 @@ import {
   Close,
   Flash,
   Time,
-  Timer,
   Laptop,
   RainDrop,
   Trophy,
   Play,
+  PlayFilledAlt,
 } from '@carbon/icons-react';
 import {
   MONDAY_SCENARIO_B,
@@ -23,6 +23,7 @@ import {
   toDateKey,
 } from '../hooks/useWorkoutStorage';
 import { VideoModal } from './VideoModal';
+import { WorkoutFocusModal } from './WorkoutFocusModal';
 
 interface SessionViewProps {
   selectedDate: Date;
@@ -56,10 +57,10 @@ export function SessionView({
   onOpenDeskView,
   onGoToday,
 }: SessionViewProps) {
-  const [expandedCues, setExpandedCues] = useState<Record<string, boolean>>({});
   const [showObjective, setShowObjective] = useState(false);
   const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
   const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
+  const [focusIndex, setFocusIndex] = useState<number | null>(null);
 
   const dayId = getDayIdFromDate(selectedDate);
   const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
@@ -111,10 +112,6 @@ export function SessionView({
     MONTH_SHORT[selectedDate.getMonth()]
   }`;
 
-  const toggleCue = (id: string) => {
-    setExpandedCues((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Clean Session Header */}
@@ -165,15 +162,29 @@ export function SessionView({
           <h1 className="ds-h1">{routine.focus}</h1>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowObjective((v) => !v)}
-          className="ds-btn ds-btn-outline"
-          style={{ height: '32px', fontSize: '12px' }}
-        >
-          <span>Objetivo</span>
-          {showObjective ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button
+            type="button"
+            onClick={() => setShowObjective((v) => !v)}
+            className="ds-btn ds-btn-outline"
+            style={{ height: '32px', fontSize: '12px' }}
+          >
+            <span>Objetivo</span>
+            {showObjective ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+
+          {routine.exercises.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setFocusIndex(0)}
+              className="ds-btn ds-btn-primary"
+              style={{ padding: '0 14px' }}
+            >
+              <PlayFilledAlt size={13} />
+              <span>Iniciar</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Collapsible Objective */}
@@ -297,170 +308,142 @@ export function SessionView({
         </div>
       )}
 
-      {/* Clean Exercise Cards (No Checklists / Progress) */}
+      {/* Minimal General Exercise List — tap any card or Iniciar to enter Focus Mode */}
       {routine.exercises.length > 0 && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
-            Ejercicios
-          </span>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+              Ejercicios ({routine.exercises.length})
+            </span>
+            <span style={{ fontSize: '11.5px', color: 'hsl(var(--neutral-500))' }}>
+              Toca uno para enfocar
+            </span>
+          </div>
 
-          {routine.exercises.map((ex) => {
-            const isExpanded = Boolean(expandedCues[ex.id]);
-
-            return (
-              <article
-                key={ex.id}
-                className="ds-surface"
-                style={{ padding: '14px' }}
+          {routine.exercises.map((ex, idx) => (
+            <article
+              key={ex.id}
+              className="ds-surface"
+              style={{
+                padding: '10px 12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+              }}
+            >
+              {/* Left: Thumbnail + Minimal Info (click opens Focus Mode at this exercise) */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  minWidth: 0,
+                  flex: 1,
+                }}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                  }}
-                >
-                  {/* Left: Thumbnail + Number + Badges + Name */}
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', minWidth: 0, flex: 1 }}>
-                    {ex.image && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setZoomedImage({
-                            src: `${import.meta.env.BASE_URL}${ex.image}`,
-                            title: ex.name,
-                          })
-                        }
-                        style={{
-                          width: '96px',
-                          height: '72px',
-                          borderRadius: '8px',
-                          overflow: 'hidden',
-                          border: '0.5px solid hsl(var(--border))',
-                          background: '#171717',
-                          padding: 0,
-                          cursor: 'zoom-in',
-                          flexShrink: 0,
-                        }}
-                        title="Ampliar ilustración"
-                      >
-                        <img
-                          src={`${import.meta.env.BASE_URL}${ex.image}`}
-                          alt={ex.name}
-                          loading="lazy"
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            display: 'block',
-                          }}
-                        />
-                      </button>
-                    )}
-
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                        <span
-                          className="font-mono-code"
-                          style={{
-                            padding: '1px 6px',
-                            borderRadius: '4px',
-                            background: 'hsl(var(--neutral-800))',
-                            color: 'hsl(var(--primary-400))',
-                            fontSize: '11px',
-                          }}
-                        >
-                          {String(ex.order).padStart(2, '0')}
-                        </span>
-                        <span className="ds-badge ds-badge-muted tabular-nums">
-                          {ex.setsReps}
-                        </span>
-                        {ex.tempoTag && (
-                          <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>
-                        )}
-                      </div>
-
-                      <h3
-                        style={{
-                          margin: 0,
-                          fontSize: '15px',
-                          fontWeight: 600,
-                          lineHeight: 1.3,
-                          color: 'hsl(var(--foreground))',
-                        }}
-                      >
-                        {ex.name}
-                      </h3>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
-                        <button
-                          type="button"
-                          onClick={() => onStartTimer(ex.restSeconds, ex.name)}
-                          className="ds-btn ds-btn-outline"
-                          style={{ height: '26px', padding: '0 8px', fontSize: '11px' }}
-                          title="Iniciar descanso"
-                        >
-                          <Timer size={12} style={{ color: 'hsl(var(--primary-400))' }} />
-                          <span className="tabular-nums">{ex.restLabel}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleCue(ex.id)}
-                          className="ds-btn ds-btn-ghost"
-                          style={{ height: '26px', padding: '0 8px', fontSize: '11px' }}
-                          aria-expanded={isExpanded}
-                        >
-                          <span>Técnica</span>
-                          {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right: Subtle Play Button for YouTube Tutorial */}
+                {ex.image && (
                   <button
                     type="button"
-                    onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
-                    className="ds-btn ds-btn-ghost"
+                    onClick={() =>
+                      setZoomedImage({
+                        src: `${import.meta.env.BASE_URL}${ex.image}`,
+                        title: ex.name,
+                      })
+                    }
                     style={{
-                      width: '32px',
-                      height: '32px',
+                      width: '76px',
+                      height: '57px',
+                      borderRadius: '6px',
+                      overflow: 'hidden',
+                      border: '0.5px solid hsl(var(--border))',
+                      background: '#171717',
                       padding: 0,
+                      cursor: 'zoom-in',
                       flexShrink: 0,
-                      borderRadius: '999px',
-                      color: 'hsl(var(--neutral-400))',
                     }}
-                    title="Ver video tutorial"
-                    aria-label={`Ver video de ${ex.name}`}
+                    title="Ampliar ilustración"
                   >
-                    <Play size={15} />
+                    <img
+                      src={`${import.meta.env.BASE_URL}${ex.image}`}
+                      alt={ex.name}
+                      loading="lazy"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
                   </button>
-                </div>
+                )}
 
-                {/* Collapsible Technique Cue */}
-                {isExpanded && (
-                  <div
-                    className="ds-surface-nested"
+                <button
+                  type="button"
+                  onClick={() => setFocusIndex(idx)}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    minWidth: 0,
+                    flex: 1,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
+                    <span
+                      className="font-mono-code"
+                      style={{
+                        color: 'hsl(var(--primary-400))',
+                        fontSize: '11px',
+                      }}
+                    >
+                      {String(ex.order).padStart(2, '0')}
+                    </span>
+                    <span className="ds-badge ds-badge-muted tabular-nums" style={{ height: '19px', fontSize: '10px' }}>
+                      {ex.setsReps}
+                    </span>
+                  </div>
+
+                  <h3
                     style={{
-                      marginTop: '10px',
-                      padding: '10px 12px',
-                      fontSize: '12.5px',
-                      color: 'hsl(var(--neutral-300))',
-                      lineHeight: 1.5,
+                      margin: 0,
+                      fontSize: '14.5px',
+                      fontWeight: 500,
+                      lineHeight: 1.3,
+                      color: 'hsl(var(--foreground))',
                     }}
                   >
-                    {ex.execution}
-                  </div>
-                )}
-              </article>
-            );
-          })}
+                    {ex.name}
+                  </h3>
+                </button>
+              </div>
+
+              {/* Right: Subtle Play Button for YouTube Tutorial */}
+              <button
+                type="button"
+                onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                className="ds-btn ds-btn-ghost"
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  padding: 0,
+                  flexShrink: 0,
+                  borderRadius: '999px',
+                  color: 'hsl(var(--neutral-400))',
+                }}
+                title="Ver video tutorial"
+                aria-label={`Ver video de ${ex.name}`}
+              >
+                <Play size={15} />
+              </button>
+            </article>
+          ))}
         </section>
       )}
 
-      {/* Special Guide Cards (Jueves / Domingo) — Clean Info without Checkboxes */}
+      {/* Special Guide Cards (Jueves / Domingo) */}
       {routine.specialChecklist && (
         <section className="ds-surface" style={{ padding: '14px' }}>
           <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginBottom: '10px' }}>
@@ -500,6 +483,18 @@ export function SessionView({
             ))}
           </div>
         </section>
+      )}
+
+      {/* Guided Single-Exercise Focus Modal */}
+      {focusIndex !== null && routine.exercises.length > 0 && (
+        <WorkoutFocusModal
+          exercises={routine.exercises}
+          currentIndex={focusIndex}
+          onChangeIndex={setFocusIndex}
+          onStartTimer={onStartTimer}
+          onOpenVideo={(title, youtubeId) => setActiveVideo({ title, youtubeId })}
+          onClose={() => setFocusIndex(null)}
+        />
       )}
 
       {/* Lightbox Modal for Exercise Illustration */}
@@ -556,7 +551,7 @@ export function SessionView({
         </div>
       )}
 
-      {/* Video Tutorial Modal */}
+      {/* Video Tutorial Modal (zIndex 90 — renders above Focus Modal) */}
       {activeVideo && (
         <VideoModal
           title={activeVideo.title}
