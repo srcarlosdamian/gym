@@ -145,6 +145,38 @@ body {
   outline-offset: 1px;
 }
 
+.ds-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+@media (max-width: 640px) {
+  .ds-h1 {
+    font-size: 26px;
+  }
+}
+
+.ds-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.ds-h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .ds-btn-primary {
   background: var(--primary-cta);
   color: #ffffff;
@@ -153,6 +185,7 @@ body {
 
 .ds-btn-primary:hover {
   background: hsl(var(--primary-500));
+  box-shadow: 0 0 14px -3px rgba(214, 64, 0, 0.45);
 }
 
 .ds-btn-outline {

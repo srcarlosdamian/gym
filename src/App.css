@@ -9,7 +9,6 @@
   width: 264px;
   flex-shrink: 0;
   background: hsl(var(--card));
-  border-right: var(--border-width) solid hsl(var(--border));
   display: flex;
   flex-direction: column;
   justify-content: space-between;

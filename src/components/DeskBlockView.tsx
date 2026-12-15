@@ -34,15 +34,7 @@ export function DeskBlockView({
           <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '4px' }}>
             {DESK_MICRO_BLOCK.schedule}
           </div>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: '24px',
-              fontWeight: 500,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.2,
-            }}
-          >
+          <h1 className="ds-h1">
             {DESK_MICRO_BLOCK.title}
           </h1>
         </div>

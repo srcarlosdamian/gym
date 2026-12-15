@@ -37,6 +37,9 @@ export function RestTimerBar({
         marginLeft: 'auto',
         padding: '12px 14px',
         zIndex: 50,
+        background: 'rgba(23, 23, 23, 0.88)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
         borderColor: isDone ? 'hsl(var(--primary-500))' : 'hsl(var(--neutral-700))',
       }}
     >

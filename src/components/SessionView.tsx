@@ -191,15 +191,7 @@ export function SessionView({
             </span>
           </div>
 
-          <h1
-            style={{
-              margin: 0,
-              fontSize: '24px',
-              fontWeight: 500,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.2,
-            }}
-          >
+          <h1 className="ds-h1">
             {routine.focus}
           </h1>
         </div>
