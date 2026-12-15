@@ -248,14 +248,30 @@ export function App() {
           >
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '2px',
-                    background: 'hsl(var(--primary-500))',
-                  }}
-                />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                  style={{ flexShrink: 0 }}
+                >
+                  <rect width="32" height="32" rx="7" fill="#171717" />
+                  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="#262626" strokeWidth="1" />
+                  <path
+                    d="M8.5 23.5V8.5H15.5C18.5376 8.5 21 10.9624 21 14C21 15.86 20.077 17.504 18.664 18.5"
+                    stroke="#FAFAFA"
+                    strokeWidth="2.4"
+                    strokeLinecap="square"
+                  />
+                  <path
+                    d="M14.5 16.5L21.5 23.5"
+                    stroke="#FAFAFA"
+                    strokeWidth="2.4"
+                    strokeLinecap="square"
+                  />
+                  <circle cx="22.5" cy="9.5" r="2.2" fill="#FF540A" />
+                </svg>
                 <span
                   style={{
                     fontFamily: 'var(--font-mono)',
