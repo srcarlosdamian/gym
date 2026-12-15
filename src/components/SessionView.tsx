@@ -59,7 +59,11 @@ export function SessionView({
 }: SessionViewProps) {
   const [showObjective, setShowObjective] = useState(false);
   const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
-  const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    title: string;
+    youtubeId?: string;
+    youtubeStart?: number;
+  } | null>(null);
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
 
   const dayId = getDayIdFromDate(selectedDate);
@@ -423,7 +427,13 @@ export function SessionView({
               {/* Right: Subtle Play Button for YouTube Tutorial */}
               <button
                 type="button"
-                onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                onClick={() =>
+                  setActiveVideo({
+                    title: ex.name,
+                    youtubeId: ex.youtubeId,
+                    youtubeStart: ex.youtubeStart,
+                  })
+                }
                 className="ds-btn ds-btn-ghost"
                 style={{
                   width: '32px',
@@ -492,7 +502,9 @@ export function SessionView({
           currentIndex={focusIndex}
           onChangeIndex={setFocusIndex}
           onStartTimer={onStartTimer}
-          onOpenVideo={(title, youtubeId) => setActiveVideo({ title, youtubeId })}
+          onOpenVideo={(title, youtubeId, youtubeStart) =>
+            setActiveVideo({ title, youtubeId, youtubeStart })
+          }
           onClose={() => setFocusIndex(null)}
         />
       )}
@@ -556,6 +568,7 @@ export function SessionView({
         <VideoModal
           title={activeVideo.title}
           youtubeId={activeVideo.youtubeId}
+          youtubeStart={activeVideo.youtubeStart}
           onClose={() => setActiveVideo(null)}
         />
       )}

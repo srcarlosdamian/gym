@@ -1,14 +1,18 @@
-import { Close, Launch, Video } from '@carbon/icons-react';
+import { useState } from 'react';
+import { Close, Launch, SkipForward, Video } from '@carbon/icons-react';
 
 interface VideoModalProps {
   title: string;
   youtubeId?: string;
+  youtubeStart?: number;
   onClose: () => void;
 }
 
-export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
+export function VideoModal({ title, youtubeId, youtubeStart = 0, onClose }: VideoModalProps) {
+  const [startOffset, setStartOffset] = useState<number>(youtubeStart);
+
   const ytWatchUrl = youtubeId
-    ? `https://www.youtube.com/watch?v=${youtubeId}`
+    ? `https://www.youtube.com/watch?v=${youtubeId}${startOffset > 0 ? `&t=${startOffset}s` : ''}`
     : `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' exercise tutorial')}`;
   const tiktokSearchUrl = `https://www.tiktok.com/search?q=${encodeURIComponent(title + ' ejercicio')}`;
 
@@ -75,11 +79,12 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
           </button>
         </div>
 
-        {/* 16:9 YouTube Embed */}
+        {/* 16:9 YouTube Embed (starts directly at exercise, skipping intro) */}
         {youtubeId && (
           <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', background: '#0A0A0A' }}>
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+              key={`${youtubeId}-${startOffset}`}
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?start=${startOffset}&autoplay=1&rel=0`}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -94,7 +99,7 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
           </div>
         )}
 
-        {/* Footer Links (YouTube + TikTok fallback) */}
+        {/* Footer Links (Skip +15s / YouTube / TikTok fallback) */}
         <div
           style={{
             padding: '10px 14px',
@@ -106,9 +111,23 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
             borderTop: '0.5px solid hsl(var(--border))',
           }}
         >
-          <span className="label-upper" style={{ color: 'hsl(var(--neutral-500))' }}>
-            ¿No carga el embed?
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {youtubeId && (
+              <button
+                type="button"
+                onClick={() => setStartOffset((s) => s + 15)}
+                className="ds-btn ds-btn-outline"
+                style={{ height: '28px', fontSize: '11.5px', padding: '0 8px' }}
+                title="Adelantar 15 segundos"
+              >
+                <SkipForward size={12} style={{ color: 'hsl(var(--primary-400))' }} />
+                <span className="tabular-nums">+15s</span>
+              </button>
+            )}
+            <span className="label-upper" style={{ color: 'hsl(var(--neutral-500))' }}>
+              Inicio: {startOffset}s
+            </span>
+          </div>
 
           <div style={{ display: 'flex', gap: '8px' }}>
             <a
@@ -118,7 +137,7 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
               className="ds-btn ds-btn-outline"
               style={{ height: '28px', fontSize: '11.5px', textDecoration: 'none' }}
             >
-              <span>Abrir en YouTube</span>
+              <span>YouTube</span>
               <Launch size={12} />
             </a>
 
@@ -129,7 +148,7 @@ export function VideoModal({ title, youtubeId, onClose }: VideoModalProps) {
               className="ds-btn ds-btn-outline"
               style={{ height: '28px', fontSize: '11.5px', textDecoration: 'none' }}
             >
-              <span>Buscar en TikTok</span>
+              <span>TikTok</span>
               <Launch size={12} />
             </a>
           </div>

@@ -12,7 +12,7 @@ interface WorkoutFocusModalProps {
   currentIndex: number;
   onChangeIndex: (index: number) => void;
   onStartTimer: (seconds: number, label: string) => void;
-  onOpenVideo: (title: string, youtubeId?: string) => void;
+  onOpenVideo: (title: string, youtubeId?: string, youtubeStart?: number) => void;
   onClose: () => void;
 }
 
@@ -83,7 +83,7 @@ export function WorkoutFocusModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <button
               type="button"
-              onClick={() => onOpenVideo(ex.name, ex.youtubeId)}
+              onClick={() => onOpenVideo(ex.name, ex.youtubeId, ex.youtubeStart)}
               className="ds-btn ds-btn-ghost"
               style={{ width: '30px', height: '30px', padding: 0, borderRadius: '999px' }}
               title="Ver video tutorial"
@@ -248,7 +248,7 @@ export function WorkoutFocusModal({
 
               <button
                 type="button"
-                onClick={() => onOpenVideo(ex.name, ex.youtubeId)}
+                onClick={() => onOpenVideo(ex.name, ex.youtubeId, ex.youtubeStart)}
                 className="ds-btn ds-btn-outline"
                 style={{ height: '34px', padding: '0 12px', fontSize: '12.5px' }}
               >

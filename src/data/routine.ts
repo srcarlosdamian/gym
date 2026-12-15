@@ -23,6 +23,7 @@ export interface Exercise {
   tempoTag?: string;
   image?: string;
   youtubeId?: string;
+  youtubeStart?: number;
 }
 
 export interface DayRoutine {
@@ -64,6 +65,7 @@ export const DESK_MICRO_BLOCK = {
   exercises: [
     {
       id: 'desk-1',
+      youtubeStart: 8,
       avoid: [
         "Encoger los hombros hacia las orejas (trapecio superior).",
         "Despegar las costillas o arquear la zona lumbar al subir brazos."
@@ -88,6 +90,7 @@ export const DESK_MICRO_BLOCK = {
     },
     {
       id: 'desk-2',
+      youtubeStart: 8,
       avoid: [
         "Arquear la espalda baja en lugar de extender la cadera.",
         "Dejar el glúteo trasero relajado."
@@ -138,6 +141,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'lun-1',
+      youtubeStart: 10,
       avoid: [
         "Girar solo el brazo hacia atrás sin rotar la caja torácica.",
         "Dejar caer la rodilla trasera o despegar el talón delantero."
@@ -161,6 +165,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-2',
+      youtubeStart: 8,
       avoid: [
         "Redondear o encorvar la espalda baja al rotar.",
         "Levantar los talones del suelo o ir demasiado rápido."
@@ -184,6 +189,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-3',
+      youtubeStart: 10,
       avoid: [
         "Subir los hombros hacia las orejas al jalar el palo.",
         "Levantar el pecho demasiado arqueando la lumbar."
@@ -207,6 +213,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-4',
+      youtubeStart: 5,
       avoid: [
         "Hundir el cuello entre los hombros sin empujar el suelo.",
         "Dejar caer la cadera o bloquear la respiración al alcanzar."
@@ -217,7 +224,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         "Desde ahí, deja una mano firme en el suelo y alcanza con el otro brazo por encima de la cabeza (Crab Reach).",
         "Gira el pecho abriendo el pectoral y regresa controlado (3 × 4 por lado + 20 s)."
       ],
-      youtubeId: 'GzeyBUJdWw0',
+      youtubeId: 'OtVzaYSqyRs',
       image: 'exercises/ex_lun_4.jpg',
       order: 4,
       name: 'Crab Reach + Puente inverso con empuje escapular',
@@ -230,6 +237,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'lun-5',
+      youtubeStart: 8,
       avoid: [
         "Dejar que la cadera cuelgue (hiperextensión lumbar).",
         "Subir los glúteos en pico o aguantar la respiración."
@@ -277,6 +285,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mar-1',
+      youtubeStart: 10,
       avoid: [
         "Despegar talones del suelo o meter rodillas hacia adentro.",
         "Rebotar en el fondo en lugar de hacer la pausa isométrica de 2 s."
@@ -301,6 +310,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-2',
+      youtubeStart: 12,
       avoid: [
         "Abrir la cadera o girar el pie trasero hacia afuera.",
         "Redondear la espalda baja o bajar más de lo que permite tu isquio."
@@ -325,6 +335,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-3',
+      youtubeStart: 10,
       avoid: [
         "Dejar que la rodilla pase muy adelante sin cargar el glúteo atrás.",
         "Despegar el borde externo del pie de apoyo."
@@ -349,6 +360,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-4',
+      youtubeStart: 8,
       avoid: [
         "Dejar caer la cadera al suelo mientras estiras las piernas.",
         "Bajar rápido sin respetar los 4 s excéntricos."
@@ -373,6 +385,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mar-5',
+      youtubeStart: 8,
       avoid: [
         "Rotar la zona lumbar o mover la cadera de lado.",
         "Usar solo los brazos sin controlar el freno con el abdomen."
@@ -421,6 +434,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'mie-1',
+      youtubeStart: 12,
       avoid: [
         "Dejar caer la cadera o impulsar con las piernas.",
         "Subir sin juntar escápulas o cortar el rango sin estirar brazos."
@@ -445,6 +459,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-2',
+      youtubeStart: 8,
       avoid: [
         "Iniciar el tirón con los hombros pegados a las orejas.",
         "Balancear las piernas para ganar impulso."
@@ -469,6 +484,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-3',
+      youtubeStart: 170,
       avoid: [
         "Abrir los codos a 90° (en T) y colapsar la cadera al bajar.",
         "Omitir el empuje hacia atrás en Perro Boca Abajo."
@@ -493,6 +509,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-4',
+      youtubeStart: 20,
       avoid: [
         "Usar mancuernas muy pesadas y balancear el torso.",
         "Encoger el cuello o subir los brazos hacia atrás con trapecio."
@@ -503,7 +520,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         "Abre los brazos hacia los lados hasta la altura de los hombros sin usar impulso.",
         "Controla la bajada en 2 s sintiendo el trabajo en la parte posterior del hombro."
       ],
-      youtubeId: 'N_AWzSotxOQ',
+      youtubeId: '4F8OKABngTQ',
       image: 'exercises/ex_mie_4.jpg',
         order: 4,
         name: 'Pájaros para Deltoides Posterior con Pecho Apoyado',
@@ -517,6 +534,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'mie-5',
+      youtubeStart: 6,
       avoid: [
         "Arquear la espalda baja cuando la mancuerna pasa por detrás.",
         "Mover los codos hacia adelante en el curl martillo."
@@ -599,6 +617,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'vie-1',
+      youtubeStart: 6,
       avoid: [
         "Dejar que la rodilla delantera se vaya hacia adentro al girar.",
         "Girar desde la pelvis en lugar de rotar la caja torácica."
@@ -622,6 +641,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-2',
+      youtubeStart: 10,
       avoid: [
         "Girar la pelvis o abrir la cadera al remar la mancuerna.",
         "Juntar demasiado los pies perdiendo base de apoyo."
@@ -646,6 +666,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-3',
+      youtubeStart: 8,
       avoid: [
         "Rotar las caderas junto con el torso al dar el paso.",
         "Caminar rápido sin estabilizar cada rotación."
@@ -670,6 +691,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-4',
+      youtubeStart: 12,
       avoid: [
         "Hundir los hombros hacia las orejas (sin empujar las barras).",
         "Balancear el cuerpo para subir las piernas."
@@ -694,6 +716,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'vie-5',
+      youtubeStart: 10,
       avoid: [
         "Dejar caer la cadera hacia el suelo en la plancha lateral.",
         "Arquear el cuello mirando al frente en los nadadores."
@@ -742,6 +765,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     exercises: [
       {
         id: 'sab-1',
+      youtubeStart: 10,
       avoid: [
         "Forzar el rango provocando fatiga o rebotes.",
         "Aguantar la respiración."
@@ -764,6 +788,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-2',
+      youtubeStart: 10,
       avoid: [
         "Despegar el talón de la pierna que flexiona.",
         "Bajar con la espalda redondeada."
@@ -786,6 +811,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-3',
+      youtubeStart: 8,
       avoid: [
         "Rotar la pelvis hacia atrás para abrir más la rodilla.",
         "Dejar los pies separados."
@@ -808,6 +834,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       },
       {
         id: 'sab-4',
+      youtubeStart: 8,
       avoid: [
         "Arquear la zona lumbar al llevar la cadera al frente.",
         "Estirar hasta sentir dolor o tensión excesiva."
@@ -918,6 +945,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
   exercises: [
     {
       id: 'lunb-1',
+      youtubeStart: 12,
       avoid: [
         "Dejar que la rodilla delantera se meta hacia adentro (valgo).",
         "Apoyar demasiado peso en el pie trasero o rebotar abajo."
@@ -942,6 +970,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-2',
+      youtubeStart: 10,
       avoid: [
         "Despegar el talón de la pierna flexionada.",
         "Colapsar el pecho hacia el suelo o doblar la rodilla estirada."
@@ -966,6 +995,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-3',
+      youtubeStart: 10,
       avoid: [
         "Hiperextender la espalda baja arriba (costillas abiertas).",
         "Empujar con la punta del pie en lugar del talón."
@@ -990,6 +1020,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-4',
+      youtubeStart: 10,
       avoid: [
         "Encoger hombros hacia las orejas en las Y/W.",
         "Hacer las repeticiones con impulso sin pausar 2 s."
@@ -1014,6 +1045,7 @@ export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName'
     },
     {
       id: 'lunb-5',
+      youtubeStart: 8,
       avoid: [
         "Subir la cadera como tienda de campaña o golpear fuerte el piso.",
         "Hundir los hombros sobre las muñecas."

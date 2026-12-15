@@ -8,7 +8,11 @@ interface DeskBlockViewProps {
 }
 
 export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
-  const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    title: string;
+    youtubeId?: string;
+    youtubeStart?: number;
+  } | null>(null);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -87,7 +91,13 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
               {/* Subtle Play Button on the right */}
               <button
                 type="button"
-                onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                onClick={() =>
+                  setActiveVideo({
+                    title: ex.name,
+                    youtubeId: ex.youtubeId,
+                    youtubeStart: ex.youtubeStart,
+                  })
+                }
                 className="ds-btn ds-btn-ghost"
                 style={{
                   width: '32px',
@@ -173,6 +183,7 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
         <VideoModal
           title={activeVideo.title}
           youtubeId={activeVideo.youtubeId}
+          youtubeStart={activeVideo.youtubeStart}
           onClose={() => setActiveVideo(null)}
         />
       )}
