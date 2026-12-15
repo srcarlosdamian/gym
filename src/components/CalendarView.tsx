@@ -7,10 +7,15 @@ import {
   Time,
   Flash,
 } from '@carbon/icons-react';
-import { WEEKLY_ROUTINE } from '../data/routine';
-import type { DayRoutine } from '../data/routine';
+import {
+  MONDAY_SCENARIO_B,
+  SUNDAY_RAIN_VARIANT,
+  WEEKLY_ROUTINE,
+} from '../data/routine';
+import type { DayRoutine, SundayScenario } from '../data/routine';
 import {
   getDayIdFromDate,
+  getPrecedingSundayKey,
   getWeekDates,
   toDateKey,
   type DateLog,
@@ -20,6 +25,7 @@ interface CalendarViewProps {
   selectedDate: Date;
   onSelectDate: (date: Date, openSession?: boolean) => void;
   getLog: (dateKey: string) => DateLog;
+  getSundayScenario: (sundayKey: string) => SundayScenario;
 }
 
 const MONTH_NAMES = [
@@ -58,7 +64,12 @@ function getRoutineProgress(routine: DayRoutine, log: DateLog): { done: number; 
   return { done: 0, total: 0 };
 }
 
-export function CalendarView({ selectedDate, onSelectDate, getLog }: CalendarViewProps) {
+export function CalendarView({
+  selectedDate,
+  onSelectDate,
+  getLog,
+  getSundayScenario,
+}: CalendarViewProps) {
   const today = useMemo(() => new Date(), []);
   const todayKey = toDateKey(today);
   const selectedKey = toDateKey(selectedDate);
@@ -167,9 +178,23 @@ export function CalendarView({ selectedDate, onSelectDate, getLog }: CalendarVie
             gap: '8px',
           }}
         >
-          {WEEKLY_ROUTINE.map((routine, idx) => {
+          {WEEKLY_ROUTINE.map((baseRoutine, idx) => {
             const date = weekDates[idx];
             const dateKey = toDateKey(date);
+            const isRain = getSundayScenario(getPrecedingSundayKey(date)) === 'rain';
+            const routine: DayRoutine =
+              baseRoutine.id === 'lunes' && isRain
+                ? { ...baseRoutine, ...MONDAY_SCENARIO_B }
+                : baseRoutine.id === 'domingo' && isRain
+                ? {
+                    ...baseRoutine,
+                    focus: SUNDAY_RAIN_VARIANT.focus,
+                    duration: SUNDAY_RAIN_VARIANT.duration,
+                    rpe: SUNDAY_RAIN_VARIANT.rpe,
+                    intensityLevel: 'rest',
+                    specialChecklist: SUNDAY_RAIN_VARIANT.specialChecklist,
+                  }
+                : baseRoutine;
             const log = getLog(dateKey);
             const { done, total } = getRoutineProgress(routine, log);
             const isComplete = log.dayCompleted || (total > 0 && done === total);

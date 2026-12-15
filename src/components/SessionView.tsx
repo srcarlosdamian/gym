@@ -8,14 +8,27 @@ import {
   Time,
   Timer,
   Laptop,
+  RainDrop,
+  Trophy,
 } from '@carbon/icons-react';
-import { WEEKLY_ROUTINE } from '../data/routine';
+import {
+  MONDAY_SCENARIO_B,
+  SUNDAY_RAIN_VARIANT,
+  WEEKLY_ROUTINE,
+} from '../data/routine';
+import type { SundayScenario } from '../data/routine';
 import type { DateLog } from '../hooks/useWorkoutStorage';
-import { getDayIdFromDate, toDateKey } from '../hooks/useWorkoutStorage';
+import {
+  getDayIdFromDate,
+  getPrecedingSundayKey,
+  toDateKey,
+} from '../hooks/useWorkoutStorage';
 
 interface SessionViewProps {
   selectedDate: Date;
   getLog: (dateKey: string) => DateLog;
+  getSundayScenario: (sundayKey: string) => SundayScenario;
+  onSetSundayScenario: (sundayKey: string, scenario: SundayScenario) => void;
   lastWeights: Record<string, { weight: string; date: string }>;
   onToggleSet: (dateKey: string, exerciseId: string, setIdx: number, totalSets: number) => void;
   onToggleAllSets: (dateKey: string, exerciseId: string, totalSets: number) => void;
@@ -46,6 +59,8 @@ const MONTH_SHORT = [
 export function SessionView({
   selectedDate,
   getLog,
+  getSundayScenario,
+  onSetSundayScenario,
   lastWeights,
   onToggleSet,
   onToggleAllSets,
@@ -61,9 +76,49 @@ export function SessionView({
   const [showObjective, setShowObjective] = useState(false);
 
   const dayId = getDayIdFromDate(selectedDate);
-  const routine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
+  const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
   const dateKey = toDateKey(selectedDate);
   const log = getLog(dateKey);
+
+  const precedingSundayKey = getPrecedingSundayKey(selectedDate);
+  const sundayScenario = getSundayScenario(precedingSundayKey);
+  const isRainMode = sundayScenario === 'rain';
+
+  // Resolve effective routine based on Sunday match vs rain scenario
+  const routine = (() => {
+    if (dayId === 'lunes' && isRainMode) {
+      return {
+        ...baseRoutine,
+        ...MONDAY_SCENARIO_B,
+      };
+    }
+    if (dayId === 'domingo' && isRainMode) {
+      return {
+        ...baseRoutine,
+        focus: SUNDAY_RAIN_VARIANT.focus,
+        duration: SUNDAY_RAIN_VARIANT.duration,
+        rpe: SUNDAY_RAIN_VARIANT.rpe,
+        objective: SUNDAY_RAIN_VARIANT.objective,
+        intensityLevel: 'rest' as const,
+        specialChecklist: SUNDAY_RAIN_VARIANT.specialChecklist,
+      };
+    }
+    if (dayId === 'martes' && isRainMode) {
+      return {
+        ...baseRoutine,
+        exercises: baseRoutine.exercises.map((ex, idx) =>
+          idx < 2
+            ? {
+                ...ex,
+                setsCount: 3,
+                setsReps: ex.setsReps.replace(/^4\s*×/, '3 ×'),
+              }
+            : ex
+        ),
+      };
+    }
+    return baseRoutine;
+  })();
 
   const isWeekday = routine.dayIndex >= 0 && routine.dayIndex <= 4;
 
@@ -164,6 +219,82 @@ export function SessionView({
           }}
         >
           {routine.objective}
+        </div>
+      )}
+
+      {/* Sunday / Monday Scenario Switcher */}
+      {(dayId === 'domingo' || dayId === 'lunes') && (
+        <div
+          className="ds-surface"
+          style={{
+            padding: '10px 12px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+          }}
+        >
+          <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+            {dayId === 'domingo' ? '¿Hubo fútbol hoy?' : '¿Fuiste al partido el domingo?'}
+          </span>
+
+          <div style={{ display: 'flex', gap: '6px' }}>
+            <button
+              type="button"
+              onClick={() => onSetSundayScenario(precedingSundayKey, 'match')}
+              className="ds-btn"
+              style={{
+                height: '30px',
+                fontSize: '12px',
+                padding: '0 10px',
+                background: !isRainMode ? 'var(--primary-cta)' : 'hsl(var(--background))',
+                color: !isRainMode ? '#fff' : 'hsl(var(--neutral-300))',
+                border: !isRainMode ? 'none' : '0.5px solid hsl(var(--neutral-700))',
+              }}
+            >
+              <Trophy size={13} />
+              <span>{dayId === 'domingo' ? 'Sí hubo fútbol' : 'Escenario A · Sí fui'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSetSundayScenario(precedingSundayKey, 'rain')}
+              className="ds-btn"
+              style={{
+                height: '30px',
+                fontSize: '12px',
+                padding: '0 10px',
+                background: isRainMode ? 'var(--primary-cta)' : 'hsl(var(--background))',
+                color: isRainMode ? '#fff' : 'hsl(var(--neutral-300))',
+                border: isRainMode ? 'none' : '0.5px solid hsl(var(--neutral-700))',
+              }}
+            >
+              <RainDrop size={13} />
+              <span>{dayId === 'domingo' ? 'No fui (Lluvia)' : 'Escenario B · Lluvia'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Tuesday Auto-Adjustment Notice when Monday was Scenario B */}
+      {dayId === 'martes' && isRainMode && (
+        <div
+          className="ds-surface-nested"
+          style={{
+            padding: '10px 12px',
+            borderColor: 'hsl(var(--primary-800))',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '12.5px',
+            color: 'hsl(var(--primary-200))',
+          }}
+        >
+          <RainDrop size={14} style={{ color: 'hsl(var(--primary-400))', flexShrink: 0 }} />
+          <span>
+            Lunes en Escenario B: los 2 primeros ejercicios se ajustaron a <strong>3 series</strong> para evitar fatiga acumulada.
+          </span>
         </div>
       )}
 

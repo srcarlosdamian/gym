@@ -71,6 +71,8 @@ export function App() {
   const {
     state,
     getLog,
+    getSundayScenario,
+    setSundayScenario,
     toggleSet,
     toggleAllSets,
     setWeight,
@@ -491,6 +493,7 @@ export function App() {
               selectedDate={selectedDate}
               onSelectDate={handleSelectDate}
               getLog={getLog}
+              getSundayScenario={getSundayScenario}
             />
           )}
 
@@ -498,6 +501,8 @@ export function App() {
             <SessionView
               selectedDate={selectedDate}
               getLog={getLog}
+              getSundayScenario={getSundayScenario}
+              onSetSundayScenario={setSundayScenario}
               lastWeights={state.lastWeights}
               onToggleSet={toggleSet}
               onToggleAllSets={toggleAllSets}

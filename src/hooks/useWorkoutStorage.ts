@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { DayId } from '../data/routine';
+import type { DayId, SundayScenario } from '../data/routine';
 import { WEEKLY_ROUTINE } from '../data/routine';
 
 export interface DateLog {
@@ -15,6 +15,7 @@ export interface DateLog {
 export interface StorageState {
   logs: Record<string, DateLog>; // key: YYYY-MM-DD
   lastWeights: Record<string, { weight: string; date: string }>; // key: exerciseId
+  sundayScenarios: Record<string, SundayScenario>; // key: Sunday YYYY-MM-DD
 }
 
 const STORAGE_KEY = 'des_gym_routine_v1';
@@ -60,17 +61,27 @@ export function getWeekDates(anchorDate: Date): Date[] {
   });
 }
 
+export function getPrecedingSundayKey(date: Date): string {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const jsDay = d.getDay(); // 0 = Sun, 1 = Mon .. 6 = Sat
+  if (jsDay !== 0) {
+    d.setDate(d.getDate() - jsDay);
+  }
+  return toDateKey(d);
+}
+
 function loadInitialState(): StorageState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { logs: {}, lastWeights: {} };
-    const parsed = JSON.parse(raw) as StorageState;
+    if (!raw) return { logs: {}, lastWeights: {}, sundayScenarios: {} };
+    const parsed = JSON.parse(raw) as Partial<StorageState>;
     return {
       logs: parsed.logs ?? {},
       lastWeights: parsed.lastWeights ?? {},
+      sundayScenarios: parsed.sundayScenarios ?? {},
     };
   } catch {
-    return { logs: {}, lastWeights: {} };
+    return { logs: {}, lastWeights: {}, sundayScenarios: {} };
   }
 }
 
@@ -246,8 +257,25 @@ export function useWorkoutStorage() {
     });
   }, []);
 
+  const getSundayScenario = useCallback(
+    (sundayKey: string): SundayScenario => {
+      return state.sundayScenarios[sundayKey] ?? 'match';
+    },
+    [state.sundayScenarios]
+  );
+
+  const setSundayScenario = useCallback((sundayKey: string, scenario: SundayScenario) => {
+    setState((prev) => ({
+      ...prev,
+      sundayScenarios: {
+        ...prev.sundayScenarios,
+        [sundayKey]: scenario,
+      },
+    }));
+  }, []);
+
   const clearAllData = useCallback(() => {
-    setState({ logs: {}, lastWeights: {} });
+    setState({ logs: {}, lastWeights: {}, sundayScenarios: {} });
     localStorage.removeItem(STORAGE_KEY);
   }, []);
 
@@ -266,6 +294,8 @@ export function useWorkoutStorage() {
   return {
     state,
     getLog,
+    getSundayScenario,
+    setSundayScenario,
     toggleSet,
     toggleAllSets,
     setWeight,

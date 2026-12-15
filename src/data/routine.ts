@@ -7,6 +7,8 @@ export type DayId =
   | 'sabado'
   | 'domingo';
 
+export type SundayScenario = 'match' | 'rain';
+
 export interface Exercise {
   id: string;
   order: number;
@@ -527,32 +529,141 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       'Máxima transferencia de fuerza, RFD y estabilidad unilateral en cancha con protocolo nutricional y de hidratación.',
     exercises: [],
     specialChecklist: {
-      title: 'Protocolo de Partido',
+      title: 'Protocolo de Partido (Sí hubo fútbol)',
       items: [
         {
+          id: 'dom-sharpie',
+          label: 'Paseo habitual con Sharpie',
+          detail: 'Mantén tu rutina de caminata habitual.',
+        },
+        {
           id: 'dom-coffee',
-          label: 'Pre-partido: Café + Miel',
-          detail: 'Energía rápida y enfoque neuromuscular 45–60 min antes del pitazo.',
+          label: 'Desayuno pre-partido: Café + Miel + Pan tostado',
+          detail: 'Pan tostado con crema de cacahuate/mermelada y café con miel.',
         },
         {
           id: 'dom-electrolytes',
-          label: 'Hidratación con Electrolitos',
-          detail: 'Sodio, potasio y magnesio antes, durante (medio tiempo) y después.',
+          label: '2 botellas de electrolitos',
+          detail: 'Hidratación completa antes, durante y después del partido.',
         },
         {
-          id: 'dom-warmup',
-          label: 'Activación breve de cadera y tobillos',
-          detail: 'Movilidad dinámica ligera antes de entrar a cancha.',
-        },
-        {
-          id: 'dom-steps',
-          label: 'Registro de carga (10,000–16,000 pasos)',
-          detail: 'Anota sensaciones de isquios, lumbar y energía al finalizar.',
+          id: 'dom-match',
+          label: 'Partido en cancha de concreto',
+          detail: 'Anota sensaciones de isquios, lumbar y energía al terminar.',
         },
       ],
     },
   },
 ];
+
+export const SUNDAY_RAIN_VARIANT = {
+  focus: 'Descanso Muscular en Casa (Sin fútbol por lluvia)',
+  duration: '8,000–9,000+ pasos',
+  rpe: 'Descanso extra',
+  objective:
+    'Mantener el paseo habitual con Sharpie sin sesión extra; descanso muscular completo omitiendo carga extra de carbohidratos simples y electrolitos.',
+  specialChecklist: {
+    title: 'Protocolo Día de Lluvia (Sin fútbol)',
+    items: [
+      {
+        id: 'dom-rain-sharpie',
+        label: 'Paseo habitual con Sharpie (8,000–9,000+ pasos)',
+        detail: 'Mantén tu actividad diaria habitual.',
+      },
+      {
+        id: 'dom-rain-rest',
+        label: 'Descanso muscular completo en casa',
+        detail: 'Sin sesión extra; toda la carga atlética se traslada al lunes (Escenario B).',
+      },
+      {
+        id: 'dom-rain-nutrition',
+        label: 'Omitir carga extra de carbohidratos simples y electrolitos',
+        detail: 'Alimentación normal sin el protocolo extra de partido.',
+      },
+    ],
+  },
+};
+
+export const MONDAY_SCENARIO_B: Omit<DayRoutine, 'id' | 'dayIndex' | 'shortName' | 'name'> = {
+  focus: 'Escenario B: Potencia Unilateral + Postura Alta (Sin partido)',
+  duration: '45 min',
+  rpe: 'RPE 8',
+  scheduleTime: '21:10 hrs · Día muy activo',
+  intensityLevel: 'high',
+  objective:
+    'Trasladar la carga atlética omitida el domingo por lluvia al lunes con potencia unilateral sin impacto, postura alta y finisher silencioso.',
+  diagram: {
+    src: 'diagrams/monday_rain_active.jpg',
+    caption: 'Escenario B (Lluvia): Búlgara estático-dinámica, Cosaca con carga y Finisher silencioso',
+    poses: [
+      'Sentadilla Búlgara Estático-Dinámica',
+      'Sentadilla Cosaca con Mancuerna',
+      'Mountain Climbers en Barras Bajas',
+    ],
+  },
+  exercises: [
+    {
+      id: 'lunb-1',
+      order: 1,
+      name: 'Sentadilla Búlgara Estático-Dinámica (pie trasero en sillón/silla)',
+      setsReps: '4 × 6–8 por pierna',
+      setsCount: 4,
+      restLabel: '2 min',
+      restSeconds: 120,
+      tempoTag: '3s baja · 1s pausa · Explosivo',
+      execution:
+        'Con mancuernas, pie trasero apoyado en sillón o silla. Baja controlado en 3 s, pausa 1 s abajo y sube explosivo.',
+    },
+    {
+      id: 'lunb-2',
+      order: 2,
+      name: 'Sentadilla Cosaca con Mancuerna al Pecho',
+      setsReps: '3 × 8 por lado',
+      setsCount: 3,
+      restLabel: '90 s',
+      restSeconds: 90,
+      tempoTag: 'Movilidad con carga',
+      execution:
+        'Sostén la mancuerna al pecho, baja profundo hacia un lado manteniendo el talón apoyado y empuja fuerte al centro.',
+    },
+    {
+      id: 'lunb-3',
+      order: 3,
+      name: 'Puente de Glúteo Unilateral',
+      setsReps: '3 × 10 por pierna',
+      setsCount: 3,
+      restLabel: '60 s',
+      restSeconds: 60,
+      tempoTag: 'Pausa 2 s arriba',
+      execution:
+        'Sube la cadera empujando con el talón y haz pausa de 2 s arriba apretando glúteo sin arquear la lumbar.',
+    },
+    {
+      id: 'lunb-4',
+      order: 4,
+      name: 'Bloque Postural Extra (Y/W + Jalones con palo boca abajo)',
+      setsReps: '3 × 12 Y/W + 3 × 12 jalones',
+      setsCount: 3,
+      restLabel: '60 s',
+      restSeconds: 60,
+      tempoTag: 'Postura alta',
+      execution:
+        'Combina 12 retracciones en Y/W boca abajo con 12 jalones al pecho con palo manteniendo costillas pegadas al suelo.',
+    },
+    {
+      id: 'lunb-5',
+      order: 5,
+      name: 'Finisher Atlético Silencioso: Mountain Climbers en Barras Bajas',
+      setsReps: '4 rondas × 20 s / 40 s',
+      setsCount: 4,
+      restLabel: '40 s',
+      restSeconds: 40,
+      tempoTag: 'Piques sin ruido',
+      execution:
+        '20 s de Mountain Climbers controlados en barras bajas por 40 s de descanso; simula piques intermitentes sin ruido en el piso.',
+    },
+  ],
+};
 
 export const PROGRAMMING_LOGIC = [
   {
