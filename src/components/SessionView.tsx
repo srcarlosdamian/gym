@@ -4,6 +4,7 @@ import {
   CheckmarkFilled,
   ChevronDown,
   ChevronUp,
+  Close,
   Flash,
   Time,
   Timer,
@@ -76,6 +77,7 @@ export function SessionView({
 }: SessionViewProps) {
   const [expandedCues, setExpandedCues] = useState<Record<string, boolean>>({});
   const [showObjective, setShowObjective] = useState(false);
+  const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string } | null>(null);
 
   const dayId = getDayIdFromDate(selectedDate);
   const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
@@ -437,7 +439,7 @@ export function SessionView({
                   borderColor: allDone ? 'rgba(34, 197, 94, 0.35)' : 'hsl(var(--border))',
                 }}
               >
-                {/* Header: Number + Title + Rest */}
+                {/* Header: Thumbnail + Number + Title + Rest */}
                 <div
                   style={{
                     display: 'flex',
@@ -446,26 +448,65 @@ export function SessionView({
                     gap: '10px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', minWidth: 0 }}>
-                    <span
-                      className="font-mono-code"
-                      style={{
-                        width: '24px',
-                        height: '24px',
-                        borderRadius: '6px',
-                        background: allDone ? 'rgba(22, 101, 52, 0.3)' : 'hsl(var(--neutral-800))',
-                        color: allDone ? '#86efac' : 'hsl(var(--primary-400))',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                        marginTop: '1px',
-                      }}
-                    >
-                      {String(ex.order).padStart(2, '0')}
-                    </span>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', minWidth: 0, flex: 1 }}>
+                    {ex.image && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setZoomedImage({
+                            src: `${import.meta.env.BASE_URL}${ex.image}`,
+                            title: ex.name,
+                          })
+                        }
+                        style={{
+                          width: '96px',
+                          height: '72px',
+                          borderRadius: '8px',
+                          overflow: 'hidden',
+                          border: '0.5px solid hsl(var(--border))',
+                          background: '#171717',
+                          padding: 0,
+                          cursor: 'zoom-in',
+                          flexShrink: 0,
+                        }}
+                        title="Ampliar ilustración"
+                      >
+                        <img
+                          src={`${import.meta.env.BASE_URL}${ex.image}`}
+                          alt={ex.name}
+                          loading="lazy"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            display: 'block',
+                          }}
+                        />
+                      </button>
+                    )}
 
-                    <div style={{ minWidth: 0 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                        <span
+                          className="font-mono-code"
+                          style={{
+                            padding: '1px 6px',
+                            borderRadius: '4px',
+                            background: allDone ? 'rgba(22, 101, 52, 0.3)' : 'hsl(var(--neutral-800))',
+                            color: allDone ? '#86efac' : 'hsl(var(--primary-400))',
+                            fontSize: '11px',
+                          }}
+                        >
+                          {String(ex.order).padStart(2, '0')}
+                        </span>
+                        <span className="ds-badge ds-badge-muted tabular-nums">
+                          {ex.setsReps}
+                        </span>
+                        {ex.tempoTag && (
+                          <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>
+                        )}
+                      </div>
+
                       <h3
                         style={{
                           margin: 0,
@@ -477,23 +518,6 @@ export function SessionView({
                       >
                         {ex.name}
                       </h3>
-
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexWrap: 'wrap',
-                          alignItems: 'center',
-                          gap: '6px',
-                          marginTop: '6px',
-                        }}
-                      >
-                        <span className="ds-badge ds-badge-muted tabular-nums">
-                          {ex.setsReps}
-                        </span>
-                        {ex.tempoTag && (
-                          <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>
-                        )}
-                      </div>
                     </div>
                   </div>
 
@@ -683,6 +707,60 @@ export function SessionView({
           className="ds-textarea"
         />
       </section>
+
+      {/* Lightbox Modal for Exercise Illustration */}
+      {zoomedImage && (
+        <div
+          onClick={() => setZoomedImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(10, 10, 10, 0.88)',
+            zIndex: 80,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+        >
+          <div
+            className="ds-surface"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '540px',
+              width: '100%',
+              overflow: 'hidden',
+              background: '#171717',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '10px 14px',
+                borderBottom: '0.5px solid hsl(var(--border))',
+              }}
+            >
+              <span style={{ fontSize: '13.5px', fontWeight: 600 }}>{zoomedImage.title}</span>
+              <button
+                type="button"
+                onClick={() => setZoomedImage(null)}
+                className="ds-btn ds-btn-ghost"
+                style={{ width: '28px', height: '28px', padding: 0 }}
+                aria-label="Cerrar imagen"
+              >
+                <Close size={16} />
+              </button>
+            </div>
+            <img
+              src={zoomedImage.src}
+              alt={zoomedImage.title}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

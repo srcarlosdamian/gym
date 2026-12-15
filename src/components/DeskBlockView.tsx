@@ -97,33 +97,50 @@ export function DeskBlockView({
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                alignItems: 'center',
+                alignItems: 'flex-start',
                 justifyContent: 'space-between',
                 gap: '10px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span
-                  className="font-mono-code"
-                  style={{
-                    width: '24px',
-                    height: '24px',
-                    borderRadius: '6px',
-                    background: 'hsl(var(--neutral-800))',
-                    color: 'hsl(var(--primary-400))',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  0{ex.order}
-                </span>
-                <div>
-                  <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600 }}>{ex.name}</h3>
-                  <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', flex: 1, minWidth: 0 }}>
+                {ex.image && (
+                  <div
+                    style={{
+                      width: '96px',
+                      height: '72px',
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      border: '0.5px solid hsl(var(--border))',
+                      background: '#171717',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <img
+                      src={`${import.meta.env.BASE_URL}${ex.image}`}
+                      alt={ex.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </div>
+                )}
+
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                    <span
+                      className="font-mono-code"
+                      style={{
+                        padding: '1px 6px',
+                        borderRadius: '4px',
+                        background: 'hsl(var(--neutral-800))',
+                        color: 'hsl(var(--primary-400))',
+                        fontSize: '11px',
+                      }}
+                    >
+                      0{ex.order}
+                    </span>
                     <span className="ds-badge ds-badge-muted tabular-nums">{ex.setsReps}</span>
                     {ex.tempoTag && <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>}
                   </div>
+                  <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600 }}>{ex.name}</h3>
                 </div>
               </div>
 
@@ -138,7 +155,7 @@ export function DeskBlockView({
               </button>
             </div>
 
-            <p style={{ margin: '8px 0 0', paddingLeft: '34px', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
+            <p style={{ margin: '10px 0 0', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>
               {ex.execution}
             </p>
           </article>
