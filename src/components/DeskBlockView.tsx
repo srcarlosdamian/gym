@@ -1,55 +1,22 @@
 import { useState } from 'react';
-import { Checkmark, CheckmarkFilled, Play, Timer } from '@carbon/icons-react';
+import { Play, Timer } from '@carbon/icons-react';
 import { DESK_MICRO_BLOCK } from '../data/routine';
-import type { DateLog } from '../hooks/useWorkoutStorage';
-import { toDateKey } from '../hooks/useWorkoutStorage';
 import { VideoModal } from './VideoModal';
 
 interface DeskBlockViewProps {
-  selectedDate: Date;
-  getLog: (dateKey: string) => DateLog;
-  onToggleDeskDone: (dateKey: string) => void;
   onStartTimer: (seconds: number, label: string) => void;
 }
 
-export function DeskBlockView({
-  selectedDate,
-  getLog,
-  onToggleDeskDone,
-  onStartTimer,
-}: DeskBlockViewProps) {
+export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
   const [activeVideo, setActiveVideo] = useState<{ title: string; youtubeId?: string } | null>(null);
-  const dateKey = toDateKey(selectedDate);
-  const log = getLog(dateKey);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px',
-        }}
-      >
-        <div>
-          <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '4px' }}>
-            {DESK_MICRO_BLOCK.schedule}
-          </div>
-          <h1 className="ds-h1">
-            {DESK_MICRO_BLOCK.title}
-          </h1>
+      <div>
+        <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '4px' }}>
+          {DESK_MICRO_BLOCK.schedule}
         </div>
-
-        <button
-          type="button"
-          onClick={() => onToggleDeskDone(dateKey)}
-          className={log.deskDone ? 'ds-btn ds-btn-tonal' : 'ds-btn ds-btn-primary'}
-        >
-          {log.deskDone ? <CheckmarkFilled size={15} /> : <Checkmark size={15} />}
-          <span>{log.deskDone ? 'Pausa hecha' : 'Marcar hecha'}</span>
-        </button>
+        <h1 className="ds-h1">{DESK_MICRO_BLOCK.title}</h1>
       </div>
 
       {/* Minimalist Diagram */}
@@ -57,7 +24,7 @@ export function DeskBlockView({
         <div
           style={{
             aspectRatio: '16 / 9',
-            maxHeight: '280px',
+            maxHeight: '260px',
             width: '100%',
             background: '#171717',
             display: 'flex',
@@ -91,7 +58,6 @@ export function DeskBlockView({
             <div
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
                 alignItems: 'flex-start',
                 justifyContent: 'space-between',
                 gap: '10px',
@@ -118,8 +84,8 @@ export function DeskBlockView({
                   </div>
                 )}
 
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
                     <span
                       className="font-mono-code"
                       style={{
@@ -136,29 +102,38 @@ export function DeskBlockView({
                     {ex.tempoTag && <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>}
                   </div>
                   <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600 }}>{ex.name}</h3>
+                  <div style={{ marginTop: '8px' }}>
+                    <button
+                      type="button"
+                      onClick={() => onStartTimer(ex.restSeconds, ex.name)}
+                      className="ds-btn ds-btn-outline"
+                      style={{ height: '26px', padding: '0 8px', fontSize: '11px' }}
+                    >
+                      <Timer size={12} style={{ color: 'hsl(var(--primary-400))' }} />
+                      <span>{ex.restLabel}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button
-                  type="button"
-                  onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
-                  className="ds-btn ds-btn-outline"
-                  style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
-                >
-                  <Play size={12} style={{ color: 'hsl(var(--primary-400))' }} />
-                  <span>Video</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onStartTimer(ex.restSeconds, ex.name)}
-                  className="ds-btn ds-btn-outline"
-                  style={{ height: '28px', padding: '0 8px', fontSize: '11.5px' }}
-                >
-                  <Timer size={13} style={{ color: 'hsl(var(--primary-400))' }} />
-                  <span>{ex.restLabel}</span>
-                </button>
-              </div>
+              {/* Subtle Play Button on the right */}
+              <button
+                type="button"
+                onClick={() => setActiveVideo({ title: ex.name, youtubeId: ex.youtubeId })}
+                className="ds-btn ds-btn-ghost"
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  padding: 0,
+                  flexShrink: 0,
+                  borderRadius: '999px',
+                  color: 'hsl(var(--neutral-400))',
+                }}
+                title="Ver video tutorial"
+                aria-label={`Ver video de ${ex.name}`}
+              >
+                <Play size={15} />
+              </button>
             </div>
 
             <p style={{ margin: '10px 0 0', fontSize: '12.5px', color: 'hsl(var(--neutral-300))' }}>

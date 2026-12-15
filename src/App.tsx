@@ -6,10 +6,7 @@ import {
   Document,
   Menu,
   Close,
-  Download,
-  TrashCan,
   Timer,
-  CheckmarkFilled,
 } from '@carbon/icons-react';
 import './App.css';
 import { WEEKLY_ROUTINE } from './data/routine';
@@ -59,7 +56,6 @@ export function App() {
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [todayKey, setTodayKey] = useState<string>(() => toDateKey(new Date()));
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     const syncToday = () => {
@@ -94,19 +90,8 @@ export function App() {
   const beepedRef = useRef(false);
 
   const {
-    state,
-    getLog,
     getSundayScenario,
     setSundayScenario,
-    toggleSet,
-    toggleAllSets,
-    setWeight,
-    toggleChecklistItem,
-    toggleDeskDone,
-    setNotes,
-    toggleDayCompleted,
-    clearAllData,
-    exportBackup,
   } = useWorkoutStorage();
 
   useEffect(() => {
@@ -148,26 +133,6 @@ export function App() {
   const selectedKey = toDateKey(selectedDate);
   const selectedDayId = getDayIdFromDate(selectedDate);
 
-  // Count completed days in current selected week
-  const weekCompletedCount = useMemo(() => {
-    return weekDates.filter((d, idx) => {
-      const key = toDateKey(d);
-      const log = getLog(key);
-      if (log.dayCompleted) return true;
-      const routine = WEEKLY_ROUTINE[idx];
-      if (routine.exercises.length > 0) {
-        return routine.exercises.every((ex) => {
-          const arr = log.completedSets[ex.id] ?? [];
-          return arr.length === ex.setsCount && arr.every(Boolean);
-        });
-      }
-      if (routine.specialChecklist) {
-        return routine.specialChecklist.items.every((it) => log.checklist[it.id]);
-      }
-      return false;
-    }).length;
-  }, [weekDates, getLog]);
-
   const navItems: { id: NavTab; label: string; icon: typeof Calendar }[] = [
     { id: 'calendar', label: 'Calendario', icon: Calendar },
     { id: 'session', label: 'Sesión', icon: Activity },
@@ -182,7 +147,7 @@ export function App() {
         <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
       )}
 
-      {/* Sidebar */}
+      {/* Borderless Des Sidebar */}
       <aside className={`app-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Brand */}
@@ -277,37 +242,16 @@ export function App() {
           {/* 7-Day Quick Selector */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '0 8px',
-                marginBottom: '4px',
-              }}
+              className="label-upper"
+              style={{ color: 'hsl(var(--neutral-500))', padding: '0 8px', marginBottom: '4px' }}
             >
-              <span className="label-upper" style={{ color: 'hsl(var(--neutral-500))' }}>
-                Semana actual
-              </span>
-              <span className="font-mono-code" style={{ color: 'hsl(var(--primary-400))' }}>
-                {weekCompletedCount}/7
-              </span>
+              Semana actual
             </div>
 
             {WEEKLY_ROUTINE.map((r, idx) => {
               const d = weekDates[idx];
               const dKey = toDateKey(d);
-              const log = getLog(dKey);
               const isSelected = dKey === selectedKey && activeTab === 'session';
-              const isDone =
-                log.dayCompleted ||
-                (r.exercises.length > 0 &&
-                  r.exercises.every((ex) => {
-                    const arr = log.completedSets[ex.id] ?? [];
-                    return arr.length === ex.setsCount && arr.every(Boolean);
-                  })) ||
-                (r.specialChecklist
-                  ? r.specialChecklist.items.every((it) => log.checklist[it.id])
-                  : false);
 
               return (
                 <button
@@ -341,107 +285,31 @@ export function App() {
                     <span style={{ fontSize: '12.5px' }}>{r.name}</span>
                   </span>
 
-                  {isDone ? (
-                    <CheckmarkFilled size={13} style={{ color: '#4ade80' }} />
-                  ) : (
-                    <span
-                      style={{
-                        fontSize: '10px',
-                        color: 'hsl(var(--neutral-500))',
-                        fontFamily: 'var(--font-mono)',
-                      }}
-                    >
-                      {r.shortName}
-                    </span>
-                  )}
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      color: 'hsl(var(--neutral-500))',
+                      fontFamily: 'var(--font-mono)',
+                    }}
+                  >
+                    {r.shortName}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Sidebar Footer: Progress + Storage Controls */}
         <div
+          className="label-upper"
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-            paddingTop: '14px',
+            paddingTop: '12px',
             borderTop: '0.5px solid hsl(var(--border))',
+            color: 'hsl(var(--neutral-500))',
+            fontSize: '10px',
           }}
         >
-          <div>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                marginBottom: '6px',
-              }}
-            >
-              <span className="label-upper" style={{ color: 'hsl(var(--neutral-500))' }}>
-                Adherencia semanal
-              </span>
-              <span className="font-mono-code" style={{ color: 'hsl(var(--neutral-300))' }}>
-                {Math.round((weekCompletedCount / 7) * 100)}%
-              </span>
-            </div>
-            <div
-              style={{
-                height: '4px',
-                background: 'hsl(var(--neutral-800))',
-                borderRadius: '999px',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  height: '100%',
-                  width: `${(weekCompletedCount / 7) * 100}%`,
-                  background: 'hsl(var(--primary-500))',
-                  transition: 'width 200ms ease',
-                }}
-              />
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '6px' }}>
-            <button
-              type="button"
-              onClick={exportBackup}
-              className="ds-btn ds-btn-outline"
-              style={{ flex: 1, height: '30px', fontSize: '11.5px' }}
-              title="Descargar respaldo JSON de tus registros"
-            >
-              <Download size={13} />
-              <span>Respaldo</span>
-            </button>
-
-            {confirmReset ? (
-              <button
-                type="button"
-                onClick={() => {
-                  clearAllData();
-                  setConfirmReset(false);
-                }}
-                className="ds-btn ds-btn-primary"
-                style={{ height: '30px', fontSize: '11.5px' }}
-              >
-                Confirmar
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmReset(true)}
-                onMouseLeave={() => setConfirmReset(false)}
-                className="ds-btn ds-btn-ghost"
-                style={{ width: '30px', height: '30px', padding: 0 }}
-                title="Reiniciar datos guardados"
-                aria-label="Reiniciar datos guardados"
-              >
-                <TrashCan size={14} />
-              </button>
-            )}
-          </div>
+          Guardado automático local
         </div>
       </aside>
 
@@ -517,7 +385,6 @@ export function App() {
             <CalendarView
               selectedDate={selectedDate}
               onSelectDate={handleSelectDate}
-              getLog={getLog}
               getSundayScenario={getSundayScenario}
             />
           )}
@@ -525,17 +392,8 @@ export function App() {
           {activeTab === 'session' && (
             <SessionView
               selectedDate={selectedDate}
-              getLog={getLog}
               getSundayScenario={getSundayScenario}
               onSetSundayScenario={setSundayScenario}
-              lastWeights={state.lastWeights}
-              onToggleSet={toggleSet}
-              onToggleAllSets={toggleAllSets}
-              onSetWeight={setWeight}
-              onToggleChecklistItem={toggleChecklistItem}
-              onToggleDeskDone={toggleDeskDone}
-              onSetNotes={setNotes}
-              onToggleDayCompleted={toggleDayCompleted}
               onStartTimer={handleStartTimer}
               onOpenDeskView={() => setActiveTab('desk')}
               onGoToday={() => setSelectedDate(new Date())}
@@ -543,12 +401,7 @@ export function App() {
           )}
 
           {activeTab === 'desk' && (
-            <DeskBlockView
-              selectedDate={selectedDate}
-              getLog={getLog}
-              onToggleDeskDone={toggleDeskDone}
-              onStartTimer={handleStartTimer}
-            />
+            <DeskBlockView onStartTimer={handleStartTimer} />
           )}
 
           {activeTab === 'protocol' && <ProtocolView />}

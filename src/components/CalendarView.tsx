@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  CheckmarkFilled,
   ChevronLeft,
   ChevronRight,
   Calendar as CalendarIcon,
@@ -18,13 +17,11 @@ import {
   getPrecedingSundayKey,
   getWeekDates,
   toDateKey,
-  type DateLog,
 } from '../hooks/useWorkoutStorage';
 
 interface CalendarViewProps {
   selectedDate: Date;
   onSelectDate: (date: Date, openSession?: boolean) => void;
-  getLog: (dateKey: string) => DateLog;
   getSundayScenario: (sundayKey: string) => SundayScenario;
 }
 
@@ -45,29 +42,9 @@ const MONTH_NAMES = [
 
 const WEEKDAY_HEADERS = ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'];
 
-function getRoutineProgress(routine: DayRoutine, log: DateLog): { done: number; total: number } {
-  if (routine.exercises.length > 0) {
-    let done = 0;
-    for (const ex of routine.exercises) {
-      const arr = log.completedSets[ex.id] ?? [];
-      if (arr.length === ex.setsCount && arr.every(Boolean)) {
-        done += 1;
-      }
-    }
-    return { done, total: routine.exercises.length };
-  }
-  if (routine.specialChecklist) {
-    const total = routine.specialChecklist.items.length;
-    const done = routine.specialChecklist.items.filter((it) => log.checklist[it.id]).length;
-    return { done, total };
-  }
-  return { done: 0, total: 0 };
-}
-
 export function CalendarView({
   selectedDate,
   onSelectDate,
-  getLog,
   getSundayScenario,
 }: CalendarViewProps) {
   const today = useMemo(() => new Date(), []);
@@ -84,8 +61,8 @@ export function CalendarView({
     const year = viewMonth.getFullYear();
     const month = viewMonth.getMonth();
     const firstDayOfMonth = new Date(year, month, 1);
-    const jsDay = firstDayOfMonth.getDay(); // 0=Sun..6=Sat
-    const startOffset = jsDay === 0 ? 6 : jsDay - 1; // Monday-first
+    const jsDay = firstDayOfMonth.getDay();
+    const startOffset = jsDay === 0 ? 6 : jsDay - 1;
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const cells: (Date | null)[] = [];
@@ -132,17 +109,7 @@ export function CalendarView({
           <div className="label-upper" style={{ color: 'hsl(var(--primary-400))', marginBottom: '4px' }}>
             Planificación Integrada
           </div>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: '28px',
-              fontWeight: 400,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.15,
-            }}
-          >
-            Calendario Semanal
-          </h1>
+          <h1 className="ds-h1">Calendario Semanal</h1>
         </div>
 
         <button type="button" onClick={handleGoToday} className="ds-btn ds-btn-outline">
@@ -167,7 +134,7 @@ export function CalendarView({
             {MONTH_NAMES[weekDates[6].getMonth()]}
           </span>
           <span className="font-mono-code" style={{ color: 'hsl(var(--neutral-400))' }}>
-            21:10 HRS · 4 SESIONES + PARTIDO
+            21:10 HRS
           </span>
         </div>
 
@@ -195,9 +162,7 @@ export function CalendarView({
                     specialChecklist: SUNDAY_RAIN_VARIANT.specialChecklist,
                   }
                 : baseRoutine;
-            const log = getLog(dateKey);
-            const { done, total } = getRoutineProgress(routine, log);
-            const isComplete = log.dayCompleted || (total > 0 && done === total);
+
             const isSelected = dateKey === selectedKey;
             const isToday = dateKey === todayKey;
 
@@ -215,38 +180,24 @@ export function CalendarView({
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   gap: '10px',
-                  borderColor: isSelected
-                    ? 'hsl(var(--primary-500))'
-                    : isComplete
-                    ? 'rgba(34, 197, 94, 0.35)'
-                    : 'hsl(var(--border))',
+                  borderColor: isSelected ? 'hsl(var(--primary-500))' : 'hsl(var(--border))',
                   background: isSelected ? 'hsl(var(--neutral-900))' : 'hsl(var(--background))',
                   transition: 'border-color 140ms ease, background-color 140ms ease',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span
-                      className="label-upper tabular-nums"
-                      style={{
-                        color: isToday ? 'hsl(var(--primary-400))' : 'hsl(var(--neutral-300))',
-                        fontWeight: 600,
-                      }}
-                    >
-                      {routine.name} {date.getDate()}
-                    </span>
-                    {isToday && (
-                      <span className="ds-badge ds-badge-primary" style={{ height: '18px', fontSize: '9px' }}>
-                        Hoy
-                      </span>
-                    )}
-                  </div>
-
-                  {isComplete ? (
-                    <CheckmarkFilled size={15} style={{ color: '#4ade80', flexShrink: 0 }} />
-                  ) : (
-                    <span className="font-mono-code" style={{ color: 'hsl(var(--neutral-500))' }}>
-                      {total > 0 ? `${done}/${total}` : '—'}
+                  <span
+                    className="label-upper tabular-nums"
+                    style={{
+                      color: isToday ? 'hsl(var(--primary-400))' : 'hsl(var(--neutral-300))',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {routine.name} {date.getDate()}
+                  </span>
+                  {isToday && (
+                    <span className="ds-badge ds-badge-primary" style={{ height: '18px', fontSize: '9px' }}>
+                      Hoy
                     </span>
                   )}
                 </div>
@@ -306,21 +257,9 @@ export function CalendarView({
             marginBottom: '14px',
           }}
         >
-          <div>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: '18px',
-                fontWeight: 500,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              {MONTH_NAMES[viewMonth.getMonth()]} {viewMonth.getFullYear()}
-            </h2>
-            <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'hsl(var(--neutral-400))' }}>
-              Toca cualquier fecha para abrir y registrar esa sesión en el navegador.
-            </p>
-          </div>
+          <h2 className="ds-h2">
+            {MONTH_NAMES[viewMonth.getMonth()]} {viewMonth.getFullYear()}
+          </h2>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <button
@@ -384,15 +323,6 @@ export function CalendarView({
             const key = toDateKey(cellDate);
             const dayId = getDayIdFromDate(cellDate);
             const routine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
-            const log = getLog(key);
-            const { done, total } = getRoutineProgress(routine, log);
-            const isComplete = log.dayCompleted || (total > 0 && done === total);
-            const hasActivity =
-              isComplete ||
-              done > 0 ||
-              log.deskDone ||
-              Boolean(log.notes.trim()) ||
-              Object.values(log.checklist).some(Boolean);
             const isSelected = key === selectedKey;
             const isToday = key === todayKey;
 
@@ -418,48 +348,17 @@ export function CalendarView({
                   background: isSelected ? 'hsl(var(--neutral-800))' : 'hsl(var(--background))',
                 }}
               >
-                <div
+                <span
+                  className="tabular-nums"
                   style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '12px',
+                    fontWeight: isToday ? 700 : 500,
+                    color: isToday ? 'hsl(var(--primary-400))' : 'hsl(var(--foreground))',
                   }}
                 >
-                  <span
-                    className="tabular-nums"
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '12px',
-                      fontWeight: isToday ? 700 : 500,
-                      color: isToday ? 'hsl(var(--primary-400))' : 'hsl(var(--foreground))',
-                    }}
-                  >
-                    {cellDate.getDate()}
-                  </span>
-
-                  {isComplete ? (
-                    <span
-                      style={{
-                        width: '7px',
-                        height: '7px',
-                        borderRadius: '999px',
-                        background: '#4ade80',
-                      }}
-                      title="Sesión completada"
-                    />
-                  ) : hasActivity ? (
-                    <span
-                      style={{
-                        width: '7px',
-                        height: '7px',
-                        borderRadius: '999px',
-                        background: 'hsl(var(--primary-500))',
-                      }}
-                      title="Progreso guardado"
-                    />
-                  ) : null}
-                </div>
+                  {cellDate.getDate()}
+                </span>
 
                 <span
                   style={{
