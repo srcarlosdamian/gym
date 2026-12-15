@@ -187,21 +187,21 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       {
         id: 'lun-4',
       steps: [
-        "Siéntate con manos atrás (dedos apuntando hacia los lados o atrás) y pies apoyados.",
-        "Empuja el suelo con las manos para elevar la cadera hasta formar una mesa.",
-        "Saca el pecho hacia el techo activando el serrato anterior (no hundas los hombros).",
-        "Mantén 25 s apretando glúteos y baja controlado."
+        "Siéntate con manos atrás y pies apoyados; eleva la cadera empujando el suelo (puente inverso).",
+        "Sostén 20 s isométricos sacando el pecho arriba y activando el serrato anterior.",
+        "Desde ahí, deja una mano firme en el suelo y alcanza con el otro brazo por encima de la cabeza (Crab Reach).",
+        "Gira el pecho abriendo el pectoral y regresa controlado (3 × 4 por lado + 20 s)."
       ],
-      youtubeId: 'dPfToVNQehs',
+      youtubeId: 'GzeyBUJdWw0',
       image: 'exercises/ex_lun_4.jpg',
-        order: 4,
-        name: 'Puente inverso (cangrejo) con empuje escapular',
-        setsReps: '3 × 25 s',
-        setsCount: 3,
-        restLabel: '60 s',
-        restSeconds: 60,
-        execution:
-          'Empuja el suelo con las manos para activar el serrato anterior y abrir el pecho.',
+      order: 4,
+      name: 'Crab Reach + Puente inverso con empuje escapular',
+      setsReps: '3 × 4/lado + 20 s',
+      setsCount: 3,
+      restLabel: '60 s',
+      restSeconds: 60,
+      tempoTag: 'Apertura pectoral',
+      execution: 'Empuja el suelo activando el serrato anterior, sostén 20 s isométricos y alcanza arriba abriendo pectoral y espalda alta.',
       },
       {
         id: 'lun-5',
@@ -531,22 +531,21 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
       {
         id: 'vie-1',
       steps: [
-        "Con mancuernas a los lados, da un paso atrás bajando controlado a desplante.",
-        "Mantén el torso firme y el peso repartido en el pie delantero.",
-        "Empuja el suelo con máxima velocidad llevando la rodilla trasera arriba hacia el pecho.",
-        "Estabiliza 1 s arriba sobre una pierna (sin saltar) y vuelve atrás directo."
+        "Sostén una mancuerna pegada al pecho con ambos brazos y pies al ancho de cadera.",
+        "Da un paso atrás bajando controlado a desplante (rodilla trasera cerca del suelo).",
+        "Manteniendo la pelvis fija al frente, rota el torso con control hacia la pierna adelantada.",
+        "Regresa el torso al centro, empuja firme con el talón delantero para volver arriba y alterna."
       ],
-      youtubeId: 'E5wJkfl1np8',
+      youtubeId: 'LrIE5onzj68',
       image: 'exercises/ex_vie_1.jpg',
-        order: 1,
-        name: 'Desplante Atrás a Elevación Explosiva de Rodilla (mancuernas)',
-        setsReps: '3 × 8 por pierna',
-        setsCount: 3,
-        restLabel: '2 min',
-        restSeconds: 120,
-        tempoTag: 'Concéntrico máximo',
-        execution:
-          'Baja controlado y sube con máxima velocidad llevando la rodilla trasera arriba (sin saltar).',
+      order: 1,
+      name: 'Desplante Atrás con Rotación Controlada (mancuerna al pecho)',
+      setsReps: '3 × 8 por pierna',
+      setsCount: 3,
+      restLabel: '2 min',
+      restSeconds: 120,
+      tempoTag: 'Anti-rotación',
+      execution: 'Baja a desplante atrás con mancuerna al pecho, gira el torso controlado hacia la pierna adelantada sin desviar la rodilla ni la pelvis.',
       },
       {
         id: 'vie-2',
