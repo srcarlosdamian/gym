@@ -10,6 +10,7 @@ import {
 } from '@carbon/icons-react';
 import './App.css';
 import { WEEKLY_ROUTINE } from './data/routine';
+import type { DayId } from './data/routine';
 import {
   getDayIdFromDate,
   getWeekDates,
@@ -23,6 +24,69 @@ import { ProtocolView } from './components/ProtocolView';
 import { RestTimerBar } from './components/RestTimerBar';
 
 type NavTab = 'calendar' | 'session' | 'desk' | 'protocol';
+
+const DAY_IDS: DayId[] = [
+  'lunes',
+  'martes',
+  'miercoles',
+  'jueves',
+  'viernes',
+  'sabado',
+  'domingo',
+];
+
+function parseHashRoute(hash: string): { tab: NavTab; date?: Date } {
+  const clean = hash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (!clean) return { tab: 'session' };
+
+  const [section, param] = clean.split('/');
+  if (section === 'calendario') return { tab: 'calendar' };
+  if (section === 'escritorio') return { tab: 'desk' };
+  if (section === 'protocolo') return { tab: 'protocol' };
+
+  if (section === 'sesion') {
+    if (!param) return { tab: 'session', date: new Date() };
+
+    // Match YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(param)) {
+      const [y, m, d] = param.split('-').map(Number);
+      const parsed = new Date(y, m - 1, d);
+      if (!Number.isNaN(parsed.getTime())) {
+        return { tab: 'session', date: parsed };
+      }
+    }
+
+    // Match day name (lunes..domingo) in current week
+    const dayIdx = DAY_IDS.indexOf(param as DayId);
+    if (dayIdx !== -1) {
+      const week = getWeekDates(new Date());
+      return { tab: 'session', date: week[dayIdx] };
+    }
+
+    return { tab: 'session', date: new Date() };
+  }
+
+  return { tab: 'session' };
+}
+
+function buildHashUrl(tab: NavTab, date: Date): string {
+  if (tab === 'calendar') return '#/calendario';
+  if (tab === 'desk') return '#/escritorio';
+  if (tab === 'protocol') return '#/protocolo';
+
+  const todayKey = toDateKey(new Date());
+  const dateKey = toDateKey(date);
+  const currentWeek = getWeekDates(new Date());
+  const inCurrentWeek = currentWeek.some((d) => toDateKey(d) === dateKey);
+
+  if (dateKey === todayKey) {
+    return `#/sesion/${getDayIdFromDate(date)}`;
+  }
+  if (inCurrentWeek) {
+    return `#/sesion/${getDayIdFromDate(date)}`;
+  }
+  return `#/sesion/${dateKey}`;
+}
 
 function playTimerBeep() {
   try {
@@ -52,11 +116,34 @@ function playTimerBeep() {
 }
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('session');
-  const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
+  const initialRoute = useMemo(() => parseHashRoute(window.location.hash), []);
+  const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
+  const [selectedDate, setSelectedDate] = useState<Date>(() => initialRoute.date ?? new Date());
   const [todayKey, setTodayKey] = useState<string>(() => toDateKey(new Date()));
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  // Sync URL hash whenever tab or selectedDate changes
+  useEffect(() => {
+    const targetHash = buildHashUrl(activeTab, selectedDate);
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', targetHash);
+    }
+  }, [activeTab, selectedDate]);
+
+  // Listen for browser back/forward or manual hash edits
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashRoute(window.location.hash);
+      setActiveTab(parsed.tab);
+      if (parsed.date) {
+        setSelectedDate(parsed.date);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Auto-detect day change when tab regains focus on a new day
   useEffect(() => {
     const syncToday = () => {
       const now = new Date();
