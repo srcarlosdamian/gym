@@ -297,15 +297,37 @@ export function App() {
         </div>
 
         <div
-          className="label-upper"
           style={{
             paddingTop: '12px',
             borderTop: '0.5px solid hsl(var(--border))',
-            color: 'hsl(var(--neutral-500))',
-            fontSize: '10px',
           }}
         >
-          Guardado automático local
+          <div
+            className="label-upper"
+            style={{
+              color: 'hsl(var(--neutral-500))',
+              fontSize: '10px',
+              marginBottom: '2px',
+            }}
+          >
+            Última actualización
+          </div>
+          <div
+            className="font-mono-code"
+            style={{
+              color: 'hsl(var(--neutral-300))',
+              fontSize: '11px',
+            }}
+          >
+            {new Intl.DateTimeFormat('es-MX', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false,
+            }).format(new Date(__BUILD_TIME__))}
+          </div>
         </div>
       </aside>
 
