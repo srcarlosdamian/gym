@@ -128,15 +128,11 @@ export function DeskBlockView({ onStartTimer }: DeskBlockViewProps) {
                 }}
               >
                 {ex.muscles && ex.muscles.length > 0 && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
-                    <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginRight: '4px' }}>
+                  <div style={{ fontSize: '12.5px', color: 'hsl(var(--neutral-300))', lineHeight: 1.45 }}>
+                    <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))', marginRight: '6px' }}>
                       Trabaja:
                     </span>
-                    {ex.muscles.map((muscle, idx) => (
-                      <span key={idx} className="ds-badge ds-badge-muted">
-                        {muscle}
-                      </span>
-                    ))}
+                    <span>{ex.muscles.join(' · ')}</span>
                   </div>
                 )}
                 {ex.benefit && (

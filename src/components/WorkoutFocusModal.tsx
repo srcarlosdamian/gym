@@ -220,17 +220,20 @@ export function WorkoutFocusModal({
                 }}
               >
                 {ex.muscles && ex.muscles.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
                       Qué trabaja
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                      {ex.muscles.map((muscle, idx) => (
-                        <span key={idx} className="ds-badge ds-badge-muted">
-                          {muscle}
-                        </span>
-                      ))}
-                    </div>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '13px',
+                        color: 'hsl(var(--neutral-200))',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {ex.muscles.join(' · ')}
+                    </p>
                   </div>
                 )}
 

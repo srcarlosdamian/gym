@@ -258,30 +258,32 @@ execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) 
       },
       {
         id: 'lun-5',
-      youtubeStart: 8,
-      avoid: [
-        "Dejar que la cadera cuelgue (hiperextensión lumbar).",
-        "Subir los glúteos en pico o aguantar la respiración."
-      ],
-      steps: [
-        "Apoya antebrazos al ancho de hombros y estira piernas atrás.",
-        "Empuja el suelo con los codos para separar escápulas ligeramente.",
-        "Aprieta glúteos y mete la pelvis (retroversión) para borrar el arco lumbar.",
-        "Sostén 30 s respirando corto por nariz sin dejar caer la cadera."
-      ],
-      youtubeId: 'Jq9zlRyR45c',
-      image: 'exercises/ex_lun_5.jpg',
-      images: ['exercises/ex_lun_5.jpg', 'exercises/ex_lun_5_b.jpg'],
+        youtubeStart: 12,
+        avoid: [
+          'Arquear o despegar la zona lumbar del suelo al bajar la pierna.',
+          'Hacer el movimiento rápido con impulso o aguantar la respiración.',
+        ],
+        steps: [
+          'Acuéstate boca arriba con brazos apuntando al techo y rodillas dobladas a 90° sobre las caderas.',
+          'Exhala largo para bajar las costillas y presiona firmemente la zona lumbar contra el suelo (sin dejar hueco).',
+          'Extiende lento (en 3 s) el brazo derecho hacia atrás y la pierna izquierda hacia adelante sin que la espalda baja se despegue del piso.',
+          'Regresa al centro inhalando y alterna el lado contrario (8 reps por lado).',
+        ],
+        youtubeId: 'lqnuY3wiBzA',
+        image: 'exercises/ex_lun_5.jpg',
+        images: ['exercises/ex_lun_5_b.jpg', 'exercises/ex_lun_5.jpg'],
         order: 5,
-        name: 'Plancha sobre antebrazos con retroversión pélvica',
-        setsReps: '3 × 30 s',
+        name: 'Dead Bug (Bicho Muerto) controlado',
+        setsReps: '3 × 8 por lado',
         setsCount: 3,
         restLabel: '60 s',
         restSeconds: 60,
-                muscles: ["Transverso abdominal","Oblicuos","Glúteos","Serrato anterior"],
-        benefit: "Alinea la pelvis para proteger la zona lumbar y construye un abdomen firme que transfiere fuerza al correr.",
-execution:
-          'Aprieta glúteos y mete ligeramente la pelvis para evitar que la zona lumbar se arquee.',
+        tempoTag: 'Anti-extensión · Espalda apoyada',
+        muscles: ['Transverso abdominal', 'Oblicuos', 'Core profundo', 'Estabilidad lumbar'],
+        benefit:
+          'Fortalece el abdomen profundo manteniendo la espalda baja 100% protegida contra el suelo, sin compresión lumbar.',
+        execution:
+          'Presiona la zona lumbar contra el piso y extiende brazo y pierna contrarios lento en 3 s sin arquear la espalda.',
       },
     ],
   },
