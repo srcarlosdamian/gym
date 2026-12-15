@@ -43,21 +43,12 @@ export function WorkoutFocusModal({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: '12px',
       }}
     >
       <div
-        className="ds-surface"
+        className="ds-surface focus-modal-card"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          maxWidth: '560px',
-          width: '100%',
-          maxHeight: '92dvh',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          background: '#171717',
-        }}
       >
         {/* Top Bar */}
         <div
@@ -112,55 +103,27 @@ export function WorkoutFocusModal({
           </div>
         </div>
 
-        {/* Scrollable Body */}
-        <div style={{ overflowY: 'auto', flex: 1 }}>
-          {/* Large Exercise Illustration */}
+        {/* Responsive Body (2-col desktop, 1-col mobile) */}
+        <div className="focus-modal-body">
           {ex.image && (
-            <div
-              style={{
-                width: '100%',
-                aspectRatio: '4 / 3',
-                maxHeight: '280px',
-                background: '#171717',
-                borderBottom: '0.5px solid hsl(var(--border))',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
+            <div className="focus-modal-media">
               <img
                 src={`${import.meta.env.BASE_URL}${ex.image}`}
                 alt={ex.name}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain',
-                  display: 'block',
-                }}
               />
             </div>
           )}
 
-          {/* Exercise Info + Instructions */}
-          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div className="focus-modal-info">
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
               <span className="ds-badge ds-badge-muted tabular-nums">{ex.setsReps}</span>
               {ex.tempoTag && <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>}
-              <button
-                type="button"
-                onClick={() => onStartTimer(ex.restSeconds, ex.name)}
-                className="ds-btn ds-btn-outline"
-                style={{ height: '24px', padding: '0 8px', fontSize: '11px', marginLeft: 'auto' }}
-              >
-                <Timer size={12} style={{ color: 'hsl(var(--primary-400))' }} />
-                <span className="tabular-nums">Descanso {ex.restLabel}</span>
-              </button>
             </div>
 
             <h2
               style={{
                 margin: 0,
-                fontSize: '20px',
+                fontSize: '22px',
                 fontWeight: 500,
                 letterSpacing: '-0.02em',
                 lineHeight: 1.25,
@@ -174,15 +137,37 @@ export function WorkoutFocusModal({
               className="ds-surface-nested"
               style={{
                 padding: '12px 14px',
-                fontSize: '13.5px',
+                fontSize: '14px',
                 color: 'hsl(var(--neutral-200))',
-                lineHeight: 1.55,
+                lineHeight: 1.6,
               }}
             >
-              <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))', marginBottom: '4px' }}>
+              <div className="label-upper" style={{ color: 'hsl(var(--neutral-500))', marginBottom: '6px' }}>
                 Instrucciones
               </div>
               {ex.execution}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: 'auto', paddingTop: '4px' }}>
+              <button
+                type="button"
+                onClick={() => onStartTimer(ex.restSeconds, ex.name)}
+                className="ds-btn ds-btn-outline"
+                style={{ height: '34px', padding: '0 12px', fontSize: '12.5px' }}
+              >
+                <Timer size={14} style={{ color: 'hsl(var(--primary-400))' }} />
+                <span className="tabular-nums">Descanso {ex.restLabel}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenVideo(ex.name, ex.youtubeId)}
+                className="ds-btn ds-btn-outline"
+                style={{ height: '34px', padding: '0 12px', fontSize: '12.5px' }}
+              >
+                <Play size={13} style={{ color: 'hsl(var(--primary-400))' }} />
+                <span>Ver video</span>
+              </button>
             </div>
           </div>
         </div>
