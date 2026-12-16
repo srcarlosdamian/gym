@@ -299,6 +299,29 @@ export function SessionView({
         </div>
       )}
 
+      {/* Friday Accumulated Fatigue Tip when played football */}
+      {dayId === 'viernes' && !isRainMode && (
+        <div
+          className="ds-surface-tonal"
+          style={{
+            padding: '10px 14px',
+            borderRadius: 'var(--radius)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            fontSize: '12.5px',
+            color: 'hsl(var(--neutral-200))',
+          }}
+        >
+          <span className="ds-icon-tile">
+            <Trophy size={14} style={{ color: 'hsl(var(--primary-400))' }} />
+          </span>
+          <span>
+            Semana con fútbol: si sientes fatiga en psoas o lumbar, haz el <strong>L-sit con rodillas flexionadas</strong> y prioriza técnica limpia.
+          </span>
+        </div>
+      )}
+
       {/* Compact Weekday Desk Micro-Block Bar */}
       {isWeekday && (
         <div
