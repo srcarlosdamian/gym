@@ -282,7 +282,7 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         benefit:
           'Permite aplicar máxima fuerza explosiva unilateral con la pelvis bloqueada, eliminando la flexión y palanca lumbar de la sentadilla bilateral.',
         execution:
-          'Baja en 3 s con torso ligeramente inclinado (10–15°), haz pausa de 2 s abajo y empuja explosivo con el talón delantero.',
+          'Baja en 3 s con torso ligeramente inclinado (10–15°) y columna neutra, haz pausa de 2 s abajo sin rebotar y empuja explosivo con el talón delantero.',
       },
       {
         id: 'mar-2',
@@ -306,11 +306,11 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
         setsCount: 3,
         restLabel: '2 min',
         restSeconds: 120,
-        tempoTag: 'CAT · Empuje rápido',
+        tempoTag: '3s baja · Empuje rápido',
                 muscles: ["Isquiotibiales","Glúteo mayor y medio","Pie y tobillo"],
         benefit: "Protege los isquios contra desgarros al frenar o patear y mejora tu equilibrio al apoyar una sola pierna.",
-execution:
-          'Cadera cuadrada (no abras el pie trasero), espalda neutra y empuje rápido de cadera al subir.',
+        execution:
+          'Cadera cuadrada (no abras el pie trasero), espalda neutra y baja controlado en 3 s; sube rápido extendiendo la cadera sin hiperextender la zona lumbar.',
       },
       {
         id: 'mar-3',
@@ -337,8 +337,8 @@ execution:
         tempoTag: 'Cambio de dirección',
                 muscles: ["Glúteo medio","Aductores","Cuádriceps"],
         benefit: "Te da empuje lateral explosivo para cambiar de ritmo y dirección en cancha con rodillas estables.",
-execution:
-          'Baja profundo hacia un lado cargando el glúteo y empújate de vuelta al centro en un solo movimiento rápido.',
+        execution:
+          'Baja controlado hacia un lado cargando el glúteo y empújate de vuelta al centro en un solo movimiento rápido manteniendo el torso estable.',
       },
       {
         id: 'mar-4',
@@ -365,8 +365,8 @@ execution:
         tempoTag: '4 s excéntrico lento',
                 muscles: ["Isquiotibiales (excéntrico)","Glúteos","Pantorrillas"],
         benefit: "Fortalece el frenado de los isquios en 4 s — la mejor vacuna contra tirones en sprints de fútbol.",
-execution:
-          'Cadera elevada en puente; desliza talones hacia afuera en 4 s (excéntrico lento) y recoge. Silencioso y protege isquios.',
+        execution:
+          'Cadera elevada en puente; desliza talones hacia afuera en 4 s (excéntrico lento) sin dejar caer la cadera y recoge con control. Silencioso y protege isquios.',
       },
       {
         id: 'mar-5',
@@ -390,11 +390,11 @@ execution:
         setsCount: 3,
         restLabel: '60 s',
         restSeconds: 60,
-        tempoTag: 'Core anti-rotación',
-                muscles: ["Oblicuos","Core anti-rotación","Hombros","Glúteo estabilizador"],
+        tempoTag: 'Ritmo controlado · Anti-rotación lumbar',
+        muscles: ['Oblicuos', 'Core', 'Hombros', 'Glúteo estabilizador'],
         benefit: "Mejora la estabilidad del tronco al disputar balones, chocar hombro con hombro o girar a máxima velocidad.",
-execution:
-          'Con una mancuerna tomada por los extremos, traza una diagonal sin rotar ni doblar la zona lumbar.',
+        execution:
+          'Con una mancuerna tomada por los extremos en media rodilla, traza una diagonal controlada sin rotar, inclinar ni arquear la zona lumbar.',
       },
     ],
   },
