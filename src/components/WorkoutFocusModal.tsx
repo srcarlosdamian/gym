@@ -17,30 +17,23 @@ interface WorkoutFocusModalProps {
   onClose: () => void;
 }
 
-function formatRange(min: number, max?: number): string {
-  if (max === undefined || max === min) return String(min);
-  return `${min}–${max}`;
-}
-
 function calculateTotalReps(setsReps: string, setsCount: number): string | null {
   const text = setsReps.trim();
 
   // Case: "3 × 12 Y/W + 3 × 12 jalones"
   const doubleMultMatch = text.match(
-    /^(\d+)\s*[×x]\s*(\d+)\s+([^+]+?)\s*\+\s*(\d+)\s*[×x]\s*(\d+)\s+(.+)$/i
+    /^(\d+)\s*[×x]\s*(\d+)\s+[^+]+\+\s*(\d+)\s*[×x]\s*(\d+)\s+.+$/i
   );
   if (doubleMultMatch) {
-    const [, s1, r1, l1, s2, r2, l2] = doubleMultMatch;
-    const t1 = Number(s1) * Number(r1);
-    const t2 = Number(s2) * Number(r2);
-    return `${t1 + t2} reps (${t1} ${l1.trim()} + ${t2} ${l2.trim()})`;
+    const [, s1, r1, s2, r2] = doubleMultMatch;
+    return `${Number(s1) * Number(r1) + Number(s2) * Number(r2)} reps`;
   }
 
   // Case: "4 rondas × 20 s / 40 s"
   const roundsMatch = text.match(/^(\d+)\s*rondas?\s*[×x]\s*(\d+)\s*s\s*\/\s*(\d+)\s*s/i);
   if (roundsMatch) {
     const [, rounds, work] = roundsMatch;
-    return `${Number(rounds) * Number(work)} s de trabajo`;
+    return `${Number(rounds) * Number(work)} s trabajo`;
   }
 
   // Case: "3 × (20 s + 4/lado)"
@@ -48,19 +41,15 @@ function calculateTotalReps(setsReps: string, setsCount: number): string | null 
   if (parenMatch) {
     const [, s, sec, reps] = parenMatch;
     const sets = Number(s);
-    const totalSec = sets * Number(sec);
-    const perSide = sets * Number(reps);
-    return `${totalSec} s + ${perSide * 2} reps (${perSide}/lado)`;
+    return `${sets * Number(sec)} s + ${sets * Number(reps)}/lado`;
   }
 
   // Case: "3 × 8 halos + 10 curls"
-  const comboRepsMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)\s+([a-záéíóúñ]+)\s*\+\s*(\d+)\s+([a-záéíóúñ]+)$/i);
+  const comboRepsMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)\s+[a-záéíóúñ]+\s*\+\s*(\d+)\s+[a-záéíóúñ]+$/i);
   if (comboRepsMatch) {
-    const [, s, r1, l1, r2, l2] = comboRepsMatch;
+    const [, s, r1, r2] = comboRepsMatch;
     const sets = Number(s);
-    const t1 = sets * Number(r1);
-    const t2 = sets * Number(r2);
-    return `${t1 + t2} reps (${t1} ${l1} + ${t2} ${l2})`;
+    return `${sets * Number(r1) + sets * Number(r2)} reps`;
   }
 
   // Case: "3 × 10 nadadores + 25 s/lado"
@@ -71,47 +60,32 @@ function calculateTotalReps(setsReps: string, setsCount: number): string | null 
     return `${sets * Number(r1)} ${l1} + ${sets * Number(sec)} s/lado`;
   }
 
-  // Case: "3 × 15–20 s (o 8 reps)"
-  const altTimeRepsMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)[–-](\d+)\s*s\s*\(o\s*(\d+)\s*reps\)/i);
+  // Case: "3 × 15–20 s (o 8 reps)" -> single target value
+  const altTimeRepsMatch = text.match(/^(\d+)\s*[×x]\s*\d+[–-](\d+)\s*s\s*\(o\s*\d+\s*reps\)/i);
   if (altTimeRepsMatch) {
-    const [, s, minS, maxS, reps] = altTimeRepsMatch;
-    const sets = Number(s);
-    return `${sets * Number(minS)}–${sets * Number(maxS)} s (o ${sets * Number(reps)} reps)`;
+    const [, s, maxS] = altTimeRepsMatch;
+    return `${Number(s) * Number(maxS)} s`;
   }
 
-  // Standard: "4 × 6–8 por pierna (...)", "2 × 30 s por lado", "3 × 10 pasos", "3 × 12"
+  // Standard: "4 × 6–8 por pierna", "2 × 30 s por lado", "3 × 10 pasos", "3 × 12"
   const stdMatch = text.match(/^(\d+)(?:[–-]\d+)?\s*[×x]\s*(\d+)(?:[–-](\d+))?\s*(.*)$/i);
   if (stdMatch) {
     const [, sStr, minStr, maxStr, restRaw] = stdMatch;
     const sets = Number(sStr) || setsCount;
-    const min = Number(minStr);
-    const max = maxStr ? Number(maxStr) : undefined;
+    const targetReps = maxStr ? Number(maxStr) : Number(minStr);
+    const total = sets * targetReps;
     const rest = restRaw.trim().toLowerCase();
 
     const isTime = /^s\b/.test(rest);
-    const isUnilateral = /por\s+(lado|pierna|brazo)/.test(rest);
     const unitMatch = rest.match(/por\s+(lado|pierna|brazo)/);
-    const sideLabel = unitMatch ? unitMatch[1] : 'lado';
-
-    const perSideMin = sets * min;
-    const perSideMax = max !== undefined ? sets * max : undefined;
-    const perSideStr = formatRange(perSideMin, perSideMax);
+    const sideLabel = unitMatch ? unitMatch[1] : null;
 
     if (isTime) {
-      if (isUnilateral) {
-        const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
-        return `${perSideStr} s/${sideLabel} · ${totalStr} s total`;
-      }
-      return `${perSideStr} s`;
+      return sideLabel ? `${total} s / ${sideLabel}` : `${total} s`;
     }
 
     const customUnit = /\bpasos\b/.test(rest) ? 'pasos' : 'reps';
-    if (isUnilateral) {
-      const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
-      return `${perSideStr}/${sideLabel} (${totalStr} total)`;
-    }
-
-    return `${perSideStr} ${customUnit}`;
+    return sideLabel ? `${total} / ${sideLabel}` : `${total} ${customUnit}`;
   }
 
   return null;
