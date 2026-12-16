@@ -327,7 +327,7 @@ execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) 
         images: ['exercises/ex_mar_1_b.jpg?v=3', 'exercises/ex_mar_1.jpg?v=2'],
         order: 1,
         name: 'Sentadilla Split Unilateral Estático-Dinámica',
-        setsReps: '4 × 6–8 por pierna (3 × 6–8 si Lunes fue B)',
+        setsReps: '4 × 6–8 por pierna',
         setsCount: 4,
         restLabel: '2–3 min',
         restSeconds: 150,

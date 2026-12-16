@@ -100,7 +100,7 @@ function calculateTotalReps(setsReps: string, setsCount: number): string | null 
     if (isTime) {
       if (isUnilateral) {
         const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
-        return `${perSideStr} s/${sideLabel} (${totalStr} s total)`;
+        return `${perSideStr} s/${sideLabel} · ${totalStr} s total`;
       }
       return `${perSideStr} s`;
     }
@@ -108,7 +108,7 @@ function calculateTotalReps(setsReps: string, setsCount: number): string | null 
     const customUnit = /\bpasos\b/.test(rest) ? 'pasos' : 'reps';
     if (isUnilateral) {
       const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
-      return `${totalStr} ${customUnit} (${perSideStr}/${sideLabel})`;
+      return `${perSideStr}/${sideLabel} (${totalStr} total)`;
     }
 
     return `${perSideStr} ${customUnit}`;
