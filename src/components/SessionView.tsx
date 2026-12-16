@@ -151,7 +151,19 @@ export function SessionView({
         if (ex.muscles && ex.muscles.length > 0) {
           lines.push(`- **Músculos:** ${ex.muscles.join(', ')}`);
         }
+        if (ex.benefit) {
+          lines.push(`- **Para qué sirve:** ${ex.benefit}`);
+        }
         lines.push(`- **Ejecución:** ${ex.execution}`);
+        if (ex.steps && ex.steps.length > 0) {
+          lines.push('- **Paso a paso:**');
+          ex.steps.forEach((step, sIdx) => {
+            lines.push(`  ${sIdx + 1}. ${step}`);
+          });
+        }
+        if (ex.avoid && ex.avoid.length > 0) {
+          lines.push(`- **Evitar:** ${ex.avoid.join(' · ')}`);
+        }
         lines.push('');
       });
     }
