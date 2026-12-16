@@ -131,130 +131,76 @@ export const WEEKLY_ROUTINE: DayRoutine[] = [
     dayIndex: 0,
     shortName: 'LUN',
     name: 'Lunes',
-    focus: 'Recuperación Activa + Postura Profunda',
-    duration: '25–30 min',
-    rpe: 'RPE 4–5',
+    focus: 'Recuperación Activa (Post-fútbol)',
+    duration: '15–18 min',
+    rpe: 'RPE 3–4',
     scheduleTime: '21:10 hrs · Post-fútbol',
     intensityLevel: 'low',
     objective:
-      'Descomprimir columna lumbar tras el partido dominical, abrir caderas y activar trapecio medio/inferior.',
+      'Descarga neuromuscular tras el partido dominical: abrir caderas, descomprimir espalda alta y activar core profundo en 15–18 min.',
     diagram: {
       src: 'diagrams/monday_recovery.jpg',
-      caption: 'Diagrama técnico: Descompresión lumbar, rotación 90/90 y activación de serrato',
+      caption: 'Descarga post-fútbol: movilidad de cadera, tracción escapular con palo y Dead Bug',
       poses: [
         "World's Greatest Stretch",
-        'Rotaciones de cadera 90/90',
-        'Puente inverso con empuje escapular',
+        'Dislocaciones y jalones con palo',
+        'Dead Bug controlado',
       ],
     },
     exercises: [
       {
         id: 'lun-1',
-      youtubeStart: 10,
-      avoid: [
-        "Girar solo el brazo hacia atrás sin rotar la caja torácica.",
-        "Dejar caer la rodilla trasera o despegar el talón delantero."
-      ],
-      steps: [
-        "Desde plancha alta, lleva un pie por fuera de tu mano del mismo lado.",
-        "Aprieta el glúteo de la pierna trasera (rodilla extendida) y baja la cadera.",
-        "Apoya la mano contraria en el suelo y gira el pecho abriendo el otro brazo al techo.",
-        "Sigue tu mano con la mirada, exhala 1 s arriba, baja y alterna."
-      ],
-      youtubeId: 'N-q2uGfOflc',
-      image: 'exercises/ex_lun_1.jpg',
-      images: ['exercises/ex_lun_1_a.jpg?v=3', 'exercises/ex_lun_1.jpg'],
+        youtubeStart: 10,
+        avoid: [
+          "Girar solo el brazo hacia atrás sin rotar la caja torácica.",
+          "Dejar caer la rodilla trasera o despegar el talón delantero."
+        ],
+        steps: [
+          "Desde plancha alta, lleva un pie por fuera de tu mano del mismo lado.",
+          "Aprieta el glúteo de la pierna trasera (rodilla extendida) y baja la cadera.",
+          "Apoya la mano contraria en el suelo y gira el pecho abriendo el otro brazo al techo.",
+          "Sigue tu mano con la mirada, exhala 1 s arriba, baja y alterna."
+        ],
+        youtubeId: 'N-q2uGfOflc',
+        image: 'exercises/ex_lun_1.jpg',
+        images: ['exercises/ex_lun_1_a.jpg?v=3', 'exercises/ex_lun_1.jpg'],
         order: 1,
-        name: "World's Greatest Stretch (Zancada con rotación torácica)",
-        setsReps: '2 × 5 por lado',
+        name: "World's Greatest Stretch",
+        setsReps: '2 × 4 por lado',
         setsCount: 2,
         restLabel: '45 s',
         restSeconds: 45,
-                muscles: ["Cadera (psoas y aductores)","Columna torácica","Glúteos"],
+        muscles: ["Cadera (psoas y aductores)","Columna torácica","Glúteos"],
         benefit: "Desbloquea caderas rígidas tras el partido del domingo y mejora la rotación del tronco sin forzar la lumbar.",
-execution:
+        execution:
           'Mano apoyada en el suelo, gira el pecho hacia la pierna adelantada mirando tu mano arriba.',
       },
       {
-        id: 'lun-2',
-      images: ["exercises/ex_lun_2.jpg","exercises/ex_lun_2_b.jpg?v=2"],
-      youtubeStart: 8,
-      avoid: [
-        "Redondear o encorvar la espalda baja al rotar.",
-        "Levantar los talones del suelo o ir demasiado rápido."
-      ],
-      steps: [
-        "Siéntate en el suelo con ambas rodillas dobladas a 90° (una al frente, otra al lado).",
-        "Mantén el torso erguido (usa manos atrás solo si necesitas apoyo ligero).",
-        "Rota ambas rodillas hacia el lado contrario sin despegar los talones del suelo.",
-        "Completa 6 por lado y pasa a círculos lentos de cadera en cuadrupedia."
-      ],
-      youtubeId: 'f_7qIPxw6nE',
-      image: 'exercises/ex_lun_2.jpg',
+        id: 'lun-3',
+        youtubeStart: 10,
+        avoid: [
+          "Subir los hombros hacia las orejas al jalar el palo.",
+          "Levantar el pecho demasiado arqueando la lumbar."
+        ],
+        steps: [
+          "Acuéstate boca abajo sujetando un palo de escoba más ancho que tus hombros.",
+          "Pega costillas y abdomen al suelo; despega el pecho apenas 2 cm.",
+          "Jala el palo hacia la parte alta del pecho bajando los hombros lejos de las orejas.",
+          "Aprieta escápulas 1 s atrás, extiende brazos al frente y repite."
+        ],
+        youtubeId: 'ud3qjfjHaCE',
+        image: 'exercises/ex_lun_3.jpg',
+        images: ['exercises/ex_lun_3_a.jpg?v=3', 'exercises/ex_lun_3.jpg'],
         order: 2,
-        name: 'Rotaciones de cadera 90/90 + Círculos en cuadrupedia',
-        setsReps: '2 × 6 por lado',
+        name: 'Dislocaciones y jalones escapulares con palo',
+        setsReps: '2 × 10',
         setsCount: 2,
         restLabel: '45 s',
         restSeconds: 45,
-                muscles: ["Rotadores internos/externos de cadera","Cápsula articular","Core"],
-        benefit: "Lubrica la articulación de la cadera después de los cambios de dirección en cancha y previene molestias inguinales.",
-execution:
-          'Mantén la espalda neutra; mueve solo la articulación de la cadera sin balancear la pelvis.',
-      },
-      {
-        id: 'lun-3',
-      youtubeStart: 10,
-      avoid: [
-        "Subir los hombros hacia las orejas al jalar el palo.",
-        "Levantar el pecho demasiado arqueando la lumbar."
-      ],
-      steps: [
-        "Acuéstate boca abajo sujetando un palo de escoba más ancho que tus hombros.",
-        "Pega costillas y abdomen al suelo; despega el pecho apenas 2 cm.",
-        "Jala el palo hacia la parte alta del pecho bajando los hombros lejos de las orejas.",
-        "Aprieta escápulas 1 s atrás, extiende brazos al frente y repite."
-      ],
-      youtubeId: 'ud3qjfjHaCE',
-      image: 'exercises/ex_lun_3.jpg',
-      images: ['exercises/ex_lun_3_a.jpg?v=3', 'exercises/ex_lun_3.jpg'],
-        order: 3,
-        name: 'Dislocaciones y jalones al pecho boca abajo con palo',
-        setsReps: '3 × 12',
-        setsCount: 3,
-        restLabel: '60 s',
-        restSeconds: 60,
-                muscles: ["Dorsal ancho","Trapecio inferior","Manguito rotador"],
+        muscles: ["Dorsal ancho","Trapecio inferior","Manguito rotador"],
         benefit: "Descomprime la espalda alta y fortalece la tracción postural para mantener el pecho abierto todo el día.",
-execution:
+        execution:
           'Usa un palo de escoba; mantén costillas pegadas al suelo y baja los hombros lejos de las orejas.',
-      },
-      {
-        id: 'lun-4',
-      images: ["exercises/ex_lun_4_a.jpg","exercises/ex_lun_4.jpg"],
-      youtubeStart: 5,
-      avoid: [
-        "Hundir el cuello entre los hombros.",
-        "Dejar caer la cadera o aguantar la respiración."
-      ],
-      steps: [
-        "Sentado con manos atrás (dedos hacia afuera o atrás) y pies apoyados.",
-        "Eleva la cadera en puente inverso y sostén 20 s empujando el suelo para alejar hombros de orejas y abrir el pecho.",
-        "Sin bajar la cadera, deja una mano firme y alcanza arriba y atrás con el brazo contrario (Crab Reach) siguiendo la mano con la mirada.",
-        "Regresa controlado y alterna 4 veces por lado."
-      ],
-      youtubeId: 'OtVzaYSqyRs',
-      image: 'exercises/ex_lun_4.jpg',
-      order: 4,
-      name: 'Puente inverso + Crab Reach',
-      setsReps: '3 × (20 s + 4/lado)',
-      setsCount: 3,
-      restLabel: '60 s',
-      restSeconds: 60,
-      tempoTag: 'Depresión escapular',
-            muscles: ["Pectoral mayor","Hombros","Extensores torácicos","Glúteos"],
-      benefit: "Revierte el encorvamiento del escritorio abriendo pecho y hombros mientras activa la cadena posterior.",
-execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) y alterna 4 Crab Reach por lado abriendo pecho.',
       },
       {
         id: 'lun-5',
@@ -267,17 +213,17 @@ execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) 
           'Acuéstate boca arriba con brazos apuntando al techo y rodillas dobladas a 90° sobre las caderas.',
           'Exhala largo para bajar las costillas y presiona firmemente la zona lumbar contra el suelo (sin dejar hueco).',
           'Extiende lento (en 3 s) el brazo derecho hacia atrás y la pierna izquierda hacia adelante sin que la espalda baja se despegue del piso.',
-          'Regresa al centro inhalando y alterna el lado contrario (8 reps por lado).',
+          'Regresa al centro inhalando y alterna el lado contrario (6 reps por lado).',
         ],
         youtubeId: 'lqnuY3wiBzA',
         image: 'exercises/ex_lun_5.jpg?v=2',
         images: ['exercises/ex_lun_5_b.jpg?v=2', 'exercises/ex_lun_5.jpg?v=2'],
-        order: 5,
+        order: 3,
         name: 'Dead Bug (Bicho Muerto) controlado',
-        setsReps: '3 × 8 por lado',
-        setsCount: 3,
-        restLabel: '60 s',
-        restSeconds: 60,
+        setsReps: '2 × 6 por lado',
+        setsCount: 2,
+        restLabel: '45 s',
+        restSeconds: 45,
         tempoTag: 'Anti-extensión · Espalda apoyada',
         muscles: ['Transverso abdominal', 'Oblicuos', 'Core profundo', 'Estabilidad lumbar'],
         benefit:

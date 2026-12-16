@@ -93,7 +93,7 @@ export function SessionView({
         specialChecklist: SUNDAY_RAIN_VARIANT.specialChecklist,
       };
     }
-    if (dayId === 'martes' && isRainMode) {
+    if (dayId === 'martes' && !isRainMode) {
       return {
         ...baseRoutine,
         exercises: baseRoutine.exercises.map((ex, idx) => {
@@ -107,8 +107,7 @@ export function SessionView({
           if (idx === 1) {
             return {
               ...ex,
-              setsCount: 2,
-              setsReps: ex.setsReps.replace(/^3\s*×/, '2 ×'),
+              setsCount: 3,
             };
           }
           return ex;
@@ -231,11 +230,19 @@ export function SessionView({
             <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
               {dayId === 'domingo' ? '¿Fútbol hoy?' : '¿Fuiste a jugar fútbol?'}
             </span>
-            {dayId === 'martes' && isRainMode && (
-              <span style={{ fontSize: '12px', color: 'hsl(var(--primary-300))' }}>
-                Ajuste activo: 3 series en Goblet y 2 en RDL para gestionar fatiga.
-              </span>
-            )}
+            <span style={{ fontSize: '12px', color: !isRainMode ? 'hsl(var(--primary-300))' : 'hsl(var(--neutral-300))' }}>
+              {dayId === 'domingo'
+                ? !isRainMode
+                  ? 'Modo Partido · Lunes será descarga corta (15–18 min).'
+                  : 'Sin partido · Lunes pasa a Modo Potencia (45 min).'
+                : dayId === 'lunes'
+                ? !isRainMode
+                  ? 'Modo Recuperación · 3 ejercicios cortos (15–18 min).'
+                  : 'Modo Potencia · 5 ejercicios completos (45 min).'
+                : !isRainMode
+                ? 'Fatiga 48 h · Ejercicios 01 y 02 limitados a 3 series.'
+                : 'Piernas frescas · Volumen completo (4 series en Ej. 01).'}
+            </span>
           </div>
 
           <div
