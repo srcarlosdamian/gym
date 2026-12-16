@@ -214,81 +214,81 @@ export function SessionView({
         </div>
       )}
 
-      {/* Sunday / Monday Scenario Switcher */}
-      {(dayId === 'domingo' || dayId === 'lunes') && (
+      {/* Football / Scenario Pill Toggle (Domingo, Lunes, Martes) */}
+      {(dayId === 'domingo' || dayId === 'lunes' || dayId === 'martes') && (
         <div
           className="ds-surface"
           style={{
-            padding: '10px 12px',
+            padding: '10px 14px',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '8px',
+            gap: '10px',
           }}
         >
-          <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
-            {dayId === 'domingo' ? '¿Hubo fútbol hoy?' : '¿Fuiste al partido el domingo?'}
-          </span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+            <span className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+              {dayId === 'domingo' ? '¿Fútbol hoy?' : '¿Fuiste a jugar fútbol?'}
+            </span>
+            {dayId === 'martes' && isRainMode && (
+              <span style={{ fontSize: '12px', color: 'hsl(var(--primary-300))' }}>
+                Ajuste activo: 3 series en Goblet y 2–3 en RDL para gestionar fatiga.
+              </span>
+            )}
+          </div>
 
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <div
+            role="group"
+            aria-label="Estado de partido de fútbol"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '3px',
+              borderRadius: '999px',
+              background: 'hsl(var(--background))',
+              border: '0.5px solid hsl(var(--border))',
+              gap: '2px',
+            }}
+          >
             <button
               type="button"
+              aria-pressed={!isRainMode}
               onClick={() => onSetSundayScenario(precedingSundayKey, 'match')}
               className="ds-btn"
               style={{
-                height: '30px',
+                height: '28px',
                 fontSize: '12px',
-                padding: '0 10px',
-                background: !isRainMode ? 'hsl(var(--accent))' : 'hsl(var(--background))',
-                color: !isRainMode ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
-                border: !isRainMode ? 'none' : '0.5px solid hsl(var(--border))',
+                padding: '0 12px',
+                borderRadius: '999px',
+                background: !isRainMode ? 'var(--primary-cta)' : 'transparent',
+                color: !isRainMode ? '#ffffff' : 'hsl(var(--neutral-400))',
+                border: 'none',
               }}
             >
               <Trophy size={13} />
-              <span>{dayId === 'domingo' ? 'Sí hubo fútbol' : 'Escenario A · Sí fui'}</span>
+              <span>Sí fui</span>
             </button>
 
             <button
               type="button"
+              aria-pressed={isRainMode}
               onClick={() => onSetSundayScenario(precedingSundayKey, 'rain')}
               className="ds-btn"
               style={{
-                height: '30px',
+                height: '28px',
                 fontSize: '12px',
-                padding: '0 10px',
-                background: isRainMode ? 'hsl(var(--accent))' : 'hsl(var(--background))',
+                padding: '0 12px',
+                borderRadius: '999px',
+                background: isRainMode ? 'hsl(var(--accent))' : 'transparent',
                 color: isRainMode ? 'hsl(var(--foreground))' : 'hsl(var(--neutral-400))',
-                border: isRainMode ? 'none' : '0.5px solid hsl(var(--border))',
+                border: 'none',
               }}
             >
               <RainDrop size={13} />
-              <span>{dayId === 'domingo' ? 'No fui (Lluvia)' : 'Escenario B · Lluvia'}</span>
+              <span>No fui</span>
             </button>
           </div>
-        </div>
-      )}
-
-      {/* Tuesday Auto-Adjustment Notice when Monday was Scenario B */}
-      {dayId === 'martes' && isRainMode && (
-        <div
-          className="ds-surface-tonal"
-          style={{
-            padding: '10px 12px',
-            borderRadius: 'var(--radius)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            fontSize: '12.5px',
-            color: 'hsl(var(--primary-200))',
-          }}
-        >
-          <span className="ds-icon-tile">
-            <RainDrop size={14} />
-          </span>
-          <span>
-            Lunes en Escenario B: <strong>3 series</strong> en Goblet y <strong>2–3 series</strong> en RDL para gestionar fatiga.
-          </span>
         </div>
       )}
 

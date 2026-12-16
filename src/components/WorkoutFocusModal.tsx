@@ -17,6 +17,106 @@ interface WorkoutFocusModalProps {
   onClose: () => void;
 }
 
+function formatRange(min: number, max?: number): string {
+  if (max === undefined || max === min) return String(min);
+  return `${min}–${max}`;
+}
+
+function calculateTotalReps(setsReps: string, setsCount: number): string | null {
+  const text = setsReps.trim();
+
+  // Case: "3 × 12 Y/W + 3 × 12 jalones"
+  const doubleMultMatch = text.match(
+    /^(\d+)\s*[×x]\s*(\d+)\s+([^+]+?)\s*\+\s*(\d+)\s*[×x]\s*(\d+)\s+(.+)$/i
+  );
+  if (doubleMultMatch) {
+    const [, s1, r1, l1, s2, r2, l2] = doubleMultMatch;
+    const t1 = Number(s1) * Number(r1);
+    const t2 = Number(s2) * Number(r2);
+    return `${t1 + t2} reps (${t1} ${l1.trim()} + ${t2} ${l2.trim()})`;
+  }
+
+  // Case: "4 rondas × 20 s / 40 s"
+  const roundsMatch = text.match(/^(\d+)\s*rondas?\s*[×x]\s*(\d+)\s*s\s*\/\s*(\d+)\s*s/i);
+  if (roundsMatch) {
+    const [, rounds, work] = roundsMatch;
+    return `${Number(rounds) * Number(work)} s de trabajo`;
+  }
+
+  // Case: "3 × (20 s + 4/lado)"
+  const parenMatch = text.match(/^(\d+)\s*[×x]\s*\((\d+)\s*s\s*\+\s*(\d+)\s*\/\s*lado\)/i);
+  if (parenMatch) {
+    const [, s, sec, reps] = parenMatch;
+    const sets = Number(s);
+    const totalSec = sets * Number(sec);
+    const perSide = sets * Number(reps);
+    return `${totalSec} s + ${perSide * 2} reps (${perSide}/lado)`;
+  }
+
+  // Case: "3 × 8 halos + 10 curls"
+  const comboRepsMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)\s+([a-záéíóúñ]+)\s*\+\s*(\d+)\s+([a-záéíóúñ]+)$/i);
+  if (comboRepsMatch) {
+    const [, s, r1, l1, r2, l2] = comboRepsMatch;
+    const sets = Number(s);
+    const t1 = sets * Number(r1);
+    const t2 = sets * Number(r2);
+    return `${t1 + t2} reps (${t1} ${l1} + ${t2} ${l2})`;
+  }
+
+  // Case: "3 × 10 nadadores + 25 s/lado"
+  const comboRepTimeMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)\s+([a-záéíóúñ]+)\s*\+\s*(\d+)\s*s\/lado$/i);
+  if (comboRepTimeMatch) {
+    const [, s, r1, l1, sec] = comboRepTimeMatch;
+    const sets = Number(s);
+    return `${sets * Number(r1)} ${l1} + ${sets * Number(sec)} s/lado`;
+  }
+
+  // Case: "3 × 15–20 s (o 8 reps)"
+  const altTimeRepsMatch = text.match(/^(\d+)\s*[×x]\s*(\d+)[–-](\d+)\s*s\s*\(o\s*(\d+)\s*reps\)/i);
+  if (altTimeRepsMatch) {
+    const [, s, minS, maxS, reps] = altTimeRepsMatch;
+    const sets = Number(s);
+    return `${sets * Number(minS)}–${sets * Number(maxS)} s (o ${sets * Number(reps)} reps)`;
+  }
+
+  // Standard: "4 × 6–8 por pierna (...)", "2 × 30 s por lado", "3 × 10 pasos", "3 × 12"
+  const stdMatch = text.match(/^(\d+)(?:[–-]\d+)?\s*[×x]\s*(\d+)(?:[–-](\d+))?\s*(.*)$/i);
+  if (stdMatch) {
+    const [, sStr, minStr, maxStr, restRaw] = stdMatch;
+    const sets = Number(sStr) || setsCount;
+    const min = Number(minStr);
+    const max = maxStr ? Number(maxStr) : undefined;
+    const rest = restRaw.trim().toLowerCase();
+
+    const isTime = /^s\b/.test(rest);
+    const isUnilateral = /por\s+(lado|pierna|brazo)/.test(rest);
+    const unitMatch = rest.match(/por\s+(lado|pierna|brazo)/);
+    const sideLabel = unitMatch ? unitMatch[1] : 'lado';
+
+    const perSideMin = sets * min;
+    const perSideMax = max !== undefined ? sets * max : undefined;
+    const perSideStr = formatRange(perSideMin, perSideMax);
+
+    if (isTime) {
+      if (isUnilateral) {
+        const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
+        return `${perSideStr} s/${sideLabel} (${totalStr} s total)`;
+      }
+      return `${perSideStr} s`;
+    }
+
+    const customUnit = /\bpasos\b/.test(rest) ? 'pasos' : 'reps';
+    if (isUnilateral) {
+      const totalStr = formatRange(perSideMin * 2, perSideMax !== undefined ? perSideMax * 2 : undefined);
+      return `${totalStr} ${customUnit} (${perSideStr}/${sideLabel})`;
+    }
+
+    return `${perSideStr} ${customUnit}`;
+  }
+
+  return null;
+}
+
 export function WorkoutFocusModal({
   exercises,
   currentIndex,
@@ -42,6 +142,7 @@ export function WorkoutFocusModal({
       : [];
   const activeImage = mediaList[slideIndex] ?? mediaList[0];
   const hasSlider = mediaList.length > 1;
+  const totalRepsLabel = calculateTotalReps(ex.setsReps, ex.setsCount);
 
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === exercises.length - 1;
@@ -191,11 +292,6 @@ export function WorkoutFocusModal({
           )}
 
           <div className="focus-modal-info">
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
-              <span className="ds-badge ds-badge-muted tabular-nums">{ex.setsReps}</span>
-              {ex.tempoTag && <span className="ds-badge ds-badge-primary">{ex.tempoTag}</span>}
-            </div>
-
             <h2
               style={{
                 margin: 0,
@@ -208,6 +304,88 @@ export function WorkoutFocusModal({
             >
               {ex.name}
             </h2>
+
+            <div
+              className="ds-surface-nested"
+              style={{
+                padding: '12px 14px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div className="label-upper" style={{ color: 'hsl(var(--neutral-400))' }}>
+                Resumen
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '10px 14px',
+                }}
+              >
+                <div>
+                  <div
+                    className="label-upper"
+                    style={{ fontSize: '10px', color: 'hsl(var(--neutral-500))', marginBottom: '2px' }}
+                  >
+                    Series y reps
+                  </div>
+                  <div
+                    className="tabular-nums"
+                    style={{ fontSize: '13px', fontWeight: 500, color: 'hsl(var(--foreground))', lineHeight: 1.4 }}
+                  >
+                    {ex.setsReps}
+                  </div>
+                </div>
+
+                {totalRepsLabel && (
+                  <div>
+                    <div
+                      className="label-upper"
+                      style={{ fontSize: '10px', color: 'hsl(var(--neutral-500))', marginBottom: '2px' }}
+                    >
+                      Suma total
+                    </div>
+                    <div
+                      className="tabular-nums"
+                      style={{ fontSize: '13px', fontWeight: 600, color: 'hsl(var(--primary-400))', lineHeight: 1.4 }}
+                    >
+                      {totalRepsLabel}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <div
+                    className="label-upper"
+                    style={{ fontSize: '10px', color: 'hsl(var(--neutral-500))', marginBottom: '2px' }}
+                  >
+                    Descanso
+                  </div>
+                  <div
+                    className="tabular-nums"
+                    style={{ fontSize: '13px', color: 'hsl(var(--neutral-200))', lineHeight: 1.4 }}
+                  >
+                    {ex.restLabel}
+                  </div>
+                </div>
+
+                {ex.tempoTag && (
+                  <div>
+                    <div
+                      className="label-upper"
+                      style={{ fontSize: '10px', color: 'hsl(var(--neutral-500))', marginBottom: '2px' }}
+                    >
+                      Tempo / Ritmo
+                    </div>
+                    <div style={{ fontSize: '13px', color: 'hsl(var(--neutral-200))', lineHeight: 1.4 }}>
+                      {ex.tempoTag}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
 
             {(ex.muscles?.length || ex.benefit) && (
               <div
