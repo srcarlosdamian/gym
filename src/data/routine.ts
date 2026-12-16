@@ -329,7 +329,7 @@ execution: 'Empuja el suelo alejando hombros de orejas en puente inverso (20 s) 
         name: 'Sentadilla Split Unilateral Estático-Dinámica',
         setsReps: '4 × 8 por pierna',
         setsCount: 4,
-        restLabel: '2–3 min',
+        restLabel: '2 min 30 s',
         restSeconds: 150,
         tempoTag: '3s baja · 2s pausa · ⚡ Explosivo',
         muscles: ['Cuádriceps', 'Glúteos', 'Estabilidad de cadera y tobillo'],
@@ -578,7 +578,7 @@ execution:
         name: 'Pájaros para Deltoides Posterior con Pecho Apoyado',
         setsReps: '3 × 15',
         setsCount: 3,
-        restLabel: '60–90 s',
+        restLabel: '75 s',
         restSeconds: 75,
         tempoTag: 'Sin impulso',
                 muscles: ["Deltoides posterior","Trapecio medio","Manguito rotador"],
@@ -765,7 +765,7 @@ execution:
         "Sujeta las barras paralelas bajas y apoya todo tu peso en los brazos.",
         "Empuja fuerte las barras hacia abajo para alejar los hombros de las orejas.",
         "Sube piernas estiradas (o rodillas al pecho) activando abdomen sin balancearte.",
-        "Sostén 15–20 s respirando corto (o completa 8 elevaciones lentas)."
+        "Sostén 20 s respirando corto."
       ],
       youtubeId: 'SSObIetKzoE',
       image: 'exercises/ex_vie_4.jpg',
