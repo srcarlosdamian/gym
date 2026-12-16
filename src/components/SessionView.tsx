@@ -108,7 +108,7 @@ export function SessionView({
             return {
               ...ex,
               setsCount: 2,
-              setsReps: ex.setsReps.replace(/^3\s*×/, '2–3 ×'),
+              setsReps: ex.setsReps.replace(/^3\s*×/, '2 ×'),
             };
           }
           return ex;
@@ -233,7 +233,7 @@ export function SessionView({
             </span>
             {dayId === 'martes' && isRainMode && (
               <span style={{ fontSize: '12px', color: 'hsl(var(--primary-300))' }}>
-                Ajuste activo: 3 series en Goblet y 2–3 en RDL para gestionar fatiga.
+                Ajuste activo: 3 series en Goblet y 2 en RDL para gestionar fatiga.
               </span>
             )}
           </div>
