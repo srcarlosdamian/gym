@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import {
+  Checkmark,
   ChevronDown,
   ChevronUp,
   Close,
+  Copy,
   Flash,
   Time,
   Laptop,
@@ -65,6 +67,7 @@ export function SessionView({
     youtubeStart?: number;
   } | null>(null);
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
+  const [copiedRoutine, setCopiedRoutine] = useState(false);
 
   const dayId = getDayIdFromDate(selectedDate);
   const baseRoutine = WEEKLY_ROUTINE.find((r) => r.id === dayId)!;
@@ -123,6 +126,61 @@ export function SessionView({
     MONTH_SHORT[selectedDate.getMonth()]
   }`;
 
+  const handleCopyRoutine = async () => {
+    const footballStatus = !isRainMode
+      ? 'Sí fui a jugar fútbol el domingo (modo recuperación / fatiga controlada)'
+      : 'No fui a jugar fútbol (piernas frescas)';
+
+    const lines: string[] = [
+      `# Rutina: ${formattedDate} — ${routine.focus}`,
+      `- **Duración:** ${routine.duration} | **Esfuerzo:** ${routine.rpe} | **Horario:** ${routine.scheduleTime}`,
+      `- **Estado fútbol:** ${footballStatus}`,
+      `- **Objetivo:** ${routine.objective}`,
+      '',
+    ];
+
+    if (routine.exercises.length > 0) {
+      lines.push(`## Ejercicios (${routine.exercises.length})`);
+      routine.exercises.forEach((ex, idx) => {
+        lines.push(`### ${String(idx + 1).padStart(2, '0')}. ${ex.name}`);
+        lines.push(
+          `- **Series y reps:** ${ex.setsReps} | **Descanso:** ${ex.restLabel}${
+            ex.tempoTag ? ` | **Tempo:** ${ex.tempoTag}` : ''
+          }`
+        );
+        if (ex.muscles && ex.muscles.length > 0) {
+          lines.push(`- **Músculos:** ${ex.muscles.join(', ')}`);
+        }
+        lines.push(`- **Ejecución:** ${ex.execution}`);
+        lines.push('');
+      });
+    }
+
+    if (routine.specialChecklist) {
+      lines.push(`## ${routine.specialChecklist.title}`);
+      routine.specialChecklist.items.forEach((item, idx) => {
+        lines.push(`${idx + 1}. **${item.label}:** ${item.detail}`);
+      });
+      lines.push('');
+    }
+
+    const text = lines.join('\n').trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopiedRoutine(true);
+    window.setTimeout(() => setCopiedRoutine(false), 2000);
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Clean Session Header */}
@@ -173,7 +231,22 @@ export function SessionView({
           <h1 className="ds-h1">{routine.focus}</h1>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+          <button
+            type="button"
+            onClick={handleCopyRoutine}
+            className="ds-btn ds-btn-outline"
+            style={{
+              height: '32px',
+              fontSize: '12px',
+              color: copiedRoutine ? 'hsl(var(--primary-400))' : undefined,
+            }}
+            title="Copiar rutina en formato Markdown para Gemini"
+          >
+            {copiedRoutine ? <Checkmark size={14} /> : <Copy size={14} />}
+            <span>{copiedRoutine ? 'Copiada' : 'Copiar rutina'}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setShowObjective((v) => !v)}
