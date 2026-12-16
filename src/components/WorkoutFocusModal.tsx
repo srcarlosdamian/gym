@@ -1,12 +1,34 @@
 import { useEffect, useState } from 'react';
 import {
+  Add,
   ChevronLeft,
   ChevronRight,
   Close,
   Play,
+  Reset,
+  Subtract,
   Timer,
 } from '@carbon/icons-react';
 import type { Exercise } from '../data/routine';
+
+const COUNTERS_STORAGE_KEY = 'des_gym_focus_counters_v1';
+
+function loadCounters(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(COUNTERS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const clean: Record<string, number> = {};
+    for (const [key, val] of Object.entries(parsed)) {
+      if (typeof val === 'number' && Number.isFinite(val) && val >= 0) {
+        clean[key] = val;
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
 
 interface WorkoutFocusModalProps {
   exercises: Exercise[];
@@ -100,13 +122,47 @@ export function WorkoutFocusModal({
   onClose,
 }: WorkoutFocusModalProps) {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [counters, setCounters] = useState<Record<string, number>>(loadCounters);
   const ex = exercises[currentIndex];
 
   useEffect(() => {
     setSlideIndex(0);
   }, [currentIndex]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(COUNTERS_STORAGE_KEY, JSON.stringify(counters));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [counters]);
+
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  }, []);
+
   if (!ex) return null;
+
+  const currentCount = counters[ex.id] ?? 0;
+  const hasAnyCount = Object.values(counters).some((v) => v > 0);
+
+  const updateCount = (delta: number) => {
+    setCounters((prev) => {
+      const nextVal = Math.max(0, (prev[ex.id] ?? 0) + delta);
+      return { ...prev, [ex.id]: nextVal };
+    });
+  };
+
+  const handleResetAll = () => {
+    setCounters({});
+    try {
+      localStorage.removeItem(COUNTERS_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const mediaList =
     ex.images && ex.images.length > 0
@@ -262,6 +318,87 @@ export function WorkoutFocusModal({
                   </button>
                 </div>
               )}
+
+              {/* Persistent Daily Counter + General Reset */}
+              <div
+                className="ds-surface-nested"
+                style={{
+                  width: '100%',
+                  padding: '10px 12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  marginTop: '4px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <button
+                    type="button"
+                    onClick={() => updateCount(-1)}
+                    disabled={currentCount === 0}
+                    className="ds-btn ds-btn-outline"
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      padding: 0,
+                      opacity: currentCount === 0 ? 0.35 : 1,
+                      cursor: currentCount === 0 ? 'not-allowed' : 'pointer',
+                    }}
+                    aria-label="Restar 1 al contador"
+                  >
+                    <Subtract size={15} />
+                  </button>
+
+                  <div style={{ minWidth: '54px', textAlign: 'center' }}>
+                    <div
+                      className="label-upper"
+                      style={{ fontSize: '9.5px', color: 'hsl(var(--neutral-500))', lineHeight: 1.1 }}
+                    >
+                      Llevo
+                    </div>
+                    <div
+                      className="tabular-nums font-mono-code"
+                      style={{
+                        fontSize: '18px',
+                        fontWeight: 600,
+                        color: currentCount > 0 ? 'hsl(var(--primary-400))' : 'hsl(var(--foreground))',
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {currentCount}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => updateCount(1)}
+                    className="ds-btn ds-btn-primary"
+                    style={{ width: '32px', height: '32px', padding: 0 }}
+                    aria-label="Sumar 1 al contador"
+                  >
+                    <Add size={16} />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleResetAll}
+                  disabled={!hasAnyCount}
+                  className="ds-btn ds-btn-ghost"
+                  style={{
+                    height: '32px',
+                    padding: '0 10px',
+                    fontSize: '12px',
+                    color: hasAnyCount ? 'hsl(var(--neutral-300))' : 'hsl(var(--neutral-600))',
+                    cursor: hasAnyCount ? 'pointer' : 'not-allowed',
+                  }}
+                  title="Reiniciar todos los contadores para empezar otra rutina"
+                >
+                  <Reset size={13} />
+                  <span>Resetear todo</span>
+                </button>
+              </div>
             </div>
           )}
 
